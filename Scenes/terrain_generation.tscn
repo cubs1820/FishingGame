@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://c1urspsohn1ww"]
+
+[ext_resource type="Texture2D" uid="uid://c53ac5ohol7sn" path="res://Assets/Sprites/Environment/Water/temp-water.png" id="1_1ipix"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_c1tch"]
+texture = ExtResource("1_1ipix")
+0:0/size_in_atlas = Vector2i(2, 2)
+0:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_wq1yf"]
+sources/0 = SubResource("TileSetAtlasSource_c1tch")
+
+[node name="Terrain Generation" type="Node2D" unique_id=716667739]
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=16110216]
+tile_set = SubResource("TileSet_wq1yf")
