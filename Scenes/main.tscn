@@ -1,3 +1,7 @@
 [gd_scene format=3 uid="uid://b1fqhb7c7h6oh"]
 
+[ext_resource type="PackedScene" uid="uid://c1urspsohn1ww" path="res://Scenes/terrain_generation.tscn" id="1_jjgbg"]
+
 [node name="main" type="Node2D" unique_id=1449984821]
+
+[node name="Terrain Generation" parent="." unique_id=716667739 instance=ExtResource("1_jjgbg")]
