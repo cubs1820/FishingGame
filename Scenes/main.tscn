@@ -1,7 +1,34 @@
 [gd_scene format=3 uid="uid://b1fqhb7c7h6oh"]
 
 [ext_resource type="PackedScene" uid="uid://c1urspsohn1ww" path="res://Scenes/terrain_generation.tscn" id="1_jjgbg"]
+[ext_resource type="Texture2D" uid="uid://bxlxdedtl08e3" path="res://Assets/Sprites/Environment/Land/PinoCriollo.png" id="2_8gbba"]
+[ext_resource type="Texture2D" uid="uid://d0x10uxi7fygh" path="res://Assets/Sprites/Environment/Water/16x16water.png" id="3_8gbba"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_kry3j"]
+texture = ExtResource("2_8gbba")
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+0:2/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_jjvhh"]
+texture = ExtResource("3_8gbba")
+0:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_6bp64"]
+sources/0 = SubResource("TileSetAtlasSource_kry3j")
+sources/2 = SubResource("TileSetAtlasSource_jjvhh")
 
 [node name="main" type="Node2D" unique_id=1449984821]
 
 [node name="Terrain Generation" parent="." unique_id=716667739 instance=ExtResource("1_jjgbg")]
+
+[node name="Camera2D" type="Camera2D" parent="Terrain Generation" unique_id=365223448]
+position = Vector2(10619, 8131)
+zoom = Vector2(0.2, 0.2)
+
+[node name="Tilemap" type="TileMapLayer" parent="." unique_id=1192490142]
+tile_set = SubResource("TileSet_6bp64")
