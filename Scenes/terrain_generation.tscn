@@ -1,15 +1,11 @@
 [gd_scene format=3 uid="uid://c1urspsohn1ww"]
 
-[ext_resource type="Texture2D" uid="uid://c53ac5ohol7sn" path="res://Assets/Sprites/Environment/Water/temp-water.png" id="1_1ipix"]
 [ext_resource type="Script" uid="uid://dkq02thugjxv" path="res://Scripts/terrain_generation.gd" id="1_wq1yf"]
 [ext_resource type="Texture2D" uid="uid://bxlxdedtl08e3" path="res://Assets/Sprites/Environment/Land/PinoCriollo.png" id="2_c1tch"]
+[ext_resource type="Texture2D" uid="uid://d0x10uxi7fygh" path="res://Assets/Sprites/Environment/Water/16x16water.png" id="3_wq1yf"]
+[ext_resource type="Texture2D" uid="uid://im32f06vvorf" path="res://Assets/Sprites/Environment/Land/Sand.png" id="4_bv4p3"]
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_c1tch"]
-texture = ExtResource("1_1ipix")
-0:0/size_in_atlas = Vector2i(2, 2)
-0:0/0 = 0
-
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_wq1yf"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_bv4p3"]
 texture = ExtResource("2_c1tch")
 0:0/0 = 0
 1:0/0 = 0
@@ -19,12 +15,24 @@ texture = ExtResource("2_c1tch")
 1:1/0 = 0
 0:2/0 = 0
 
-[sub_resource type="TileSet" id="TileSet_wq1yf"]
-sources/0 = SubResource("TileSetAtlasSource_c1tch")
-sources/1 = SubResource("TileSetAtlasSource_wq1yf")
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_oc3cl"]
+texture = ExtResource("4_bv4p3")
+0:0/0 = 0
+1:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
 
-[node name="Terrain Generation" type="Node2D" unique_id=716667739]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_7cbmc"]
+texture = ExtResource("3_wq1yf")
+0:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_x250n"]
+sources/0 = SubResource("TileSetAtlasSource_bv4p3")
+sources/1 = SubResource("TileSetAtlasSource_oc3cl")
+sources/2 = SubResource("TileSetAtlasSource_7cbmc")
+
+[node name="TerrainGeneration" type="Node2D" unique_id=716667739]
 script = ExtResource("1_wq1yf")
 
-[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=16110216]
-tile_set = SubResource("TileSet_wq1yf")
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1094550100]
+tile_set = SubResource("TileSet_x250n")

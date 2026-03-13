@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://clclvgvx3qnni"]
+
+[ext_resource type="Texture2D" uid="uid://bsqwqnhsxgopl" path="res://Assets/Sprites/BoatSprites/RowBoat.png" id="1_v0iea"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cvnsp"]
+size = Vector2(27, 63)
+
+[node name="Player" type="CharacterBody2D" unique_id=2066116936]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=162872468]
+position = Vector2(1, 1)
+scale = Vector2(4.726563, 4.726563)
+texture = ExtResource("1_v0iea")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2010205202]
+position = Vector2(0, 1)
+shape = SubResource("RectangleShape2D_cvnsp")
