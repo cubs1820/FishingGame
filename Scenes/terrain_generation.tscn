@@ -1,12 +1,20 @@
 [gd_scene format=3 uid="uid://c1urspsohn1ww"]
 
 [ext_resource type="Script" uid="uid://dkq02thugjxv" path="res://Scripts/terrain_generation.gd" id="1_wq1yf"]
-[ext_resource type="Texture2D" uid="uid://bxlxdedtl08e3" path="res://Assets/Sprites/Environment/Land/PinoCriollo.png" id="2_c1tch"]
-[ext_resource type="Texture2D" uid="uid://d0x10uxi7fygh" path="res://Assets/Sprites/Environment/Water/16x16water.png" id="3_wq1yf"]
-[ext_resource type="Texture2D" uid="uid://im32f06vvorf" path="res://Assets/Sprites/Environment/Land/Sand.png" id="4_bv4p3"]
+[ext_resource type="Texture2D" uid="uid://bxlxdedtl08e3" path="res://Assets/Sprites/Environment/Land/PinoCriollo.png" id="2_bv4p3"]
+[ext_resource type="Texture2D" uid="uid://im32f06vvorf" path="res://Assets/Sprites/Environment/Land/Sand.png" id="3_oc3cl"]
+[ext_resource type="Texture2D" uid="uid://bd5dlmahd12op" path="res://Assets/Sprites/Environment/Water/WaterDepths.png" id="4_bv4p3"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ta16a"]
+texture = ExtResource("3_oc3cl")
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+1:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_bv4p3"]
-texture = ExtResource("2_c1tch")
+texture = ExtResource("2_bv4p3")
 0:0/0 = 0
 1:0/0 = 0
 2:0/0 = 0
@@ -18,21 +26,17 @@ texture = ExtResource("2_c1tch")
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_oc3cl"]
 texture = ExtResource("4_bv4p3")
 0:0/0 = 0
-1:0/0 = 0
 0:1/0 = 0
-1:1/0 = 0
+0:2/0 = 0
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_7cbmc"]
-texture = ExtResource("3_wq1yf")
-0:0/0 = 0
-
-[sub_resource type="TileSet" id="TileSet_x250n"]
-sources/0 = SubResource("TileSetAtlasSource_bv4p3")
-sources/1 = SubResource("TileSetAtlasSource_oc3cl")
-sources/2 = SubResource("TileSetAtlasSource_7cbmc")
+[sub_resource type="TileSet" id="TileSet_48jro"]
+physics_layer_0/collision_layer = 1
+sources/1 = SubResource("TileSetAtlasSource_ta16a")
+sources/3 = SubResource("TileSetAtlasSource_bv4p3")
+sources/4 = SubResource("TileSetAtlasSource_oc3cl")
 
 [node name="TerrainGeneration" type="Node2D" unique_id=716667739]
 script = ExtResource("1_wq1yf")
 
-[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1094550100]
-tile_set = SubResource("TileSet_x250n")
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1033683159]
+tile_set = SubResource("TileSet_48jro")

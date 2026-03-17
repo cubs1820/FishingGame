@@ -8,16 +8,17 @@
 [node name="main" type="Node2D" unique_id=1449984821]
 script = ExtResource("1_jjvhh")
 
+[node name="TerrainGeneration" parent="." unique_id=716667739 instance=ExtResource("1_jjgbg")]
+
 [node name="Player" parent="." unique_id=2066116936 instance=ExtResource("1_8gbba")]
 z_index = 1
-position = Vector2(188, 113)
+position = Vector2(42, 73)
 script = ExtResource("2_jjvhh")
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=365223448]
 position = Vector2(1, 6)
-zoom = Vector2(0.5, 0.5)
+editor_draw_limits = true
 
-[node name="TerrainGeneration" parent="." unique_id=716667739 node_paths=PackedStringArray("map_layer") instance=ExtResource("1_jjgbg")]
-map_layer = NodePath("TileMapLayer")
+[node name="Marker2D" type="Marker2D" parent="." unique_id=1589272448]
 
 [editable path="TerrainGeneration"]

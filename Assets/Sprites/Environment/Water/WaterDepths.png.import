@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://br6mgpishulkd"
-path="res://.godot/imported/Noise_Map1152x648.png-fd2300b1a7fb65e029d4ffb0aee2012e.ctex"
+uid="uid://bd5dlmahd12op"
+path="res://.godot/imported/WaterDepths.png-abbf6427f29f49328929065c616aa5cc.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Sprites/Environment/Noise_Map1152x648.png"
-dest_files=["res://.godot/imported/Noise_Map1152x648.png-fd2300b1a7fb65e029d4ffb0aee2012e.ctex"]
+source_file="res://Assets/Sprites/Environment/Water/WaterDepths.png"
+dest_files=["res://.godot/imported/WaterDepths.png-abbf6427f29f49328929065c616aa5cc.ctex"]
 
 [params]
 
