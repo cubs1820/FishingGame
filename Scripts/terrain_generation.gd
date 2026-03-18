@@ -153,7 +153,7 @@ func calc_depth_median() -> void:
 	var w_size : int = water.size()
 	#print(w_size)
 	var w_mid_index : float = w_size / 2.0
-	var w_mid_index2 : float = w_mid_index + 1
+	var w_mid_index2 : float = w_mid_index - 1
 	if w_size % 2 == 1: #Odd number of indexes
 		water_median = water_depth[w_mid_index]
 		print(water_median)

@@ -1,24 +1,53 @@
 [gd_scene format=3 uid="uid://b1fqhb7c7h6oh"]
 
 [ext_resource type="PackedScene" uid="uid://clclvgvx3qnni" path="res://Scenes/player.tscn" id="1_8gbba"]
-[ext_resource type="PackedScene" uid="uid://c1urspsohn1ww" path="res://Scenes/terrain_generation.tscn" id="1_jjgbg"]
 [ext_resource type="Script" uid="uid://bm3or4mgmxo8y" path="res://Scripts/main.gd" id="1_jjvhh"]
 [ext_resource type="Script" uid="uid://dxjbrkbhaqt8y" path="res://Scripts/player.gd" id="2_jjvhh"]
+[ext_resource type="Texture2D" uid="uid://bxlxdedtl08e3" path="res://Assets/Sprites/Environment/Land/PinoCriollo.png" id="3_kry3j"]
+[ext_resource type="Texture2D" uid="uid://im32f06vvorf" path="res://Assets/Sprites/Environment/Land/Sand.png" id="4_6bp64"]
+[ext_resource type="Texture2D" uid="uid://bd5dlmahd12op" path="res://Assets/Sprites/Environment/Water/WaterDepths.png" id="4_21xkr"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_6bp64"]
+texture = ExtResource("4_6bp64")
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+1:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_344ge"]
+texture = ExtResource("3_kry3j")
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+0:2/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ynf5e"]
+texture = ExtResource("4_21xkr")
+0:0/0 = 0
+0:1/0 = 0
+0:2/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_hptm8"]
+physics_layer_0/collision_layer = 1
+sources/1 = SubResource("TileSetAtlasSource_6bp64")
+sources/3 = SubResource("TileSetAtlasSource_344ge")
+sources/4 = SubResource("TileSetAtlasSource_ynf5e")
 
 [node name="main" type="Node2D" unique_id=1449984821]
 script = ExtResource("1_jjvhh")
-
-[node name="TerrainGeneration" parent="." unique_id=716667739 instance=ExtResource("1_jjgbg")]
+freq = 0.007
+seedd = 22222
 
 [node name="Player" parent="." unique_id=2066116936 instance=ExtResource("1_8gbba")]
 z_index = 1
-position = Vector2(42, 73)
 script = ExtResource("2_jjvhh")
 
-[node name="Camera2D" type="Camera2D" parent="Player" unique_id=365223448]
-position = Vector2(1, 6)
-editor_draw_limits = true
+[node name="Camera2D" type="Camera2D" parent="Player" unique_id=1593159247]
+zoom = Vector2(0.2, 0.2)
 
-[node name="Marker2D" type="Marker2D" parent="." unique_id=1589272448]
-
-[editable path="TerrainGeneration"]
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=858113104]
+tile_set = SubResource("TileSet_hptm8")

@@ -3,7 +3,7 @@ extends CharacterBody2D
 @onready var player : CharacterBody2D = $"."
 @onready var terrain = $"../TerrainGeneration"
 
-const SPEED = 1000
+const SPEED = 5000
 var last_direction: Vector2 = Vector2.RIGHT
 var is_attacking: bool = false
 var last_attack: String
@@ -12,8 +12,8 @@ var attack_sound: int
 var accept_input : bool = true
 
 func _ready() -> void:
-	set_player_position()
-	print(terrain.player_spawn)
+	#set_player_position()
+	#print(terrain.player_spawn)
 	pass
 
 
@@ -32,6 +32,6 @@ func process_movement() -> void:
 	else:
 		velocity = Vector2.ZERO
 	
-func set_player_position() -> void:
-	player.position = terrain.player_spawn
+#func set_player_position() -> void:
+	#player.position = terrain.player_spawn
 	
