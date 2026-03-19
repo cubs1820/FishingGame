@@ -18,6 +18,7 @@ texture = ExtResource("4_6bp64")
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_344ge"]
 texture = ExtResource("3_kry3j")
 0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 1:0/0 = 0
 2:0/0 = 0
 3:0/0 = 0
@@ -39,12 +40,15 @@ sources/4 = SubResource("TileSetAtlasSource_ynf5e")
 
 [node name="main" type="Node2D" unique_id=1449984821]
 script = ExtResource("1_jjvhh")
-freq = 0.007
-seedd = 22222
+freq = 0.005
+seedd = 982731
+octave = 10
+lacunarity = 2
 
 [node name="Player" parent="." unique_id=2066116936 instance=ExtResource("1_8gbba")]
 z_index = 1
 script = ExtResource("2_jjvhh")
+speed = 4000
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=1593159247]
 zoom = Vector2(0.2, 0.2)
