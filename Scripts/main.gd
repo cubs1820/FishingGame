@@ -22,6 +22,7 @@ var player_spawn : Vector2i
 var tilesize : int = 16
 
 var water_spawns : Array = []
+var near_sand : Array = []
 var all_water : Array = []
 var s_water : Array = []
 var m_water : Array = []
@@ -32,7 +33,9 @@ var sand : Array = []
 func _ready() -> void:
 	altitude_noise_layer = generate_noisemap(seedd, freq, octave, lacunarity)
 	generate_biomes(mapw, maph)
-	
+	coord_search()
+	get_spawn()
+	SignalBus.main_ready.emit(player_spawn)
 
 
 func generate_noisemap(noise_seed, frequency, oct, lac):
@@ -84,15 +87,17 @@ func get_spawn() -> void:
 	if all_water.size() == 0:
 		coord_search()
 	else:
-		for x in range(all_water.size()):
-			if all_water[x] not in land && all_water[x] not in sand:  #water.has(possible_spawns[x]):
-				water_spawns.append(all_water[x])
+		for x in range(near_sand.size()):
+			if near_sand[x] not in land && near_sand[x] not in sand:  #water.has(possible_spawns[x]):
+				water_spawns.append(near_sand[x])
 	if water_spawns.pick_random() == null:
-		print("water_spawns is null")
+		print("water_spawns is null, trying again")
+		coord_search()
+		get_spawn()
 	else:
 		player_spawn = water_spawns.pick_random()
-		#player_spawn.x *= tilesize
-		#player_spawn.y *= tilesize
+		player_spawn.x *= tilesize
+		player_spawn.y *= tilesize
 		print(player_spawn)
 	
 
@@ -105,4 +110,4 @@ func coord_search() -> void:
 			var plusy = random_sand.y + y
 			#print(plusx, plusy)
 			search = Vector2i(plusx, plusy)
-			all_water.append(search)
+			near_sand.append(search)

@@ -40,18 +40,17 @@ sources/4 = SubResource("TileSetAtlasSource_ynf5e")
 
 [node name="main" type="Node2D" unique_id=1449984821]
 script = ExtResource("1_jjvhh")
-freq = 0.005
-seedd = 982731
+freq = 0.009
+seedd = 7272727
 octave = 10
 lacunarity = 2
 
 [node name="Player" parent="." unique_id=2066116936 instance=ExtResource("1_8gbba")]
 z_index = 1
 script = ExtResource("2_jjvhh")
-speed = 4000
+max_speed = 300.0
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=1593159247]
-zoom = Vector2(0.2, 0.2)
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=858113104]
 tile_set = SubResource("TileSet_hptm8")
