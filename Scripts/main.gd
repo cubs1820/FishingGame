@@ -4,6 +4,9 @@ extends Node2D
 
 @onready var player: CharacterBody2D = $Player
 @onready var tile_map: TileMapLayer = $TileMapLayer
+@onready var pole: AnimatedSprite2D = $Player/Pole
+
+@onready var cast_bar: TextureProgressBar = $Camera2D/CastBar
 
 @export var mapw : int = 640
 @export var maph : int = 360
@@ -17,6 +20,8 @@ var altitude_noise_layer = {}
 @export var lacunarity : int = 0
 #@export var gain : float = 0
 #@export var amplitude : float = 1
+
+
 
 var player_spawn : Vector2i
 var tilesize : int = 16
@@ -37,6 +42,14 @@ func _ready() -> void:
 	get_spawn()
 	SignalBus.main_ready.emit(player_spawn)
 
+func _process(delta):
+	if Input.is_action_just_released("Cast"):
+		cast_bar.hide()
+		cast_bar.value = 0
+		pole.play()
+	if Input.is_action_pressed("Cast"):
+		cast_bar.show()
+		cast_bar.value += cast_bar.step
 
 func generate_noisemap(noise_seed, frequency, oct, lac):
 	noise_map = FastNoiseLite.new()
@@ -63,6 +76,8 @@ func generate_biomes(width, height):
 			var pos = Vector2i(x, y)
 			var alt = altitude_noise_layer[pos]
 			
+			
+			
 			if alt < 0.9: # Deep 
 				tile_map.set_cell(pos, 4, Vector2i(0, 0), 0)
 				d_water.append(Vector2i(x, y))
@@ -81,7 +96,8 @@ func generate_biomes(width, height):
 			else: # Land
 				tile_map.set_cell(pos, 3, Vector2i(0,0), 0)
 				land.append(Vector2i(x, y))
-	
+	var map_size = tile_map.get_used_rect()
+	#print(map_size)
 
 func get_spawn() -> void:
 	if all_water.size() == 0:

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bsqwqnhsxgopl"
-path="res://.godot/imported/RowBoat.png-e1420edf4cf1ca90ab014eb33fb38abd.ctex"
+uid="uid://d1qr8lggykgxm"
+path="res://.godot/imported/Casting_Progress_Bar1.png-b72a93076f572eea4c5fa54c8fd0f297.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Sprites/BoatSprites/RowBoat.png"
-dest_files=["res://.godot/imported/RowBoat.png-e1420edf4cf1ca90ab014eb33fb38abd.ctex"]
+source_file="res://Assets/Sprites/Progress Bars/Casting_Progress_Bar1.png"
+dest_files=["res://.godot/imported/Casting_Progress_Bar1.png-b72a93076f572eea4c5fa54c8fd0f297.ctex"]
 
 [params]
 

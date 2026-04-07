@@ -1,9 +1,11 @@
 extends CharacterBody2D
 
 @onready var player : CharacterBody2D = $"."
-#@onready var terrain = $"../TerrainGeneration"
 @onready var main: Node2D = $".."
 @onready var sprite_2d: Sprite2D = $Sprite2D
+@onready var pole: AnimatedSprite2D = $Pole
+
+
 
 @export var max_speed : float = 5000
 var current_speed : float = 0
@@ -21,6 +23,10 @@ func _ready() -> void:
 	#print(player_spawn)
 	
 
+func _input(event): 
+	if event is InputEventMouseButton:
+		cast_loc(event.position)
+
 
 func _physics_process(delta: float) -> void:
 	var direction := Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
@@ -34,12 +40,10 @@ func _physics_process(delta: float) -> void:
 	velocity.y = lerp(velocity.y, input.y * max_speed, velocity_weight_y)
 	
 	
-	
 	target_angle = Vector2.UP.angle_to(velocity)
 	if velocity.length() > 0:
-		rotation = lerp(rotation, target_angle, delta * rot_speed)
-	if target_angle < 0:
-		sprite_2d.flip_h
+		rotation = lerp_angle(rotation, target_angle, delta * rot_speed)
+	
 	
 	var unstuck := Input.is_action_pressed("Unstuck")
 	if unstuck == true:
@@ -47,22 +51,17 @@ func _physics_process(delta: float) -> void:
 	else:
 		player.set_collision_mask_value(1, true)
 	
+	
+	
 	move_and_slide()
 
 
 
-#func process_movement() -> void:
-	## Get the input direction and handle the movement/deceleration.
-	## As good practice, you should replace UI actions with custom gameplay actions.
-	##var direction := Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
-	#
-	#if direction != Vector2.ZERO:
-		#velocity = direction * speed
-		#
-	#else:
-		#velocity = Vector2.ZERO
 
 func set_player_position(spawn_loc):
 	player.position = spawn_loc
-
 	return player.position
+
+func cast_loc(mouse_pos : Vector2): 
+	var cast_point : Vector2 = mouse_pos
+	print(cast_point)

@@ -6,6 +6,8 @@
 [ext_resource type="Texture2D" uid="uid://bxlxdedtl08e3" path="res://Assets/Sprites/Environment/Land/PinoCriollo.png" id="3_kry3j"]
 [ext_resource type="Texture2D" uid="uid://im32f06vvorf" path="res://Assets/Sprites/Environment/Land/Sand.png" id="4_6bp64"]
 [ext_resource type="Texture2D" uid="uid://bd5dlmahd12op" path="res://Assets/Sprites/Environment/Water/WaterDepths.png" id="4_21xkr"]
+[ext_resource type="Script" uid="uid://d1b4t4mtd2y3t" path="res://Scripts/camera.gd" id="4_344ge"]
+[ext_resource type="PackedScene" uid="uid://dt5vwwp07r86h" path="res://Scenes/cast_bar.tscn" id="7_6bp64"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_6bp64"]
 texture = ExtResource("4_6bp64")
@@ -50,7 +52,17 @@ z_index = 1
 script = ExtResource("2_jjvhh")
 max_speed = 300.0
 
-[node name="Camera2D" type="Camera2D" parent="Player" unique_id=1593159247]
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1593159247]
+script = ExtResource("4_344ge")
+
+[node name="CastBar" parent="Camera2D" unique_id=1549016178 instance=ExtResource("7_6bp64")]
+visible = false
+z_index = 1
+offset_left = -39.0
+offset_top = 38.000004
+offset_right = -7.0
+offset_bottom = 70.0
+scale = Vector2(2.4417243, 1.7213777)
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=858113104]
 tile_set = SubResource("TileSet_hptm8")

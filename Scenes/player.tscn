@@ -1,9 +1,10 @@
 [gd_scene format=3 uid="uid://clclvgvx3qnni"]
 
-[ext_resource type="Texture2D" uid="uid://bsqwqnhsxgopl" path="res://Assets/Sprites/BoatSprites/RowBoat.png" id="1_v0iea"]
+[ext_resource type="Texture2D" uid="uid://bsqwqnhsxgopl" path="res://Assets/Sprites/Player Assets/BoatSprites/RowBoat.png" id="1_v0iea"]
+[ext_resource type="PackedScene" uid="uid://dq3ch8s0t5ms5" path="res://Scenes/pole.tscn" id="2_cvnsp"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_cvnsp"]
-size = Vector2(14, 20)
+size = Vector2(12, 18)
 
 [node name="Player" type="CharacterBody2D" unique_id=2066116936]
 motion_mode = 1
@@ -12,5 +13,7 @@ motion_mode = 1
 texture = ExtResource("1_v0iea")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2010205202]
-position = Vector2(0, 1)
+position = Vector2(0, 2)
 shape = SubResource("RectangleShape2D_cvnsp")
+
+[node name="Pole" parent="." unique_id=1464981531 instance=ExtResource("2_cvnsp")]
