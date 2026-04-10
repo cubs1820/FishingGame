@@ -2,12 +2,72 @@
 
 [ext_resource type="PackedScene" uid="uid://clclvgvx3qnni" path="res://Scenes/player.tscn" id="1_8gbba"]
 [ext_resource type="Script" uid="uid://bm3or4mgmxo8y" path="res://Scripts/main.gd" id="1_jjvhh"]
-[ext_resource type="Script" uid="uid://dxjbrkbhaqt8y" path="res://Scripts/player.gd" id="2_jjvhh"]
 [ext_resource type="Texture2D" uid="uid://bxlxdedtl08e3" path="res://Assets/Sprites/Environment/Land/PinoCriollo.png" id="3_kry3j"]
 [ext_resource type="Texture2D" uid="uid://im32f06vvorf" path="res://Assets/Sprites/Environment/Land/Sand.png" id="4_6bp64"]
 [ext_resource type="Texture2D" uid="uid://bd5dlmahd12op" path="res://Assets/Sprites/Environment/Water/WaterDepths.png" id="4_21xkr"]
 [ext_resource type="Script" uid="uid://d1b4t4mtd2y3t" path="res://Scripts/camera.gd" id="4_344ge"]
+[ext_resource type="Texture2D" uid="uid://lw1hcaghsa4y" path="res://Assets/Sprites/Progress Bars/Bubbles/Casting_bar_bubble_frames1.png" id="6_1w6v2"]
 [ext_resource type="PackedScene" uid="uid://dt5vwwp07r86h" path="res://Scenes/cast_bar.tscn" id="7_6bp64"]
+[ext_resource type="Texture2D" uid="uid://bshl5fx26q4m5" path="res://Assets/Sprites/Progress Bars/Bubbles/Casting_bar_bubble_frames2.png" id="7_ueoa1"]
+[ext_resource type="Texture2D" uid="uid://db14xnianyrry" path="res://Assets/Sprites/Progress Bars/Bubbles/Casting_bar_bubble_frames11.png" id="8_6vcvc"]
+[ext_resource type="Texture2D" uid="uid://cl0hs1qmnc3ck" path="res://Assets/Sprites/Progress Bars/Bubbles/Casting_bar_bubble_frames12.png" id="9_7k868"]
+[ext_resource type="PackedScene" uid="uid://c1s0nav840pbu" path="res://Scenes/bobber.tscn" id="10_h1bgf"]
+[ext_resource type="Texture2D" uid="uid://cc0yug3wi5l3j" path="res://Assets/Sprites/Progress Bars/Bubbles/Casting_bar_bubble_frames13.png" id="10_hpc6h"]
+[ext_resource type="Texture2D" uid="uid://c5quc032up3hv" path="res://Assets/Sprites/Progress Bars/Bubbles/Casting_bar_bubble_frames14.png" id="11_kltya"]
+[ext_resource type="Texture2D" uid="uid://c8p3c7dg8d7wl" path="res://Assets/Sprites/Progress Bars/Bubbles/Casting_bar_bubble_frames15.png" id="12_e08e2"]
+[ext_resource type="Texture2D" uid="uid://b7qg7ti7o7byf" path="res://Assets/Sprites/Progress Bars/Bubbles/Casting_bar_bubble_frames16.png" id="13_neg2b"]
+[ext_resource type="Texture2D" uid="uid://bkpgfmdjrowwl" path="res://Assets/Sprites/Progress Bars/Bubbles/Casting_bar_bubble_frames17.png" id="14_r33sp"]
+[ext_resource type="Texture2D" uid="uid://byshr8dxgx8uq" path="res://Assets/Sprites/Progress Bars/Bubbles/Casting_bar_bubble_frames18.png" id="15_hdf80"]
+[ext_resource type="Texture2D" uid="uid://pj1xvmtuhg8h" path="res://Assets/Sprites/Progress Bars/Bubbles/Casting_bar_bubble_frames19.png" id="16_jwpg7"]
+[ext_resource type="Texture2D" uid="uid://clo0sctx0l87v" path="res://Assets/Sprites/Progress Bars/Bubbles/Casting_bar_bubble_frames3.png" id="17_k2e45"]
+[ext_resource type="Texture2D" uid="uid://bsj2km8yjeb63" path="res://Assets/Sprites/Progress Bars/Bubbles/Casting_bar_bubble_frames4.png" id="18_536cc"]
+[ext_resource type="Texture2D" uid="uid://dhqow8rong5ni" path="res://Assets/Sprites/Progress Bars/Bubbles/Casting_bar_bubble_frames5.png" id="19_aqgau"]
+[ext_resource type="Texture2D" uid="uid://cry5gnw5nqyny" path="res://Assets/Sprites/Progress Bars/Bubbles/Casting_bar_bubble_frames6.png" id="20_8cuat"]
+[ext_resource type="Texture2D" uid="uid://bjmke8teic1uf" path="res://Assets/Sprites/Progress Bars/Bubbles/Casting_bar_bubble_frames7.png" id="21_o1aky"]
+[ext_resource type="Texture2D" uid="uid://by42ct44irph4" path="res://Assets/Sprites/Progress Bars/Bubbles/Casting_bar_bubble_frames8.png" id="22_kwxat"]
+[ext_resource type="Texture2D" uid="uid://bb8agxhln5ppc" path="res://Assets/Sprites/Progress Bars/Bubbles/Casting_bar_bubble_frames9.png" id="23_aa8k8"]
+[ext_resource type="Texture2D" uid="uid://cfgyt5r4ftukv" path="res://Assets/Sprites/Progress Bars/Bubbles/Casting_bar_bubble_frames10.png" id="24_kqrg6"]
+
+[sub_resource type="AnimatedTexture" id="AnimatedTexture_nwwfm"]
+frames = 19
+frame_0/texture = ExtResource("6_1w6v2")
+frame_0/duration = 0.15
+frame_1/texture = ExtResource("7_ueoa1")
+frame_1/duration = 0.15
+frame_2/texture = ExtResource("17_k2e45")
+frame_2/duration = 0.08
+frame_3/texture = ExtResource("18_536cc")
+frame_3/duration = 0.08
+frame_4/texture = ExtResource("19_aqgau")
+frame_4/duration = 0.08
+frame_5/texture = ExtResource("20_8cuat")
+frame_5/duration = 0.08
+frame_6/texture = ExtResource("21_o1aky")
+frame_6/duration = 0.08
+frame_7/texture = ExtResource("22_kwxat")
+frame_7/duration = 0.08
+frame_8/texture = ExtResource("23_aa8k8")
+frame_8/duration = 0.08
+frame_9/texture = ExtResource("24_kqrg6")
+frame_9/duration = 0.08
+frame_10/texture = ExtResource("8_6vcvc")
+frame_10/duration = 0.08
+frame_11/texture = ExtResource("9_7k868")
+frame_11/duration = 0.08
+frame_12/texture = ExtResource("10_hpc6h")
+frame_12/duration = 0.08
+frame_13/texture = ExtResource("11_kltya")
+frame_13/duration = 0.08
+frame_14/texture = ExtResource("12_e08e2")
+frame_14/duration = 0.08
+frame_15/texture = ExtResource("13_neg2b")
+frame_15/duration = 0.08
+frame_16/texture = ExtResource("14_r33sp")
+frame_16/duration = 0.08
+frame_17/texture = ExtResource("15_hdf80")
+frame_17/duration = 0.08
+frame_18/texture = ExtResource("16_jwpg7")
+frame_18/duration = 16.0
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_6bp64"]
 texture = ExtResource("4_6bp64")
@@ -49,20 +109,25 @@ lacunarity = 2
 
 [node name="Player" parent="." unique_id=2066116936 instance=ExtResource("1_8gbba")]
 z_index = 1
-script = ExtResource("2_jjvhh")
-max_speed = 300.0
+
+[node name="Rod Tip" type="Marker2D" parent="Player" unique_id=1189115621]
+
+[node name="Bobber" parent="Player" unique_id=1662566350 instance=ExtResource("10_h1bgf")]
+visible = false
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1593159247]
+zoom = Vector2(1.2, 1.2)
 script = ExtResource("4_344ge")
 
 [node name="CastBar" parent="Camera2D" unique_id=1549016178 instance=ExtResource("7_6bp64")]
 visible = false
 z_index = 1
-offset_left = -39.0
-offset_top = 38.000004
-offset_right = -7.0
-offset_bottom = 70.0
-scale = Vector2(2.4417243, 1.7213777)
+offset_left = -71.0
+offset_top = 14.000002
+offset_right = -39.0
+offset_bottom = 46.0
+scale = Vector2(4.5008607, 3.1730368)
+texture_progress = SubResource("AnimatedTexture_nwwfm")
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=858113104]
 tile_set = SubResource("TileSet_hptm8")

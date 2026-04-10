@@ -1,0 +1,62 @@
+[gd_resource type="AnimatedTexture" format=3 uid="uid://s2skjadm38t2"]
+
+[ext_resource type="Texture2D" uid="uid://lw1hcaghsa4y" path="res://Assets/Sprites/Progress Bars/Bubbles/Casting_bar_bubble_frames1.png" id="1_6ydis"]
+[ext_resource type="Texture2D" uid="uid://bshl5fx26q4m5" path="res://Assets/Sprites/Progress Bars/Bubbles/Casting_bar_bubble_frames2.png" id="2_5pq4f"]
+[ext_resource type="Texture2D" uid="uid://db14xnianyrry" path="res://Assets/Sprites/Progress Bars/Bubbles/Casting_bar_bubble_frames11.png" id="3_48ksa"]
+[ext_resource type="Texture2D" uid="uid://cl0hs1qmnc3ck" path="res://Assets/Sprites/Progress Bars/Bubbles/Casting_bar_bubble_frames12.png" id="4_snwvw"]
+[ext_resource type="Texture2D" uid="uid://cc0yug3wi5l3j" path="res://Assets/Sprites/Progress Bars/Bubbles/Casting_bar_bubble_frames13.png" id="5_fv3ha"]
+[ext_resource type="Texture2D" uid="uid://c5quc032up3hv" path="res://Assets/Sprites/Progress Bars/Bubbles/Casting_bar_bubble_frames14.png" id="6_c1jso"]
+[ext_resource type="Texture2D" uid="uid://c8p3c7dg8d7wl" path="res://Assets/Sprites/Progress Bars/Bubbles/Casting_bar_bubble_frames15.png" id="7_it3jo"]
+[ext_resource type="Texture2D" uid="uid://b7qg7ti7o7byf" path="res://Assets/Sprites/Progress Bars/Bubbles/Casting_bar_bubble_frames16.png" id="8_6ql7j"]
+[ext_resource type="Texture2D" uid="uid://bkpgfmdjrowwl" path="res://Assets/Sprites/Progress Bars/Bubbles/Casting_bar_bubble_frames17.png" id="9_eifuy"]
+[ext_resource type="Texture2D" uid="uid://byshr8dxgx8uq" path="res://Assets/Sprites/Progress Bars/Bubbles/Casting_bar_bubble_frames18.png" id="10_rlj50"]
+[ext_resource type="Texture2D" uid="uid://pj1xvmtuhg8h" path="res://Assets/Sprites/Progress Bars/Bubbles/Casting_bar_bubble_frames19.png" id="11_k3avw"]
+[ext_resource type="Texture2D" uid="uid://clo0sctx0l87v" path="res://Assets/Sprites/Progress Bars/Bubbles/Casting_bar_bubble_frames3.png" id="12_tukwn"]
+[ext_resource type="Texture2D" uid="uid://bsj2km8yjeb63" path="res://Assets/Sprites/Progress Bars/Bubbles/Casting_bar_bubble_frames4.png" id="13_sxkta"]
+[ext_resource type="Texture2D" uid="uid://dhqow8rong5ni" path="res://Assets/Sprites/Progress Bars/Bubbles/Casting_bar_bubble_frames5.png" id="14_gk2au"]
+[ext_resource type="Texture2D" uid="uid://cry5gnw5nqyny" path="res://Assets/Sprites/Progress Bars/Bubbles/Casting_bar_bubble_frames6.png" id="15_7y1mp"]
+[ext_resource type="Texture2D" uid="uid://bjmke8teic1uf" path="res://Assets/Sprites/Progress Bars/Bubbles/Casting_bar_bubble_frames7.png" id="16_fhxpx"]
+[ext_resource type="Texture2D" uid="uid://by42ct44irph4" path="res://Assets/Sprites/Progress Bars/Bubbles/Casting_bar_bubble_frames8.png" id="17_dt4it"]
+[ext_resource type="Texture2D" uid="uid://bb8agxhln5ppc" path="res://Assets/Sprites/Progress Bars/Bubbles/Casting_bar_bubble_frames9.png" id="18_ga5j8"]
+[ext_resource type="Texture2D" uid="uid://cfgyt5r4ftukv" path="res://Assets/Sprites/Progress Bars/Bubbles/Casting_bar_bubble_frames10.png" id="19_6t1k6"]
+
+[resource]
+frames = 19
+frame_0/texture = ExtResource("1_6ydis")
+frame_0/duration = 0.15
+frame_1/texture = ExtResource("2_5pq4f")
+frame_1/duration = 0.15
+frame_2/texture = ExtResource("12_tukwn")
+frame_2/duration = 0.08
+frame_3/texture = ExtResource("13_sxkta")
+frame_3/duration = 0.08
+frame_4/texture = ExtResource("14_gk2au")
+frame_4/duration = 0.08
+frame_5/texture = ExtResource("15_7y1mp")
+frame_5/duration = 0.08
+frame_6/texture = ExtResource("16_fhxpx")
+frame_6/duration = 0.08
+frame_7/texture = ExtResource("17_dt4it")
+frame_7/duration = 0.08
+frame_8/texture = ExtResource("18_ga5j8")
+frame_8/duration = 0.08
+frame_9/texture = ExtResource("19_6t1k6")
+frame_9/duration = 0.08
+frame_10/texture = ExtResource("3_48ksa")
+frame_10/duration = 0.08
+frame_11/texture = ExtResource("4_snwvw")
+frame_11/duration = 0.08
+frame_12/texture = ExtResource("5_fv3ha")
+frame_12/duration = 0.08
+frame_13/texture = ExtResource("6_c1jso")
+frame_13/duration = 0.08
+frame_14/texture = ExtResource("7_it3jo")
+frame_14/duration = 0.08
+frame_15/texture = ExtResource("8_6ql7j")
+frame_15/duration = 0.08
+frame_16/texture = ExtResource("9_eifuy")
+frame_16/duration = 0.08
+frame_17/texture = ExtResource("10_rlj50")
+frame_17/duration = 0.08
+frame_18/texture = ExtResource("11_k3avw")
+frame_18/duration = 16.0

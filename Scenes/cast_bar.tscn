@@ -1,7 +1,8 @@
 [gd_scene format=3 uid="uid://dt5vwwp07r86h"]
 
-[ext_resource type="Texture2D" uid="uid://dyfv435gq3i14" path="res://Assets/Sprites/Progress Bars/Casting_Progress_BarV2.png" id="1_tqy20"]
-[ext_resource type="Texture2D" uid="uid://bwv3fh41yg2q3" path="res://Assets/Sprites/Progress Bars/Casting_Progress_Bar2.png" id="2_gcqy6"]
+[ext_resource type="Texture2D" uid="uid://bl8oe40nsfxq8" path="res://Assets/Sprites/Progress Bars/NewProgressBar.png" id="1_tqy20"]
+[ext_resource type="Texture2D" uid="uid://s2skjadm38t2" path="res://Assets/Sprites/Progress Bars/Bubbles/bubble_bar_fill.tres" id="2_gcqy6"]
+[ext_resource type="Script" uid="uid://dxq8240vqqx2d" path="res://Scenes/cast_bar.gd" id="21_s8syr"]
 
 [node name="CastBar" type="TextureProgressBar" unique_id=1549016178]
 offset_left = 13.0
@@ -10,3 +11,4 @@ offset_right = 45.0
 offset_bottom = 42.0
 texture_under = ExtResource("1_tqy20")
 texture_progress = ExtResource("2_gcqy6")
+script = ExtResource("21_s8syr")

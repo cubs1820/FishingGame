@@ -1,6 +1,5 @@
 extends Node2D
-
-
+class_name Main
 
 @onready var player: CharacterBody2D = $Player
 @onready var tile_map: TileMapLayer = $TileMapLayer
@@ -10,6 +9,7 @@ extends Node2D
 
 @export var mapw : int = 640
 @export var maph : int = 360
+
 
 var noise_map
 var altitude_noise_layer = {}
@@ -26,6 +26,7 @@ var altitude_noise_layer = {}
 var player_spawn : Vector2i
 var tilesize : int = 16
 
+# Map gen and spawn arrays
 var water_spawns : Array = []
 var near_sand : Array = []
 var all_water : Array = []
@@ -35,21 +36,37 @@ var d_water : Array = []
 var land : Array = []
 var sand : Array = []
 
+
+
+@onready var bobber: RigidBody2D = $Player/Bobber
+@onready var rod_tip: Marker2D = $"Player/Rod Tip"
+var mouse_pos : Vector2 = DisplayServer.mouse_get_position()
+var cast_state : bool
+
+
 func _ready() -> void:
 	altitude_noise_layer = generate_noisemap(seedd, freq, octave, lacunarity)
 	generate_biomes(mapw, maph)
 	coord_search()
 	get_spawn()
 	SignalBus.main_ready.emit(player_spawn)
+	SignalBus.casting.connect(casting)
 
-func _process(delta):
-	if Input.is_action_just_released("Cast"):
-		cast_bar.hide()
-		cast_bar.value = 0
-		pole.play()
-	if Input.is_action_pressed("Cast"):
+func _process(_delta):
+	pass
+
+
+func casting(check_casting : bool):
+	cast_state = check_casting
+	if cast_state == true:
 		cast_bar.show()
 		cast_bar.value += cast_bar.step
+	else:
+		cast_bar.hide()
+		cast_bar.value = 0
+	
+
+
 
 func generate_noisemap(noise_seed, frequency, oct, lac):
 	noise_map = FastNoiseLite.new()

@@ -1,13 +1,26 @@
 [gd_scene format=3 uid="uid://clclvgvx3qnni"]
 
+[ext_resource type="Script" uid="uid://dxjbrkbhaqt8y" path="res://Scripts/player.gd" id="1_6t5aa"]
 [ext_resource type="Texture2D" uid="uid://bsqwqnhsxgopl" path="res://Assets/Sprites/Player Assets/BoatSprites/RowBoat.png" id="1_v0iea"]
 [ext_resource type="PackedScene" uid="uid://dq3ch8s0t5ms5" path="res://Scenes/pole.tscn" id="2_cvnsp"]
+[ext_resource type="Texture2D" uid="uid://by7e6jre5qmr2" path="res://Assets/Sprites/Progress Bars/Rope/Casting_bar_rope3.png" id="2_pu2lt"]
+[ext_resource type="Texture2D" uid="uid://dx32pclvlr4x2" path="res://Assets/Sprites/Progress Bars/Rope/Casting_bar_rope4.png" id="3_ukyrk"]
+[ext_resource type="Texture2D" uid="uid://bmaf4edfifjn1" path="res://Assets/Sprites/Progress Bars/Rope/Casting_bar_rope5.png" id="4_7dp3o"]
+[ext_resource type="Texture2D" uid="uid://3i7srglt32q5" path="res://Assets/Sprites/Progress Bars/Rope/Casting_bar_rope6.png" id="5_h4iuc"]
+[ext_resource type="Texture2D" uid="uid://cmk7dwjj0w4pt" path="res://Assets/Sprites/Progress Bars/Rope/Casting_bar_rope7.png" id="6_fd4e3"]
+[ext_resource type="Texture2D" uid="uid://2xqb0a6su6ee" path="res://Assets/Sprites/Progress Bars/Rope/Casting_bar_rope8.png" id="7_qqcod"]
+[ext_resource type="Texture2D" uid="uid://prjavlnouuae" path="res://Assets/Sprites/Progress Bars/Rope/Casting_bar_rope9.png" id="8_igrcy"]
+[ext_resource type="Texture2D" uid="uid://dmdj35kslxq5o" path="res://Assets/Sprites/Progress Bars/Rope/Casting_bar_rope10.png" id="9_fs7ks"]
+[ext_resource type="Texture2D" uid="uid://dlkjeotgcq0xx" path="res://Assets/Sprites/Progress Bars/Rope/Casting_bar_rope11.png" id="10_l6n3p"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_cvnsp"]
 size = Vector2(12, 18)
 
 [node name="Player" type="CharacterBody2D" unique_id=2066116936]
 motion_mode = 1
+script = ExtResource("1_6t5aa")
+progress_animation = Array[CompressedTexture2D]([ExtResource("2_pu2lt"), ExtResource("3_ukyrk"), ExtResource("4_7dp3o"), ExtResource("5_h4iuc"), ExtResource("6_fd4e3"), ExtResource("7_qqcod"), ExtResource("8_igrcy"), ExtResource("9_fs7ks"), ExtResource("10_l6n3p")])
+max_speed = 300.0
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=162872468]
 texture = ExtResource("1_v0iea")
@@ -17,3 +30,4 @@ position = Vector2(0, 2)
 shape = SubResource("RectangleShape2D_cvnsp")
 
 [node name="Pole" parent="." unique_id=1464981531 instance=ExtResource("2_cvnsp")]
+position = Vector2(6, -1)
