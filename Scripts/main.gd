@@ -14,7 +14,7 @@ class_name Main
 var noise_map
 var altitude_noise_layer = {}
 
-@export var freq : float = 0.004 # Good gen: (0.004, 1345), (.009, 1000000000000000)
+@export var freq : float = 0.004 # Good gen(freq, seed, octave, lac): (.009, 7272727, 10, 2), (.009, 69420, 10, 2)
 @export var seedd : int  # 1345
 @export var octave : int = 0
 @export var lacunarity : int = 0
@@ -38,33 +38,32 @@ var sand : Array = []
 
 
 
-@onready var bobber: RigidBody2D = $Player/Bobber
-@onready var rod_tip: Marker2D = $"Player/Rod Tip"
 var mouse_pos : Vector2 = DisplayServer.mouse_get_position()
 var cast_state : bool
 
 
 func _ready() -> void:
+	#Input.set_mouse_mode(4)
 	altitude_noise_layer = generate_noisemap(seedd, freq, octave, lacunarity)
 	generate_biomes(mapw, maph)
 	coord_search()
 	get_spawn()
 	SignalBus.main_ready.emit(player_spawn)
-	SignalBus.casting.connect(casting)
+	#SignalBus.casting.connect(casting)
 
 func _process(_delta):
 	pass
 
 
-func casting(check_casting : bool):
-	cast_state = check_casting
-	if cast_state == true:
-		cast_bar.show()
-		cast_bar.value += cast_bar.step
-	else:
-		cast_bar.hide()
-		cast_bar.value = 0
-	
+#func casting(check_casting : bool):
+	#cast_state = check_casting
+	#if cast_state == true:
+		#cast_bar.show()
+		#cast_bar.value += cast_bar.step
+	#else:
+		#cast_bar.hide()
+		#cast_bar.value = 0
+	#
 
 
 
@@ -113,7 +112,7 @@ func generate_biomes(width, height):
 			else: # Land
 				tile_map.set_cell(pos, 3, Vector2i(0,0), 0)
 				land.append(Vector2i(x, y))
-	var map_size = tile_map.get_used_rect()
+	var _map_size = tile_map.get_used_rect()
 	#print(map_size)
 
 func get_spawn() -> void:

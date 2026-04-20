@@ -20,7 +20,6 @@ size = Vector2(12, 18)
 motion_mode = 1
 script = ExtResource("1_6t5aa")
 progress_animation = Array[CompressedTexture2D]([ExtResource("2_pu2lt"), ExtResource("3_ukyrk"), ExtResource("4_7dp3o"), ExtResource("5_h4iuc"), ExtResource("6_fd4e3"), ExtResource("7_qqcod"), ExtResource("8_igrcy"), ExtResource("9_fs7ks"), ExtResource("10_l6n3p")])
-max_speed = 300.0
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=162872468]
 texture = ExtResource("1_v0iea")

@@ -27,7 +27,12 @@ animations = [{
 
 [node name="Pole" type="AnimatedSprite2D" unique_id=295906405]
 sprite_frames = SubResource("SpriteFrames_xelu2")
-frame_progress = 1.0
 centered = false
 offset = Vector2(-10.35067, -21.85188)
 script = ExtResource("2_ie17u")
+
+[node name="Rod Tip" type="Marker2D" parent="." unique_id=344746176]
+position = Vector2(18, -10)
+
+[node name="Rod Tip2" type="Marker2D" parent="." unique_id=714304772]
+position = Vector2(-6, -10)
