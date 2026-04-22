@@ -147,6 +147,7 @@ script = ExtResource("10_neg2b")
 metadata/_custom_type_script = "uid://h6wadihpje5j"
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1593159247]
+zoom = Vector2(1.5, 1.5)
 script = ExtResource("4_344ge")
 
 [node name="CastBar" parent="Camera2D" unique_id=1549016178 instance=ExtResource("7_6bp64")]

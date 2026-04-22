@@ -11,7 +11,6 @@ var mouse_pos : Vector2
 
 
 func _ready() -> void:
-	SignalBus.cast_power.connect(set_cast_power)
 	mouse_pos = get_viewport().get_mouse_position()
 	
 	
@@ -47,9 +46,3 @@ func handle_input(_event : InputEvent) -> void:
 		SignalBus.casting.emit(is_casting)
 		state_machine.change_state("lineinair")
 	pass
-
-
-
-func set_cast_power(power) -> void:
-	cast_pow = power
-	
