@@ -37,5 +37,6 @@ func change_state(new_state_name : String) -> void:
 	
 	if current_state:
 		current_state.enter()
-	
-	
+
+func check_state() -> void:
+	SignalBus.current_state.emit(current_state)

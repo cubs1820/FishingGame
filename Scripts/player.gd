@@ -4,7 +4,7 @@ extends CharacterBody2D
 @onready var player : CharacterBody2D = $"."
 @onready var main: Node2D = $".."
 @onready var sprite_2d: Sprite2D = $Sprite2D
-@onready var pole: AnimatedSprite2D = $Pole
+@onready var pole: CharacterBody2D = $Pole
 #@onready var rod_tip: Marker2D = $"Pole/Rod Tip"
 @onready var rod_tip: Marker2D = $"Pole/Rod Tip"
 

@@ -12,3 +12,16 @@ signal cast_power(power)
 signal pole_dir(dir)
 
 # Current State
+signal current_state(state)
+
+# Bobber exists
+signal bobber_ready(is_ready)
+
+# Bobber Landed
+signal bobber_landed(has_landed)
+
+# Bobber gposition
+signal bobber_position(velo)
+
+# Bobber landing position
+signal bobber_land_position(pos)

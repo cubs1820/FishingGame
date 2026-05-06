@@ -1,38 +1,17 @@
 [gd_scene format=3 uid="uid://dq3ch8s0t5ms5"]
 
-[ext_resource type="Texture2D" uid="uid://dymxyqrbblb6v" path="res://Assets/Sprites/Player Assets/Fishing Poles/Fishing Pole1-sheet.png" id="1_x01pd"]
+[ext_resource type="Texture2D" uid="uid://dl5rikynyqaec" path="res://Assets/Sprites/Player Assets/Fishing Poles/Fishing Pole1.png" id="1_x01pd"]
 [ext_resource type="Script" uid="uid://bbquvfjub3uin" path="res://Scripts/pole.gd" id="2_ie17u"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_x01pd"]
-atlas = ExtResource("1_x01pd")
-region = Rect2(0, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_ie17u"]
-atlas = ExtResource("1_x01pd")
-region = Rect2(32, 0, 32, 32)
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_xelu2"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_x01pd")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_ie17u")
-}],
-"loop": false,
-"name": &"default",
-"speed": 5.0
-}]
-
-[node name="Pole" type="AnimatedSprite2D" unique_id=295906405]
-sprite_frames = SubResource("SpriteFrames_xelu2")
-centered = false
-offset = Vector2(-10.35067, -21.85188)
+[node name="Pole" type="CharacterBody2D" unique_id=1867808954]
+motion_mode = 1
 script = ExtResource("2_ie17u")
 
-[node name="Rod Tip" type="Marker2D" parent="." unique_id=344746176]
-position = Vector2(18, -10)
+[node name="PoleSprite" type="Sprite2D" parent="." unique_id=2122699210]
+position = Vector2(3, -3)
+scale = Vector2(0.8125, 0.8125)
+texture = ExtResource("1_x01pd")
+offset = Vector2(7, -6)
 
-[node name="Rod Tip2" type="Marker2D" parent="." unique_id=714304772]
-position = Vector2(-6, -10)
+[node name="Rod Tip" type="Marker2D" parent="." unique_id=344746176]
+position = Vector2(17, -14)

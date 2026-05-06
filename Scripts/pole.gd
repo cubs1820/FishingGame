@@ -1,35 +1,38 @@
-extends AnimatedSprite2D
+extends CharacterBody2D
 
 @onready var player: CharacterBody2D = $".."
 
 var og_bobber_pos : Vector2
 @onready var rod_tip: Marker2D = $"Rod Tip"
-@onready var rod_tip2: Marker2D = $"Rod Tip2"
+var tip_pos : Vector2
 
-var rt2 : Vector2
-@onready var pole: AnimatedSprite2D = $"."
+@onready var pole_sprite: Sprite2D = $PoleSprite
+
+@onready var pole: CharacterBody2D = $"."
 var rangex : float
 var rangey : float
 
 var is_casting : bool = false
 var mouse_pos : Vector2
 var last_mouse_pos : Vector2
-var cur_state : String
+var cur_state : State
 
 func _ready() -> void:
 	SignalBus.casting.connect(pole_flick)
 	SignalBus.pole_dir.connect(casting_pole_dir)
+	SignalBus.current_state.connect(pole_freeze)
 	
-	
-	rt2 = rod_tip2.position
 
 func pole_flick(check_casting) -> void:
 	is_casting = check_casting
 	if check_casting != true:
-		pole.set_frame(0)
+		#pole.set_frame(0)
+		pole_sprite.set_rotation_degrees(0)
 	if check_casting == true:
-		pole.set_frame(1)
-		
+		#pole.set_frame(1)
+		mouse_pos = get_global_mouse_position()
+		look_at(mouse_pos)
+		pole_sprite.set_rotation_degrees(-45)
 
 
 func casting_pole_dir(dir : Vector2):
@@ -37,30 +40,30 @@ func casting_pole_dir(dir : Vector2):
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
-	mouse_pos = get_global_mouse_position()
 	
-	if mouse_pos.x < player.position.x:
-		pole.flip_v = true
-		pole.offset.x = -7
-		
+	tip_pos = rod_tip.global_position
+
 	
-	else:
-		pole.flip_v = false
-		pole.offset.x = -10
-		
-	
-
-	if is_casting == true:
-		look_at(last_mouse_pos)
-		#print("looking at last_mouse_pos")
-	else:
-		look_at(mouse_pos)
-		#print("looking at mouse_pos")
-
-
-
-#func pole_freeze() -> void:
-	#if is_casting == true:
-		#look_at(last_mouse_pos)
+	#if mouse_pos.x < player.position.x:
+		#pole_sprite.flip_v = true
+		##pole_sprite.offset.x = 13
+		#
+	#
 	#else:
-		#look_at(mouse_pos)
+		#pole_sprite.flip_v = false
+		##pole_sprite.offset.x = 7
+		##pole_sprite.offset.y = 3
+		
+	
+	pole_freeze()
+
+func get_state(state) -> void:
+	cur_state = state
+
+func pole_freeze() -> void:
+	
+	match cur_state:
+		CastState, LineInAir, ReelState, LineOutState:
+			pole.set_lock_rotation_enabled(true)
+		_:
+			pass

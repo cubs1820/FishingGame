@@ -1,19 +1,24 @@
 [gd_scene format=3 uid="uid://c1s0nav840pbu"]
 
 [ext_resource type="Texture2D" uid="uid://b1kqioca3e8gc" path="res://Assets/Sprites/Player Assets/Fishing Poles/Bobber1.png" id="1_c26io"]
+[ext_resource type="Script" uid="uid://cf5w4b1l7kfsn" path="res://Scripts/bobber.gd" id="1_k5kt6"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_k5kt6"]
 radius = 3.0
 height = 6.0
 
-[node name="Bobber" type="CharacterBody2D" unique_id=1334023606]
+[node name="Bobber" type="RigidBody2D" unique_id=1885282438]
 collision_layer = 0
 collision_mask = 0
-motion_mode = 1
-platform_on_leave = 2
+mass = 0.098
+linear_damp = 1.0
+script = ExtResource("1_k5kt6")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1993306498]
 shape = SubResource("CapsuleShape2D_k5kt6")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1127011785]
 texture = ExtResource("1_c26io")
+
+[connection signal="tree_entered" from="." to="." method="_on_tree_entered"]
+[connection signal="tree_exited" from="." to="." method="_on_tree_exited"]

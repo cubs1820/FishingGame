@@ -9,7 +9,7 @@ var decel : float = 5
 var cast_boat_speed : float = 50
 var cast_boat_decel : float = 5
 
-var rot_speed : float = 30
+var rot_speed : float = 15
 var target_angle : float
 
 func enter() -> void:

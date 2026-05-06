@@ -3,7 +3,10 @@ class_name Main
 
 @onready var player: CharacterBody2D = $Player
 @onready var tile_map: TileMapLayer = $TileMapLayer
-@onready var pole: AnimatedSprite2D = $Player/Pole
+@onready var pole: CharacterBody2D = $Player/Pole
+@onready var rod_tip: Marker2D = $"Player/Pole/Rod Tip"
+
+#@onready var bobber: RigidBody2D = $Player/Bobber
 
 @onready var cast_bar: TextureProgressBar = $Camera2D/CastBar
 
@@ -41,6 +44,10 @@ var sand : Array = []
 var mouse_pos : Vector2 = DisplayServer.mouse_get_position()
 var cast_state : bool
 
+# Draw Fishing Line vars
+var distance_traveled : float
+var fish_line : Line2D
+
 
 func _ready() -> void:
 	#Input.set_mouse_mode(4)
@@ -49,7 +56,11 @@ func _ready() -> void:
 	coord_search()
 	get_spawn()
 	SignalBus.main_ready.emit(player_spawn)
-	#SignalBus.casting.connect(casting)
+	#SignalBus.bobber_ready.connect(fishing_line)
+	#fish_line = Global.line
+	#fish_line.width = .5
+	#fish_line.antialiased = true
+	#bobber.global_position = rod_tip.global_position
 
 func _process(_delta):
 	pass
@@ -143,3 +154,11 @@ func coord_search() -> void:
 			#print(plusx, plusy)
 			search = Vector2i(plusx, plusy)
 			near_sand.append(search)
+
+func fishing_line(bobber_ready) -> void:
+	#if bobber_ready == true:   
+	#Try moving draw line function to main script so that the line exists
+	# and updates as long as the bobber is in the scene tree
+	
+	pass
+	

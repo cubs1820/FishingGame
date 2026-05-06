@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://bfge34coe33g5"]
+
+[ext_resource type="PackedScene" uid="uid://c1s0nav840pbu" path="res://Scenes/bobber.tscn" id="1_rn3ja"]
+
+[node name="FishLine" type="Node2D" unique_id=1811194289]
+
+[node name="Line2D" type="Line2D" parent="." unique_id=1651150695]
+points = PackedVector2Array(0, 1, 0, 2, 0, 3, 0, 4, 0, 5)
+width = 1.0
+joint_mode = 1
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="PinJoint2D" type="PinJoint2D" parent="." unique_id=436982659]
+position = Vector2(0, 5)
+node_b = NodePath("../Bobber")
+
+[node name="Bobber" parent="." unique_id=1885282438 instance=ExtResource("1_rn3ja")]
+position = Vector2(0, 8)
