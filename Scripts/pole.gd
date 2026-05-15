@@ -26,10 +26,8 @@ func _ready() -> void:
 func pole_flick(check_casting) -> void:
 	is_casting = check_casting
 	if check_casting != true:
-		#pole.set_frame(0)
 		pole_sprite.set_rotation_degrees(0)
 	if check_casting == true:
-		#pole.set_frame(1)
 		mouse_pos = get_global_mouse_position()
 		look_at(mouse_pos)
 		pole_sprite.set_rotation_degrees(-45)
@@ -40,9 +38,8 @@ func casting_pole_dir(dir : Vector2):
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
-	
+	SignalBus.rod_tip_pos.emit(rod_tip.position)
 	tip_pos = rod_tip.global_position
-
 	
 	#if mouse_pos.x < player.position.x:
 		#pole_sprite.flip_v = true

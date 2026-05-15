@@ -1,6 +1,7 @@
 extends RigidBody2D
 
 var bobber_exists : bool = false
+var within_radius : bool = false
 
 func _on_tree_entered() -> void:
 	bobber_exists = true

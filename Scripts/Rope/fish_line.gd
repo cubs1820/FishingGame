@@ -13,9 +13,13 @@ class_name FishLine
 @onready var line2d: Line2D = $Line2D
 #@onready var bobber: RigidBody2D = $Bobber
 #onready var bobSprite: Sprite2D = $Bobber/Sprite2D
-@onready var pole: CharacterBody2D = $".."
+#@onready var pole: CharacterBody2D = $".."
 @onready var bobber: RigidBody2D = $Bobber
 
+var parent
+var player
+var pole
+var pole_tip : Vector2
 
 var pos : PackedVector2Array
 var posPrev : PackedVector2Array
@@ -33,6 +37,7 @@ func _ready() -> void:
 	SignalBus.bobber_landed.connect(bobbber_landed)
 	SignalBus.bobber_position.connect(bob_velocity)
 	SignalBus.bobber_land_position.connect(bob_land_pos)
+	SignalBus.rod_tip_pos.connect(rod_tip_update)
 	pointCount = get_pointCount(rope_length)
 	resize_arrays()
 	init_position()
@@ -51,26 +56,31 @@ func init_position() -> void:
 	position = Vector2.ZERO
 
 func _process(delta : float) -> void:
-	pos[0] = rod_tip.position
+	pos.set(0, pole_tip)
 	update_points(delta)
 	#draw_line1()
 	update_constraint()
 	pos.set(pos.size() - 1, bobber.position)
+	
 	if has_landed == true:
 		bobber.freeze = true
 	#update_constraint()  can call again to tighten rope
+	
+	parent = self.get_parent()
+	#print(parent)
+	
 	
 	# send points to line2d for drawing
 	line2d.points = pos
 
 func update_points(delta) -> void:
 	for i in range(pointCount):
-		# if not first or last || first if not pinned || last if not pinned
-		if (i != 0 && i != pointCount - 1) || (i == 0 && !startPin) || (i == pointCount - 1 && !endPin):
+		if i == 0:
+			pos[i] = pole_tip
+		else:
 			var velocity = (pos[i] - posPrev[i]) * dampening #bob_velo 
 			posPrev[i] = pos[i]
 			pos[i] += velocity + (gravity * delta)
-			
 
 
 func update_constraint() -> void:
@@ -111,31 +121,8 @@ func bob_velocity(velo) -> void:
 func bob_land_pos(blp):
 	bob_lp = blp
 
+func rod_tip_update(pos):
+	pole_tip = pos
+
 func set_rope_length(length : int):
 	rope_length = length
-
-#func draw_line1() -> void:
-	#var init_pos : Vector2 = rod_tip.global_position
-	#var fin_pos : Vector2 = bobber.global_position 
-	#var cast_dir : int
-	#var step = 0.1
-	#
-	#if fin_pos.x > 0:
-		#cast_dir = -1
-	#else:
-		#cast_dir = 1
-	#
-	#var init_point = init_pos - fin_pos
-	#
-	## Parabola
-	#var a = pow(pow(init_point.x, 2) / init_point.y, -1)
-	#distance_traveled = 0.0
-	#
-	##
-	#var y = a * pow(distance_traveled, 2)
-	#line2d.add_point(Vector2(distance_traveled, y) + fin_pos) #Vector2(distance_traveled, y) + fin_pos
-	#
-	#while (abs(distance_traveled) < abs(fin_pos.x - init_pos.x)):
-		#distance_traveled += step * (cast_dir * -1)
-		#
-	#

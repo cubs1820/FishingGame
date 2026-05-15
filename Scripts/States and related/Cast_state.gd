@@ -26,7 +26,7 @@ func enter() -> void:
 
 func _process(_delta: float) -> void:
 	var character = state_machine.get_parent()
-	character.velocity = character.velocity * Global.GRAVITY
+	character.velocity = character.velocity * Global.casting_grav
 	
 	if is_casting == true:
 		SignalBus.casting.emit(is_casting)

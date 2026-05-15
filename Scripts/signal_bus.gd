@@ -25,3 +25,6 @@ signal bobber_position(velo)
 
 # Bobber landing position
 signal bobber_land_position(pos)
+
+# Rod tip location
+signal rod_tip_pos(pos)

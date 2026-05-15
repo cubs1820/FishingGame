@@ -57,7 +57,7 @@ func enter() -> void:
 	final_pos = character.get_global_mouse_position()
 	pinjoint = character.get_node("Pole/FishLine/PinJoint2D")
 	main_Scene = character.get_parent()
-	character.velocity = character.velocity * Global.GRAVITY
+	character.velocity = character.velocity * Global.casting_grav
 	
 	# Spawn bobber / When adding trolling, add bobber as child of character so that the bobber follows the player
 	#var new_bob = Global.bobber_scene.instantiate()
@@ -155,10 +155,12 @@ func land() -> void:
 	#bobber.get_node("Sprite2D").position.y = 0
 	line.reparent($"../../..")
 	if main_Scene.get_child(3):
-		var new_line = main_Scene.get_child(3)
-		new_line.set_rope_length(15)
-		#var new_pin = new_line.get_child(1)
-		#new_pin.node_a = pole.get_path()
+		var line_node = main_Scene.get_child(3)
+		var nline = line_node.get_child(0)
+		#var new_line = FishLine.new()
+		#new_line.set_rope_length(20)
+		#new_line.pos[0] = rod_tip.global_position
+		#nline.hide()
 		pole.set_disable_mode(4)
 	else:
 		print("Line reparenting failed")
