@@ -15,9 +15,9 @@ var reel_speed : float = 10
 func enter() -> void:
 	character = state_machine.get_parent()
 	main = character.get_parent()
+	pole_node = character.get_child(2)
 	fishline_node = main.get_child(3)
-	pole_node = main.get_child(2)
-	rod_tip = main.get_child(1)
+	rod_tip = pole_node.get_child(1)
 	bobber = fishline_node.get_child(1)
 	bobber_pos = bobber.global_position
 	character.velocity = character.velocity * Global.GRAVITY
@@ -27,11 +27,14 @@ func enter() -> void:
 func _physics_update(_delta: float) -> void:
 	if Input.is_action_pressed("Reel"):
 		print("Reeling in")
+		# maybe change to be an area 2d that the bobber enters to reset pole
 		if bobber.global_position.distance_to(character.global_position) > 50:
 			on_reel_pressed()
-		# add if statement to break while loop when bobber enters area2d around player model
 		else:
+			#character.queue_free()
 			fishline_node.queue_free()
+			#pole_node.reset()
+			pole_node.queue_free()
 			state_machine.change_state("idlestate")
 
 func handle_input(_event : InputEvent):
@@ -44,4 +47,4 @@ func handle_input(_event : InputEvent):
 
 func on_reel_pressed() -> void:
 	var tween = create_tween()
-	tween.tween_property(bobber, "global_position", rod_tip.position, 3).set_trans(Tween.TRANS_LINEAR).set_ease(Tween.EASE_IN_OUT)
+	tween.tween_property(bobber, "global_position", rod_tip.global_position, 3).set_trans(Tween.TRANS_LINEAR).set_ease(Tween.EASE_IN_OUT)

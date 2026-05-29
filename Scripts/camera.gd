@@ -6,4 +6,7 @@ extends Camera2D
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
-	camera.global_position = player.global_position
+	if player != null:
+		camera.global_position = player.global_position
+	else:
+		pass

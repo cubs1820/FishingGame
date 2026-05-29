@@ -2,7 +2,6 @@ extends CharacterBody2D
 
 @onready var player: CharacterBody2D = $".."
 
-var og_bobber_pos : Vector2
 @onready var rod_tip: Marker2D = $"Rod Tip"
 var tip_pos : Vector2
 
@@ -41,17 +40,6 @@ func _process(_delta: float) -> void:
 	SignalBus.rod_tip_pos.emit(rod_tip.position)
 	tip_pos = rod_tip.global_position
 	
-	#if mouse_pos.x < player.position.x:
-		#pole_sprite.flip_v = true
-		##pole_sprite.offset.x = 13
-		#
-	#
-	#else:
-		#pole_sprite.flip_v = false
-		##pole_sprite.offset.x = 7
-		##pole_sprite.offset.y = 3
-		
-	
 	pole_freeze()
 
 func get_state(state) -> void:
@@ -64,3 +52,6 @@ func pole_freeze() -> void:
 			pole.set_lock_rotation_enabled(true)
 		_:
 			pass
+
+func reset() -> void:
+	pole_sprite.set_rotation_degrees(0)

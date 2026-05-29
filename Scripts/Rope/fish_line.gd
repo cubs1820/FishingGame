@@ -1,6 +1,6 @@
 extends Node2D
 
-class_name FishLine
+#class_name FishLine
 
 @export var rope_length : float = 8
 @export var constrain : float = 1 # distance between points

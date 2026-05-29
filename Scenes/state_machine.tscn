@@ -3,7 +3,6 @@
 [ext_resource type="Script" uid="uid://dx8s1ckrgrd0h" path="res://Scripts/States and related/StateMachine.gd" id="1_ah856"]
 [ext_resource type="Script" uid="uid://defh5v31crehn" path="res://Scripts/States and related/Idle_state.gd" id="2_ahvgy"]
 [ext_resource type="Script" uid="uid://corg45eo7fw3" path="res://Scripts/States and related/move_state.gd" id="3_julof"]
-[ext_resource type="Script" uid="uid://bwq2b5c2ecvxs" path="res://Scripts/States and related/Unstuck_state.gd" id="4_irr8o"]
 [ext_resource type="Script" uid="uid://b3h8llwljmbvw" path="res://Scripts/States and related/Cast_state.gd" id="5_36loq"]
 [ext_resource type="Script" uid="uid://dklbd0fbtuy0i" path="res://Scripts/States and related/Line_out_state.gd" id="6_m7i3g"]
 [ext_resource type="Script" uid="uid://b62bd51744wtw" path="res://Scripts/States and related/Reel_state.gd" id="7_i31gq"]
@@ -21,10 +20,6 @@ metadata/_custom_type_script = "uid://defh5v31crehn"
 [node name="MoveState" type="Node" parent="." unique_id=680822495]
 script = ExtResource("3_julof")
 metadata/_custom_type_script = "uid://corg45eo7fw3"
-
-[node name="UnstuckState" type="Node" parent="." unique_id=2036082099]
-script = ExtResource("4_irr8o")
-metadata/_custom_type_script = "uid://bwq2b5c2ecvxs"
 
 [node name="CastState" type="Node" parent="." unique_id=68390468]
 script = ExtResource("5_36loq")
