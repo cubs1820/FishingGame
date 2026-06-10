@@ -1,7 +1,7 @@
 extends Node2D
 
 var map_array : Array = []
-var pixel_color : Array = []
+#var pixel_color : Array = []
 #@export var noise_map : Image
 var noise_map : Image
 var sorted_array : Array = []
@@ -40,11 +40,11 @@ func _ready():
 		push_error("MapLayer reference failed")
 		return
 	# Image
-	noise_map = Image.load_from_file("res://Assets/Sprites/Environment/Noise Maps/Noise_map1152x648num2.png")
-	map_w = noise_map.get_width()
-	map_h = noise_map.get_height()
+	#noise_map = Image.load_from_file("res://Assets/Sprites/Environment/Noise Maps/Noise_map1152x648num2.png")
+	#map_w = noise_map.get_width()
+	#map_h = noise_map.get_height()
 	
-	grab_pixel_color()
+	#grab_pixel_color()
 
 	sorted_array.sort()
 	
@@ -74,20 +74,21 @@ func _ready():
 	#print(water_spawns)
 	
 
-func grab_pixel_color() -> void:
-	for y in range(map_h):
-		for x in range(map_w):
-			var color = noise_map.get_pixel(x, y)
-			var color_value : float = color.b #taking the blue color value, RGB values are all the same for the noise map pixels
-			
-			pixel_color.append(snappedf(color_value, 0.01))
-			
-			if pixel_color.size() == map_w:
-				map_array.append(pixel_color.duplicate())
-				sorted_array.append_array(pixel_color)
-				pixel_color.clear()
-			
-	
+# Previous implementation
+#func grab_pixel_color() -> void:
+	#for y in range(map_h):
+		#for x in range(map_w):
+			#var color = noise_map.get_pixel(x, y)
+			#var color_value : float = color.b #taking the blue color value, RGB values are all the same for the noise map pixels
+			#
+			#pixel_color.append(snappedf(color_value, 0.01))
+			#
+			#if pixel_color.size() == map_w:
+				#map_array.append(pixel_color.duplicate())
+				#sorted_array.append_array(pixel_color)
+				#pixel_color.clear()
+
+
 func place_land() -> void:
 	for x in range(map_array.size()):
 		for y in range(map_array[x].size()):

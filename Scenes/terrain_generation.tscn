@@ -30,6 +30,7 @@ texture = ExtResource("4_bv4p3")
 0:2/0 = 0
 
 [sub_resource type="TileSet" id="TileSet_48jro"]
+tile_layout = 5
 physics_layer_0/collision_layer = 1
 sources/1 = SubResource("TileSetAtlasSource_bv4p3")
 sources/3 = SubResource("TileSetAtlasSource_oc3cl")
@@ -40,3 +41,4 @@ script = ExtResource("1_wq1yf")
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1033683159]
 tile_set = SubResource("TileSet_48jro")
+occlusion_enabled = false

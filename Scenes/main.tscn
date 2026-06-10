@@ -126,6 +126,12 @@ sources/1 = SubResource("TileSetAtlasSource_6bp64")
 sources/3 = SubResource("TileSetAtlasSource_344ge")
 sources/4 = SubResource("TileSetAtlasSource_ynf5e")
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_s8vy0"]
+size = Vector2(159.5, 5781.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jut3y"]
+size = Vector2(10285.5, 123.5)
+
 [node name="main" type="Node2D" unique_id=1449984821]
 script = ExtResource("1_jjvhh")
 freq = 0.009
@@ -199,7 +205,7 @@ metadata/_custom_type_script = "uid://defh5v31crehn"
 
 [node name="MoveState" type="Node" parent="Player/StateMachine" unique_id=83090813]
 script = ExtResource("5_kltya")
-max_speed = 100.0
+max_speed = 500.0
 metadata/_custom_type_script = "uid://corg45eo7fw3"
 
 [node name="CastState" type="Node" parent="Player/StateMachine" unique_id=719756922]
@@ -220,7 +226,10 @@ metadata/_custom_type_script = "uid://h6wadihpje5j"
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1593159247]
 zoom = Vector2(1.5, 1.5)
+limit_left = 0
+limit_top = 0
 position_smoothing_enabled = true
+editor_draw_limits = true
 script = ExtResource("4_344ge")
 
 [node name="CastBar" parent="Camera2D" unique_id=1549016178 instance=ExtResource("7_6bp64")]
@@ -235,3 +244,30 @@ texture_progress = SubResource("AnimatedTexture_nwwfm")
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=858113104]
 tile_set = SubResource("TileSet_hptm8")
+
+[node name="Left Edge" type="StaticBody2D" parent="." unique_id=657390062]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Left Edge" unique_id=250398043]
+position = Vector2(13.5, 2876.5)
+shape = SubResource("RectangleShape2D_s8vy0")
+
+[node name="Top Edge" type="StaticBody2D" parent="." unique_id=861764881]
+position = Vector2(10240, 2)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Top Edge" unique_id=131254477]
+position = Vector2(-5120, 10.5)
+shape = SubResource("RectangleShape2D_jut3y")
+
+[node name="Bot Edge" type="StaticBody2D" parent="." unique_id=307263099]
+position = Vector2(10243, 5761)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Bot Edge" unique_id=1107690471]
+position = Vector2(-5107.75, -48.25)
+shape = SubResource("RectangleShape2D_jut3y")
+
+[node name="Right Edge" type="StaticBody2D" parent="." unique_id=2063758672]
+position = Vector2(10240, 2)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Right Edge" unique_id=502795724]
+position = Vector2(-63.25, 2882.25)
+shape = SubResource("RectangleShape2D_s8vy0")

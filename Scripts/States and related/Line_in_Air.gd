@@ -10,8 +10,6 @@ var main_Scene
 var line
 var pole
 
-
-
 var pole_dir : Vector2
 
 var starting_pos : Vector2
@@ -45,17 +43,23 @@ func _ready() -> void:
 	
 
 func enter() -> void:
-	
 	print("Line in air")
 	
 	character = state_machine.get_parent()
 	pole = character.get_child(2)
-	line = character.get_node("Pole/FishLine")
+	#line = character.get_node("Pole/FishLine")
+	if line == null:
+		if character.find_child("FishLine", true, false) != null:
+			line = character.find_child("FishLine", true, false)
 	rod_tip = character.get_node("Pole/Rod Tip")
-	bobber = character.get_node("Pole/FishLine/Bobber")
+	if character.find_child("Bobber", true, false) != null:
+		bobber = character.find_child("Bobber", true, false) # = character.find_child("Bobber", true, false)
+	
 	starting_pos = rod_tip.global_position
 	final_pos = character.get_global_mouse_position()
-	pinjoint = character.get_node("Pole/FishLine/PinJoint2D")
+	#pinjoint = character.get_node("Pole/FishLine/PinJoint2D")
+	if character.find_child("PinJoint2D", true, false) != null:
+		pinjoint = character.find_child("PinJoint2D", true, false)
 	main_Scene = character.get_parent()
 	character.velocity = character.velocity * Global.casting_grav
 	
@@ -66,7 +70,8 @@ func enter() -> void:
 	#bob = new_bob
 	#get_tree().current_scene.add_sibling(fish_line)
 	
-	bobber.global_position = starting_pos
+	if bobber != null:
+		bobber.global_position = starting_pos
 	
 	launch(starting_pos, final_pos, velo)
 
@@ -77,8 +82,10 @@ func update(delta: float) -> void:
 	if has_landed:
 		return
 	elapsed_time += delta
-	
-	#bobber.global_position += veloc * delta
+	if character.find_child("Bobber", true, false) == null:
+		bobber = character.find_child("Bobber", true, false)
+	else:
+		print("Bobber is null")
 	bobber.apply_central_impulse(veloc * delta)
 	var bobgp = bobber.global_position
 	SignalBus.bobber_position.emit(bobgp)
@@ -140,8 +147,10 @@ func launch(start_position: Vector2, target_position: Vector2, charge: float) ->
 	
 	veloc = (final_pos - start_position) / flight_time
 	
-	pinjoint.queue_free()
-	bobber.apply_central_impulse(veloc)
+	if pinjoint:
+		pinjoint.queue_free()
+	if bobber:
+		bobber.apply_central_impulse(veloc)
 	total_flight_time = flight_time
 	elapsed_time = 0.0
 	has_landed = false

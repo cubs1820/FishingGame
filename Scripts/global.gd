@@ -12,7 +12,7 @@ var fishline_pre = preload("res://Scenes/Rope/fish_line.tscn").instantiate()
 
 var pole = preload("res://Scenes/pole.tscn").instantiate()
 
-var pole2 = preload("res://Scenes/pole2.tscn").instantiate()
+const pole2 = preload("res://Scenes/pole2.tscn")
 
 var player = preload("res://Scenes/player.tscn").instantiate()
 

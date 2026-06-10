@@ -56,27 +56,11 @@ func _ready() -> void:
 	coord_search()
 	get_spawn()
 	SignalBus.main_ready.emit(player_spawn)
-	#SignalBus.bobber_ready.connect(fishing_line)
-	#fish_line = Global.line
-	#fish_line.width = .5
-	#fish_line.antialiased = true
-	#bobber.global_position = rod_tip.global_position
+	#print(tile_map.get_used_rect())
+
 
 func _process(_delta):
 	pass
-
-
-#func casting(check_casting : bool):
-	#cast_state = check_casting
-	#if cast_state == true:
-		#cast_bar.show()
-		#cast_bar.value += cast_bar.step
-	#else:
-		#cast_bar.hide()
-		#cast_bar.value = 0
-	#
-
-
 
 func generate_noisemap(noise_seed, frequency, oct, lac):
 	noise_map = FastNoiseLite.new()
@@ -103,8 +87,6 @@ func generate_biomes(width, height):
 			var pos = Vector2i(x, y)
 			var alt = altitude_noise_layer[pos]
 			
-			
-			
 			if alt < 0.9: # Deep 
 				tile_map.set_cell(pos, 4, Vector2i(0, 0), 0)
 				d_water.append(Vector2i(x, y))
@@ -124,7 +106,7 @@ func generate_biomes(width, height):
 				tile_map.set_cell(pos, 3, Vector2i(0,0), 0)
 				land.append(Vector2i(x, y))
 	var _map_size = tile_map.get_used_rect()
-	#print(map_size)
+
 
 func get_spawn() -> void:
 	if all_water.size() == 0:
@@ -151,14 +133,5 @@ func coord_search() -> void:
 		for x in range(-4, 4):
 			var plusx = random_sand.x + x
 			var plusy = random_sand.y + y
-			#print(plusx, plusy)
 			search = Vector2i(plusx, plusy)
 			near_sand.append(search)
-
-func fishing_line(bobber_ready) -> void:
-	#if bobber_ready == true:   
-	#Try moving draw line function to main script so that the line exists
-	# and updates as long as the bobber is in the scene tree
-	
-	pass
-	
