@@ -2,31 +2,31 @@
 
 [ext_resource type="Script" uid="uid://bm3or4mgmxo8y" path="res://Scripts/main.gd" id="1_jjvhh"]
 [ext_resource type="Script" uid="uid://dxjbrkbhaqt8y" path="res://Scripts/player.gd" id="2_s8vy0"]
-[ext_resource type="Script" uid="uid://dx8s1ckrgrd0h" path="res://Scripts/States and related/StateMachine.gd" id="3_7k868"]
+[ext_resource type="Script" uid="uid://dx8s1ckrgrd0h" path="res://Scripts/States and related/Player/StateMachine.gd" id="3_7k868"]
 [ext_resource type="Texture2D" uid="uid://by7e6jre5qmr2" path="res://Assets/Sprites/Progress Bars/Rope/Casting_bar_rope3.png" id="3_jut3y"]
 [ext_resource type="Texture2D" uid="uid://bxlxdedtl08e3" path="res://Assets/Sprites/Environment/Land/PinoCriollo.png" id="3_kry3j"]
 [ext_resource type="Texture2D" uid="uid://im32f06vvorf" path="res://Assets/Sprites/Environment/Land/Sand.png" id="4_6bp64"]
 [ext_resource type="Texture2D" uid="uid://bd5dlmahd12op" path="res://Assets/Sprites/Environment/Water/WaterDepths.png" id="4_21xkr"]
 [ext_resource type="Script" uid="uid://d1b4t4mtd2y3t" path="res://Scripts/camera.gd" id="4_344ge"]
-[ext_resource type="Script" uid="uid://defh5v31crehn" path="res://Scripts/States and related/Idle_state.gd" id="4_hpc6h"]
+[ext_resource type="Script" uid="uid://defh5v31crehn" path="res://Scripts/States and related/Player/Idle_state.gd" id="4_hpc6h"]
 [ext_resource type="Texture2D" uid="uid://dx32pclvlr4x2" path="res://Assets/Sprites/Progress Bars/Rope/Casting_bar_rope4.png" id="4_v2nl5"]
 [ext_resource type="Texture2D" uid="uid://bmaf4edfifjn1" path="res://Assets/Sprites/Progress Bars/Rope/Casting_bar_rope5.png" id="5_dmskm"]
-[ext_resource type="Script" uid="uid://corg45eo7fw3" path="res://Scripts/States and related/move_state.gd" id="5_kltya"]
+[ext_resource type="Script" uid="uid://corg45eo7fw3" path="res://Scripts/States and related/Player/move_state.gd" id="5_kltya"]
 [ext_resource type="Texture2D" uid="uid://lw1hcaghsa4y" path="res://Assets/Sprites/Progress Bars/Bubbles/Casting_bar_bubble_frames1.png" id="6_1w6v2"]
 [ext_resource type="Texture2D" uid="uid://3i7srglt32q5" path="res://Assets/Sprites/Progress Bars/Rope/Casting_bar_rope6.png" id="6_xdkp6"]
 [ext_resource type="PackedScene" uid="uid://dt5vwwp07r86h" path="res://Scenes/cast_bar.tscn" id="7_6bp64"]
 [ext_resource type="Texture2D" uid="uid://cmk7dwjj0w4pt" path="res://Assets/Sprites/Progress Bars/Rope/Casting_bar_rope7.png" id="7_54nrm"]
-[ext_resource type="Script" uid="uid://b3h8llwljmbvw" path="res://Scripts/States and related/Cast_state.gd" id="7_e08e2"]
+[ext_resource type="Script" uid="uid://b3h8llwljmbvw" path="res://Scripts/States and related/Player/Cast_state.gd" id="7_e08e2"]
 [ext_resource type="Texture2D" uid="uid://bshl5fx26q4m5" path="res://Assets/Sprites/Progress Bars/Bubbles/Casting_bar_bubble_frames2.png" id="7_ueoa1"]
 [ext_resource type="Texture2D" uid="uid://db14xnianyrry" path="res://Assets/Sprites/Progress Bars/Bubbles/Casting_bar_bubble_frames11.png" id="8_6vcvc"]
 [ext_resource type="Texture2D" uid="uid://2xqb0a6su6ee" path="res://Assets/Sprites/Progress Bars/Rope/Casting_bar_rope8.png" id="8_55jeb"]
-[ext_resource type="Script" uid="uid://dklbd0fbtuy0i" path="res://Scripts/States and related/Line_out_state.gd" id="8_neg2b"]
+[ext_resource type="Script" uid="uid://dklbd0fbtuy0i" path="res://Scripts/States and related/Player/Line_out_state.gd" id="8_neg2b"]
 [ext_resource type="Texture2D" uid="uid://cl0hs1qmnc3ck" path="res://Assets/Sprites/Progress Bars/Bubbles/Casting_bar_bubble_frames12.png" id="9_7k868"]
 [ext_resource type="Texture2D" uid="uid://prjavlnouuae" path="res://Assets/Sprites/Progress Bars/Rope/Casting_bar_rope9.png" id="9_gsvbx"]
-[ext_resource type="Script" uid="uid://b62bd51744wtw" path="res://Scripts/States and related/Reel_state.gd" id="9_r33sp"]
+[ext_resource type="Script" uid="uid://b62bd51744wtw" path="res://Scripts/States and related/Player/Reel_state.gd" id="9_r33sp"]
 [ext_resource type="Texture2D" uid="uid://dmdj35kslxq5o" path="res://Assets/Sprites/Progress Bars/Rope/Casting_bar_rope10.png" id="10_bv80c"]
 [ext_resource type="Texture2D" uid="uid://cc0yug3wi5l3j" path="res://Assets/Sprites/Progress Bars/Bubbles/Casting_bar_bubble_frames13.png" id="10_hpc6h"]
-[ext_resource type="Script" uid="uid://h6wadihpje5j" path="res://Scripts/States and related/Line_in_Air.gd" id="10_neg2b"]
+[ext_resource type="Script" uid="uid://h6wadihpje5j" path="res://Scripts/States and related/Player/Line_in_Air.gd" id="10_neg2b"]
 [ext_resource type="Texture2D" uid="uid://c5quc032up3hv" path="res://Assets/Sprites/Progress Bars/Bubbles/Casting_bar_bubble_frames14.png" id="11_kltya"]
 [ext_resource type="Texture2D" uid="uid://dlkjeotgcq0xx" path="res://Assets/Sprites/Progress Bars/Rope/Casting_bar_rope11.png" id="11_ptfg5"]
 [ext_resource type="Texture2D" uid="uid://bsqwqnhsxgopl" path="res://Assets/Sprites/Player Assets/BoatSprites/RowBoat.png" id="12_2daye"]
@@ -127,10 +127,10 @@ sources/3 = SubResource("TileSetAtlasSource_344ge")
 sources/4 = SubResource("TileSetAtlasSource_ynf5e")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_s8vy0"]
-size = Vector2(159.5, 5781.5)
+size = Vector2(433.25, 5781.5)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jut3y"]
-size = Vector2(10285.5, 123.5)
+size = Vector2(10285.5, 358.5)
 
 [node name="main" type="Node2D" unique_id=1449984821]
 script = ExtResource("1_jjvhh")
@@ -141,6 +141,7 @@ lacunarity = 2
 
 [node name="Player" type="CharacterBody2D" parent="." unique_id=2066116936]
 z_index = 1
+collision_mask = 3
 motion_mode = 1
 script = ExtResource("2_s8vy0")
 progress_animation = Array[CompressedTexture2D]([ExtResource("3_jut3y"), ExtResource("4_v2nl5"), ExtResource("5_dmskm"), ExtResource("6_xdkp6"), ExtResource("7_54nrm"), ExtResource("8_55jeb"), ExtResource("9_gsvbx"), ExtResource("10_bv80c"), ExtResource("11_ptfg5")])
@@ -246,13 +247,15 @@ texture_progress = SubResource("AnimatedTexture_nwwfm")
 tile_set = SubResource("TileSet_hptm8")
 
 [node name="Left Edge" type="StaticBody2D" parent="." unique_id=657390062]
+collision_layer = 3
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Left Edge" unique_id=250398043]
-position = Vector2(13.5, 2876.5)
+position = Vector2(66.375, 2876.5)
 shape = SubResource("RectangleShape2D_s8vy0")
 
 [node name="Top Edge" type="StaticBody2D" parent="." unique_id=861764881]
 position = Vector2(10240, 2)
+collision_layer = 3
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Top Edge" unique_id=131254477]
 position = Vector2(-5120, 10.5)
@@ -260,14 +263,16 @@ shape = SubResource("RectangleShape2D_jut3y")
 
 [node name="Bot Edge" type="StaticBody2D" parent="." unique_id=307263099]
 position = Vector2(10243, 5761)
+collision_layer = 3
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Bot Edge" unique_id=1107690471]
-position = Vector2(-5107.75, -48.25)
+position = Vector2(-5107.75, -165.75)
 shape = SubResource("RectangleShape2D_jut3y")
 
 [node name="Right Edge" type="StaticBody2D" parent="." unique_id=2063758672]
 position = Vector2(10240, 2)
+collision_layer = 3
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Right Edge" unique_id=502795724]
-position = Vector2(-63.25, 2882.25)
+position = Vector2(-147.25, 2882.25)
 shape = SubResource("RectangleShape2D_s8vy0")

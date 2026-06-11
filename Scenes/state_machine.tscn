@@ -1,12 +1,12 @@
 [gd_scene format=3 uid="uid://bxyvq7i0pg2f2"]
 
-[ext_resource type="Script" uid="uid://dx8s1ckrgrd0h" path="res://Scripts/States and related/StateMachine.gd" id="1_ah856"]
-[ext_resource type="Script" uid="uid://defh5v31crehn" path="res://Scripts/States and related/Idle_state.gd" id="2_ahvgy"]
-[ext_resource type="Script" uid="uid://corg45eo7fw3" path="res://Scripts/States and related/move_state.gd" id="3_julof"]
-[ext_resource type="Script" uid="uid://b3h8llwljmbvw" path="res://Scripts/States and related/Cast_state.gd" id="5_36loq"]
-[ext_resource type="Script" uid="uid://dklbd0fbtuy0i" path="res://Scripts/States and related/Line_out_state.gd" id="6_m7i3g"]
-[ext_resource type="Script" uid="uid://b62bd51744wtw" path="res://Scripts/States and related/Reel_state.gd" id="7_i31gq"]
-[ext_resource type="Script" uid="uid://h6wadihpje5j" path="res://Scripts/States and related/Line_in_Air.gd" id="8_i31gq"]
+[ext_resource type="Script" uid="uid://dx8s1ckrgrd0h" path="res://Scripts/States and related/Player/StateMachine.gd" id="1_ah856"]
+[ext_resource type="Script" uid="uid://defh5v31crehn" path="res://Scripts/States and related/Player/Idle_state.gd" id="2_ahvgy"]
+[ext_resource type="Script" uid="uid://corg45eo7fw3" path="res://Scripts/States and related/Player/move_state.gd" id="3_julof"]
+[ext_resource type="Script" uid="uid://b3h8llwljmbvw" path="res://Scripts/States and related/Player/Cast_state.gd" id="5_36loq"]
+[ext_resource type="Script" uid="uid://dklbd0fbtuy0i" path="res://Scripts/States and related/Player/Line_out_state.gd" id="6_m7i3g"]
+[ext_resource type="Script" uid="uid://b62bd51744wtw" path="res://Scripts/States and related/Player/Reel_state.gd" id="7_i31gq"]
+[ext_resource type="Script" uid="uid://h6wadihpje5j" path="res://Scripts/States and related/Player/Line_in_Air.gd" id="8_i31gq"]
 
 [node name="StateMachine" type="Node" unique_id=1459083695 node_paths=PackedStringArray("initial_state")]
 script = ExtResource("1_ah856")

@@ -17,11 +17,11 @@ func enter() -> void:
 	character = state_machine.get_parent()
 	main = character.get_parent()
 	pole_node = character.get_child(2)
-	fishline_node = main.get_child(3)
+	fishline_node = main.find_child("FishLine", true, false)
 	if character.find_child("Rod Tip", true, false) != null:
 		rod_tip = character.find_child("Rod Tip", true, false) # = pole_node.get_child(1)
 	
-	bobber = fishline_node.get_child(1)
+	bobber = main.find_child("Bobber", true, false)
 	bobber_pos = bobber.global_position
 	character.velocity = character.velocity * Global.GRAVITY
 

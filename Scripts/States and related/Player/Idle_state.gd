@@ -35,5 +35,3 @@ func handle_input(_event : InputEvent):
 
 func rod_tip_update(pos):
 	pole_tip = pos
-#10240
-#5760

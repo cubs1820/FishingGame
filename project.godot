@@ -19,6 +19,7 @@ config/icon="res://icon.svg"
 
 SignalBus="*uid://c0v0idfep8qp8"
 Global="*uid://bv7j7u6740kfh"
+FishSignals="*uid://dtr4c51s0tuxc"
 
 [debug]
 
