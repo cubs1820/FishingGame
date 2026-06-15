@@ -84,6 +84,13 @@ Reel={
 ]
 }
 
+[layer_names]
+
+2d_physics/layer_1="Player"
+2d_physics/layer_2="Land/Map Edges"
+2d_physics/layer_3="Fish"
+2d_physics/layer_4="Bobber"
+
 [physics]
 
 3d/physics_engine="Jolt Physics"

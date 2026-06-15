@@ -13,6 +13,8 @@ var rot_speed : float = 15
 var target_angle : float
 
 func enter() -> void:
+	var bobber_followable : bool = false
+	SignalBus.can_follow_bobber.emit(bobber_followable)
 	print("Move State")
 
 func _physics_update(delta: float) -> void:
@@ -37,10 +39,10 @@ func _physics_update(delta: float) -> void:
 	
 	var unstuck := Input.is_action_pressed("Unstuck")
 	if unstuck == true:
-		character.set_collision_mask_value(1, false)
+		character.set_collision_mask_value(2, false)
 		character.velocity *= .3
 	else:
-		character.set_collision_mask_value(1, true)
+		character.set_collision_mask_value(2, true)
 	
 	character.move_and_slide()
 

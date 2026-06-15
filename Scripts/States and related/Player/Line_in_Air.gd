@@ -44,6 +44,7 @@ func _ready() -> void:
 
 func enter() -> void:
 	print("Line in air")
+	Global.bobber_followable = false
 	
 	character = state_machine.get_parent()
 	pole = character.get_child(2)
@@ -84,8 +85,8 @@ func update(delta: float) -> void:
 	elapsed_time += delta
 	if character.find_child("Bobber", true, false) == null:
 		bobber = character.find_child("Bobber", true, false)
-	else:
-		print("Bobber is null")
+	#else:
+		#print("Bobber is null")
 	bobber.apply_central_impulse(veloc * delta)
 	var bobgp = bobber.global_position
 	SignalBus.bobber_position.emit(bobgp)

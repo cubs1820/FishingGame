@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://dpqq6bfiuio4v" path="res://Scripts/States and related/Fish/FishStateMachine.gd" id="2_h7c7y"]
 [ext_resource type="Script" uid="uid://c0ehqclkccbis" path="res://Scripts/Fish Stuff/fishResource.gd" id="2_lbgi4"]
 [ext_resource type="Script" uid="uid://d04xen3gs2rqw" path="res://Scripts/States and related/Fish/FishIdle.gd" id="4_lbgi4"]
+[ext_resource type="Script" uid="uid://d02vawrfqkwhb" path="res://Scripts/States and related/Fish/FishFollow.gd" id="6_pseyx"]
 
 [sub_resource type="Resource" id="Resource_uvhdx"]
 script = ExtResource("2_lbgi4")
@@ -18,16 +19,22 @@ metadata/_custom_type_script = "uid://c0ehqclkccbis"
 radius = 34.0147
 
 [node name="Fish" type="CharacterBody2D" unique_id=1995657027]
+z_index = 1
 position = Vector2(301, 159)
+collision_layer = 4
+collision_mask = 6
 script = ExtResource("1_mucm7")
 resource = SubResource("Resource_uvhdx")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=12846864]
+z_index = 1
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1454168373]
 shape = SubResource("CircleShape2D_pseyx")
 
 [node name="Follow Zone" type="Area2D" parent="." unique_id=291385259]
+collision_layer = 4
+collision_mask = 8
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Follow Zone" unique_id=189293634]
 shape = SubResource("CircleShape2D_rqxq1")
@@ -40,3 +47,11 @@ metadata/_custom_type_script = "uid://dpqq6bfiuio4v"
 [node name="FishIdle" type="Node" parent="FishStateMachine" unique_id=2036889348]
 script = ExtResource("4_lbgi4")
 metadata/_custom_type_script = "uid://d04xen3gs2rqw"
+
+[node name="FishFollow" type="Node" parent="FishStateMachine" unique_id=794956096]
+script = ExtResource("6_pseyx")
+metadata/_custom_type_script = "uid://d02vawrfqkwhb"
+
+[connection signal="body_entered" from="Follow Zone" to="FishStateMachine/FishIdle" method="_on_follow_zone_body_entered"]
+[connection signal="body_entered" from="Follow Zone" to="FishStateMachine/FishFollow" method="_on_follow_zone_body_entered"]
+[connection signal="body_exited" from="Follow Zone" to="FishStateMachine/FishFollow" method="_on_follow_zone_body_exited"]

@@ -31,14 +31,11 @@
 [ext_resource type="Texture2D" uid="uid://dlkjeotgcq0xx" path="res://Assets/Sprites/Progress Bars/Rope/Casting_bar_rope11.png" id="11_ptfg5"]
 [ext_resource type="Texture2D" uid="uid://bsqwqnhsxgopl" path="res://Assets/Sprites/Player Assets/BoatSprites/RowBoat.png" id="12_2daye"]
 [ext_resource type="Texture2D" uid="uid://c8p3c7dg8d7wl" path="res://Assets/Sprites/Progress Bars/Bubbles/Casting_bar_bubble_frames15.png" id="12_e08e2"]
-[ext_resource type="Script" uid="uid://bbquvfjub3uin" path="res://Scripts/pole.gd" id="13_1semv"]
 [ext_resource type="Texture2D" uid="uid://b7qg7ti7o7byf" path="res://Assets/Sprites/Progress Bars/Bubbles/Casting_bar_bubble_frames16.png" id="13_neg2b"]
-[ext_resource type="Texture2D" uid="uid://dl5rikynyqaec" path="res://Assets/Sprites/Player Assets/Fishing Poles/Fishing Pole1.png" id="14_2060n"]
+[ext_resource type="PackedScene" uid="uid://bwlxkq2t7h4tg" path="res://Scenes/pole2.tscn" id="13_nwwfm"]
 [ext_resource type="Texture2D" uid="uid://bkpgfmdjrowwl" path="res://Assets/Sprites/Progress Bars/Bubbles/Casting_bar_bubble_frames17.png" id="14_r33sp"]
-[ext_resource type="Script" uid="uid://dt24renkv2qdo" path="res://Scripts/Rope/fish_line.gd" id="15_6ml46"]
 [ext_resource type="Texture2D" uid="uid://byshr8dxgx8uq" path="res://Assets/Sprites/Progress Bars/Bubbles/Casting_bar_bubble_frames18.png" id="15_hdf80"]
 [ext_resource type="Texture2D" uid="uid://pj1xvmtuhg8h" path="res://Assets/Sprites/Progress Bars/Bubbles/Casting_bar_bubble_frames19.png" id="16_jwpg7"]
-[ext_resource type="PackedScene" uid="uid://c1s0nav840pbu" path="res://Scenes/bobber.tscn" id="16_qax2n"]
 [ext_resource type="Texture2D" uid="uid://clo0sctx0l87v" path="res://Assets/Sprites/Progress Bars/Bubbles/Casting_bar_bubble_frames3.png" id="17_k2e45"]
 [ext_resource type="Texture2D" uid="uid://bsj2km8yjeb63" path="res://Assets/Sprites/Progress Bars/Bubbles/Casting_bar_bubble_frames4.png" id="18_536cc"]
 [ext_resource type="Texture2D" uid="uid://dhqow8rong5ni" path="res://Assets/Sprites/Progress Bars/Bubbles/Casting_bar_bubble_frames5.png" id="19_aqgau"]
@@ -46,13 +43,18 @@
 [ext_resource type="Texture2D" uid="uid://bjmke8teic1uf" path="res://Assets/Sprites/Progress Bars/Bubbles/Casting_bar_bubble_frames7.png" id="21_o1aky"]
 [ext_resource type="Texture2D" uid="uid://by42ct44irph4" path="res://Assets/Sprites/Progress Bars/Bubbles/Casting_bar_bubble_frames8.png" id="22_kwxat"]
 [ext_resource type="Texture2D" uid="uid://bb8agxhln5ppc" path="res://Assets/Sprites/Progress Bars/Bubbles/Casting_bar_bubble_frames9.png" id="23_aa8k8"]
+[ext_resource type="Script" uid="uid://c70y2x4mulwx1" path="res://Scripts/Fish Stuff/fish_spawn_box.gd" id="24_jut3y"]
 [ext_resource type="Texture2D" uid="uid://cfgyt5r4ftukv" path="res://Assets/Sprites/Progress Bars/Bubbles/Casting_bar_bubble_frames10.png" id="24_kqrg6"]
+[ext_resource type="PackedScene" uid="uid://ddllm45axuc3y" path="res://Scenes/Fish Scenes/fish_spawner.tscn" id="25_v2nl5"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_cvnsp"]
 size = Vector2(12, 18)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_h4iuc"]
 radius = 22.135944
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_v2nl5"]
+size = Vector2(1788.375, 1308.75)
 
 [sub_resource type="AnimatedTexture" id="AnimatedTexture_nwwfm"]
 frames = 19
@@ -121,7 +123,8 @@ texture = ExtResource("4_21xkr")
 0:2/0 = 0
 
 [sub_resource type="TileSet" id="TileSet_hptm8"]
-physics_layer_0/collision_layer = 1
+physics_layer_0/collision_layer = 2
+physics_layer_0/collision_mask = 5
 sources/1 = SubResource("TileSetAtlasSource_6bp64")
 sources/3 = SubResource("TileSetAtlasSource_344ge")
 sources/4 = SubResource("TileSetAtlasSource_ynf5e")
@@ -140,7 +143,7 @@ octave = 10
 lacunarity = 2
 
 [node name="Player" type="CharacterBody2D" parent="." unique_id=2066116936]
-z_index = 1
+z_index = 3
 collision_mask = 3
 motion_mode = 1
 script = ExtResource("2_s8vy0")
@@ -153,41 +156,7 @@ texture = ExtResource("12_2daye")
 position = Vector2(0, 2)
 shape = SubResource("RectangleShape2D_cvnsp")
 
-[node name="Pole" type="CharacterBody2D" parent="Player" unique_id=1464981531]
-position = Vector2(6, -1)
-motion_mode = 1
-script = ExtResource("13_1semv")
-
-[node name="PoleSprite" type="Sprite2D" parent="Player/Pole" unique_id=2122699210]
-position = Vector2(3, -3)
-scale = Vector2(0.8125, 0.8125)
-texture = ExtResource("14_2060n")
-offset = Vector2(7, -6)
-
-[node name="Rod Tip" type="Marker2D" parent="Player/Pole" unique_id=344746176]
-position = Vector2(17, -14)
-
-[node name="FishLine" type="Node2D" parent="Player/Pole" unique_id=1811194289]
-position = Vector2(17, -14)
-script = ExtResource("15_6ml46")
-rope_length = 10.0
-dampening = 0.5
-
-[node name="Line2D" type="Line2D" parent="Player/Pole/FishLine" unique_id=1651150695]
-points = PackedVector2Array(0, 1, 0, 2, 0, 3, 0, 4, 0, 5)
-width = 1.0
-joint_mode = 1
-begin_cap_mode = 2
-end_cap_mode = 2
-
-[node name="PinJoint2D" type="PinJoint2D" parent="Player/Pole/FishLine" unique_id=436982659]
-position = Vector2(0, 5)
-node_a = NodePath("../..")
-node_b = NodePath("../Bobber")
-
-[node name="Bobber" parent="Player/Pole/FishLine" unique_id=1885282438 instance=ExtResource("16_qax2n")]
-position = Vector2(0, 8)
-mass = 1.0
+[node name="Pole" parent="Player" unique_id=167586561 instance=ExtResource("13_nwwfm")]
 
 [node name="StopReelZone" type="Area2D" parent="Player" unique_id=1414682311]
 visible = false
@@ -206,7 +175,7 @@ metadata/_custom_type_script = "uid://defh5v31crehn"
 
 [node name="MoveState" type="Node" parent="Player/StateMachine" unique_id=83090813]
 script = ExtResource("5_kltya")
-max_speed = 500.0
+max_speed = 100.0
 metadata/_custom_type_script = "uid://corg45eo7fw3"
 
 [node name="CastState" type="Node" parent="Player/StateMachine" unique_id=719756922]
@@ -224,6 +193,12 @@ metadata/_custom_type_script = "uid://b62bd51744wtw"
 [node name="LineInAir" type="Node" parent="Player/StateMachine" unique_id=1349613530]
 script = ExtResource("10_neg2b")
 metadata/_custom_type_script = "uid://h6wadihpje5j"
+
+[node name="Fish Spawn Box" type="Area2D" parent="Player" unique_id=1974113356]
+script = ExtResource("24_jut3y")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player/Fish Spawn Box" unique_id=285099248]
+shape = SubResource("RectangleShape2D_v2nl5")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1593159247]
 zoom = Vector2(1.5, 1.5)
@@ -276,3 +251,7 @@ collision_layer = 3
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Right Edge" unique_id=502795724]
 position = Vector2(-147.25, 2882.25)
 shape = SubResource("RectangleShape2D_s8vy0")
+
+[node name="FishSpawner" parent="." unique_id=235517949 instance=ExtResource("25_v2nl5")]
+
+[connection signal="body_exited" from="Player/Fish Spawn Box" to="Player/Fish Spawn Box" method="_on_body_exited"]

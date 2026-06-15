@@ -12,6 +12,7 @@ var cast_dir : Vector2
 func enter():
 	var character = state_machine.get_parent()
 	character.velocity = character.velocity * Global.casting_grav
+	Global.bobber_followable = true
 	
 	#Global.bobber_scene.position = cast_dir
 	print("Line out")

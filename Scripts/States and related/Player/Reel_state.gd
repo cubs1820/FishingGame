@@ -14,6 +14,8 @@ var reel_complete : bool = false
 
 
 func enter() -> void:
+	Global.bobber_followable = false
+	
 	character = state_machine.get_parent()
 	main = character.get_parent()
 	pole_node = character.get_child(2)
@@ -28,7 +30,7 @@ func enter() -> void:
 
 func _physics_update(_delta: float) -> void:
 	if Input.is_action_pressed("Reel"):
-		print("Reeling in")
+		#print("Reeling in")
 		# maybe change to be an area 2d that the bobber enters to reset pole
 		if bobber.global_position.distance_to(character.global_position) > 50:
 			on_reel_pressed()
