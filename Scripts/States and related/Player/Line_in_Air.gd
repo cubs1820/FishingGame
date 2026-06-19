@@ -44,7 +44,7 @@ func _ready() -> void:
 
 func enter() -> void:
 	print("Line in air")
-	Global.bobber_followable = false
+	Global.bobber_followable = true
 	
 	character = state_machine.get_parent()
 	pole = character.get_child(2)

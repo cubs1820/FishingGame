@@ -119,12 +119,22 @@ texture = ExtResource("3_kry3j")
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ynf5e"]
 texture = ExtResource("4_21xkr")
 0:0/0 = 0
+0:0/0/physics_layer_1/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+0:0/0/custom_data_0 = true
 0:1/0 = 0
+0:1/0/physics_layer_1/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+0:1/0/custom_data_0 = true
 0:2/0 = 0
+0:2/0/physics_layer_1/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+0:2/0/custom_data_0 = true
 
 [sub_resource type="TileSet" id="TileSet_hptm8"]
 physics_layer_0/collision_layer = 2
 physics_layer_0/collision_mask = 5
+physics_layer_1/collision_layer = 0
+physics_layer_1/collision_mask = 0
+custom_data_layer_0/name = "Water"
+custom_data_layer_0/type = 1
 sources/1 = SubResource("TileSetAtlasSource_6bp64")
 sources/3 = SubResource("TileSetAtlasSource_344ge")
 sources/4 = SubResource("TileSetAtlasSource_ynf5e")
@@ -134,6 +144,9 @@ size = Vector2(433.25, 5781.5)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jut3y"]
 size = Vector2(10285.5, 358.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nwwfm"]
+size = Vector2(9576, 5192)
 
 [node name="main" type="Node2D" unique_id=1449984821]
 script = ExtResource("1_jjvhh")
@@ -253,5 +266,13 @@ position = Vector2(-147.25, 2882.25)
 shape = SubResource("RectangleShape2D_s8vy0")
 
 [node name="FishSpawner" parent="." unique_id=235517949 instance=ExtResource("25_v2nl5")]
+
+[node name="Player Spawn Area" type="Area2D" parent="." unique_id=1956767762]
+collision_layer = 0
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player Spawn Area" unique_id=1467192813]
+position = Vector2(5084, 2796)
+shape = SubResource("RectangleShape2D_nwwfm")
 
 [connection signal="body_exited" from="Player/Fish Spawn Box" to="Player/Fish Spawn Box" method="_on_body_exited"]

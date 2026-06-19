@@ -18,7 +18,7 @@ func _ready() -> void:
 
 func enter() -> void:
 	is_casting = true
-	Global.bobber_followable = false
+	Global.bobber_followable = true
 	var cast_dir := player.global_position.direction_to(mouse_pos)
 	SignalBus.pole_dir.emit(cast_dir)
 	#print(cast_dir)

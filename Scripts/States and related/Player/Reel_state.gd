@@ -14,7 +14,7 @@ var reel_complete : bool = false
 
 
 func enter() -> void:
-	Global.bobber_followable = false
+	Global.bobber_followable = true
 	
 	character = state_machine.get_parent()
 	main = character.get_parent()
