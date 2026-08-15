@@ -14,6 +14,11 @@ var reel_complete : bool = false
 
 
 func enter() -> void:
+	Global.bobber_followable = true
+	
+	#var bobber_followable : bool = true
+	#SignalBus.can_follow_bobber.emit(bobber_followable)
+	
 	character = state_machine.get_parent()
 	main = character.get_parent()
 	pole_node = character.get_child(2)
@@ -28,12 +33,13 @@ func enter() -> void:
 
 func _physics_update(_delta: float) -> void:
 	if Input.is_action_pressed("Reel"):
-		print("Reeling in")
+		#print("Reeling in")
 		# maybe change to be an area 2d that the bobber enters to reset pole
 		if bobber.global_position.distance_to(character.global_position) > 50:
 			on_reel_pressed()
 		else:
 			fishline_node.queue_free()
+			Global.bobber_followable = false
 			state_machine.change_state("idlestate")
 
 func handle_input(_event : InputEvent):

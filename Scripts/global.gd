@@ -10,10 +10,14 @@ var line_arr : PackedVector2Array = []
 
 var fishline_pre = preload("res://Scenes/Rope/fish_line.tscn").instantiate()
 
-var pole = preload("res://Scenes/pole.tscn").instantiate()
+var pole = preload("res://Scenes/pole.tscn")#.instantiate()
 
 const pole2 = preload("res://Scenes/pole2.tscn")
 
 var player = preload("res://Scenes/player.tscn").instantiate()
 
 var state_machine = preload("res://Scenes/state_machine.tscn").instantiate()
+
+var temp_fish = preload("res://Scenes/Fish Scenes/fish.tscn")
+
+var bobber_followable :  bool = false

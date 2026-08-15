@@ -3,6 +3,8 @@ extends State
 class_name MoveState
 
 @export var max_speed : float = 5000
+#@onready var pole_sprite: Sprite2D = $"../../Pole/PoleSprite"
+
 var current_speed : float = 0
 var accel : float = 50
 var decel : float = 5
@@ -12,8 +14,6 @@ var cast_boat_decel : float = 5
 var rot_speed : float = 15
 var target_angle : float
 
-func enter() -> void:
-	print("Move State")
 
 func _physics_update(delta: float) -> void:
 	var character = state_machine.get_parent()
@@ -37,15 +37,16 @@ func _physics_update(delta: float) -> void:
 	
 	var unstuck := Input.is_action_pressed("Unstuck")
 	if unstuck == true:
-		character.set_collision_mask_value(1, false)
+		character.set_collision_mask_value(2, false)
 		character.velocity *= .3
 	else:
-		character.set_collision_mask_value(1, true)
+		character.set_collision_mask_value(2, true)
 	
 	character.move_and_slide()
 
 func handle_input(_event : InputEvent):
 	if Input.is_action_pressed("Cast"):
+		
 		state_machine.change_state("caststate")
 	
 	#elif Input.is_action_just_pressed("Unstuck"):

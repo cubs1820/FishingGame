@@ -28,3 +28,6 @@ signal bobber_land_position(pos)
 
 # Rod tip location
 signal rod_tip_pos(pos)
+
+#If bobber should be followable by fish
+signal can_follow_bobber(followable)

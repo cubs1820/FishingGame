@@ -43,7 +43,11 @@ func _ready() -> void:
 	
 
 func enter() -> void:
-	print("Line in air")
+	#print("Line in air")
+	#Global.bobber_followable = false
+	
+	#var bobber_followable : bool = false
+	#SignalBus.can_follow_bobber.emit(bobber_followable)
 	
 	character = state_machine.get_parent()
 	pole = character.get_child(2)
@@ -84,8 +88,8 @@ func update(delta: float) -> void:
 	elapsed_time += delta
 	if character.find_child("Bobber", true, false) == null:
 		bobber = character.find_child("Bobber", true, false)
-	else:
-		print("Bobber is null")
+	#else:
+		#print("Bobber is null")
 	bobber.apply_central_impulse(veloc * delta)
 	var bobgp = bobber.global_position
 	SignalBus.bobber_position.emit(bobgp)
@@ -165,7 +169,7 @@ func land() -> void:
 	line.reparent($"../../..")
 	if main_Scene.get_child(3):
 		var line_node = main_Scene.get_child(3)
-		var nline = line_node.get_child(0)
+		#var nline = line_node.get_child(0)
 		#var new_line = FishLine.new()
 		#new_line.set_rope_length(20)
 		#new_line.pos[0] = rod_tip.global_position

@@ -39,4 +39,6 @@ node_b = NodePath("../Bobber")
 
 [node name="Bobber" parent="FishLine" unique_id=1885282438 instance=ExtResource("4_wg7s4")]
 position = Vector2(0, 8)
+collision_layer = 8
+collision_mask = 4
 mass = 1.0

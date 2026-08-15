@@ -6,6 +6,11 @@ class_name Main
 @onready var pole: CharacterBody2D = $Player/Pole
 @onready var rod_tip: Marker2D = $"Player/Pole/Rod Tip"
 
+@onready var left_edge: CollisionShape2D = $"Left Edge/CollisionShape2D"
+@onready var top_edge: CollisionShape2D = $"Top Edge/CollisionShape2D"
+@onready var bot_edge: CollisionShape2D = $"Bot Edge/CollisionShape2D"
+@onready var right_edge: CollisionShape2D = $"Right Edge/CollisionShape2D"
+
 #@onready var bobber: RigidBody2D = $Player/Bobber
 
 @onready var cast_bar: TextureProgressBar = $Camera2D/CastBar
@@ -24,7 +29,10 @@ var altitude_noise_layer = {}
 #@export var gain : float = 0
 #@export var amplitude : float = 1
 
-
+var top_shape
+var bot_shape
+var left_shape
+var right_shape
 
 var player_spawn : Vector2i
 var tilesize : int = 16
@@ -50,7 +58,16 @@ var fish_line : Line2D
 
 
 func _ready() -> void:
-	#Input.set_mouse_mode(4)
+	top_shape = top_edge.shape.extents
+	bot_shape = bot_edge.shape.extents
+	left_shape = left_edge.shape.extents
+	right_shape = right_edge.shape.extents
+	
+	#var top_shape_extents : Vector2 = Vector2(-top_shape.x, top_shape.y)
+	#var bot_shape_extents : Vector2 = Vector2(-bot_shape.x, bot_shape.y)
+	#var left_shape_extents : Vector2 = Vector2(-left_shape.x, left_shape.y)
+	#var right_shape_extents : Vector2 = Vector2(-right_shape.x, right_shape.y)
+	
 	altitude_noise_layer = generate_noisemap(seedd, freq, octave, lacunarity)
 	generate_biomes(mapw, maph)
 	coord_search()
@@ -107,13 +124,12 @@ func generate_biomes(width, height):
 				land.append(Vector2i(x, y))
 	var _map_size = tile_map.get_used_rect()
 
-
 func get_spawn() -> void:
 	if all_water.size() == 0:
 		coord_search()
 	else:
 		for x in range(near_sand.size()):
-			if near_sand[x] not in land && near_sand[x] not in sand:  #water.has(possible_spawns[x]):
+			if near_sand[x] not in land && near_sand[x] not in sand: # && near_sand[x] not in top_shape && near_sand[x] not in bot_shape && near_sand[x] not in left_shape && near_sand[x] not in right_shape:  #water.has(possible_spawns[x]):
 				water_spawns.append(near_sand[x])
 	if water_spawns.pick_random() == null:
 		print("water_spawns is null, trying again")

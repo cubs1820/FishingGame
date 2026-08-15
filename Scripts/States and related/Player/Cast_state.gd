@@ -9,6 +9,9 @@ var cast_pow : float
 var mouse_pos : Vector2
 @onready var player: CharacterBody2D = $"../.."
 
+var pole
+var pole_sprite
+
 
 func _ready() -> void:
 	mouse_pos = get_viewport().get_mouse_position()
@@ -21,8 +24,15 @@ func enter() -> void:
 	
 	var cast_dir := player.global_position.direction_to(mouse_pos)
 	SignalBus.pole_dir.emit(cast_dir)
+	
+	pole = get_tree().get_first_node_in_group("Pole")
+	pole_sprite = pole.get_child(0)
+	
+	var tween = get_tree().create_tween()
+	tween.tween_property(pole_sprite, "rotation", -1.5, 0.3)
+	tween.set_ease(Tween.EASE_OUT)
 	#print(cast_dir)
-	print("Cast State")
+	#print("Cast State")
 
 func _process(_delta: float) -> void:
 	var character = state_machine.get_parent()
@@ -44,5 +54,9 @@ func handle_input(_event : InputEvent) -> void:
 	if Input.is_action_just_released("Cast"):
 		is_casting = false
 		SignalBus.casting.emit(is_casting)
+		Global.bobber_followable = true
+		var tween2 = get_tree().create_tween()
+		tween2.tween_property(pole_sprite, "rotation", 0.5, 0.05)
+		#tween2.set_ease(Tween.EASE_OUT)
 		state_machine.change_state("lineinair")
 	pass

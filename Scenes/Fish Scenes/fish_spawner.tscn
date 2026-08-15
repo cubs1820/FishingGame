@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://ddllm45axuc3y"]
+
+[ext_resource type="Script" uid="uid://b8mqfcrb3nip1" path="res://Scripts/Fish Stuff/fish_spawner.gd" id="1_0bhll"]
+
+[node name="FishSpawner" type="Node2D" unique_id=235517949]
+script = ExtResource("1_0bhll")
+
+[node name="Timer" type="Timer" parent="." unique_id=9597662]
+autostart = true
+
+[node name="SpawnedFish" type="Node2D" parent="." unique_id=1732581398]
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
