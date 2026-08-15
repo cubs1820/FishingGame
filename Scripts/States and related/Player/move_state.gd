@@ -14,12 +14,19 @@ var cast_boat_decel : float = 5
 var rot_speed : float = 15
 var target_angle : float
 
+var character
+var pole
+
 func enter() -> void:
 	Global.bobber_followable = false
-	#print("Move State")
+	character = state_machine.get_parent()
+	pole = character.get_node("Pole")
+	var main = get_node("/root/main")
+	if main.find_child("FishLine", false, false) == null && character.find_child("FishLine", true, false) == null:
+		if main.find_child("Pole", true, false) != null:
+			pole.queue_free()
 
 func _physics_update(delta: float) -> void:
-	var character = state_machine.get_parent()
 	var input : Vector2 = Vector2(Input.get_action_strength("ui_right") - Input.get_action_strength("ui_left"), 
 	Input.get_action_strength("ui_down") - Input.get_action_strength("ui_up")).normalized()
 	
