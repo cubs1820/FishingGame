@@ -5,7 +5,7 @@
 [ext_resource type="Script" uid="uid://dt24renkv2qdo" path="res://Scripts/Rope/fish_line.gd" id="3_edfsd"]
 [ext_resource type="PackedScene" uid="uid://c1s0nav840pbu" path="res://Scenes/bobber.tscn" id="4_wg7s4"]
 
-[node name="Pole" type="CharacterBody2D" unique_id=167586561]
+[node name="Pole" type="CharacterBody2D" unique_id=167586561 groups=["Pole"]]
 position = Vector2(6, -1)
 motion_mode = 1
 script = ExtResource("1_mwq68")
@@ -38,6 +38,7 @@ node_a = NodePath("../..")
 node_b = NodePath("../Bobber")
 
 [node name="Bobber" parent="FishLine" unique_id=1885282438 instance=ExtResource("4_wg7s4")]
+z_index = 2
 position = Vector2(0, 8)
 collision_layer = 8
 collision_mask = 4

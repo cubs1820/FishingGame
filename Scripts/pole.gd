@@ -19,7 +19,7 @@ var cur_state : State
 func _ready() -> void:
 	SignalBus.casting.connect(pole_flick)
 	SignalBus.pole_dir.connect(casting_pole_dir)
-	add_to_group("Pole")
+	#add_to_group("Pole")
 	
 
 func pole_flick(check_casting) -> void:

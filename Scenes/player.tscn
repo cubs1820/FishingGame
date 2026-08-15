@@ -70,8 +70,10 @@ node_a = NodePath("../..")
 node_b = NodePath("../Bobber")
 
 [node name="Bobber" parent="Pole/FishLine" unique_id=1885282438 instance=ExtResource("15_igrcy")]
+z_index = 2
 position = Vector2(0, 8)
 collision_layer = 8
+collision_mask = 4
 mass = 1.0
 
 [node name="StopReelZone" type="Area2D" parent="." unique_id=1414682311]

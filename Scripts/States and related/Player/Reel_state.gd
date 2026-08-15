@@ -16,9 +16,6 @@ var reel_complete : bool = false
 func enter() -> void:
 	Global.bobber_followable = true
 	
-	#var bobber_followable : bool = true
-	#SignalBus.can_follow_bobber.emit(bobber_followable)
-	
 	character = state_machine.get_parent()
 	main = character.get_parent()
 	pole_node = character.get_child(2)

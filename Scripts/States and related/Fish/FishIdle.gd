@@ -10,7 +10,7 @@ var fish_node
 var main
 var move_direction : Vector2
 var wander_time : float
-var bob_followable : bool
+var bobber_followable : bool
 
 func random_wander():
 	move_direction = Vector2(randf_range(1, -1), randf_range(1, -1)).normalized()
@@ -36,21 +36,12 @@ func update(delta : float):
 			wander_time -= delta
 	else:
 		random_wander()
-	
-	
-
 
 func _physics_update(_delta : float):
 	if fish:
 		fish.velocity = move_direction * fish.resource.speed
-	
-	#var direction = bobber.global_position - fish_node.global_position
 
-#func bob_follow(followable : bool):
-	#bob_followable = followable
 
 func _on_follow_zone_body_entered(body: Node2D) -> void:
 	if body is RigidBody2D && Global.bobber_followable == true:
-		
 		fish_state_machine.change_state("FishFollow")
-		

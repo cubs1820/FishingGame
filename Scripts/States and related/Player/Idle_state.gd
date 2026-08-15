@@ -12,10 +12,7 @@ var pole_tip : Vector2
 
 func enter() -> void:
 	#print("Idle State")
-	#Global.bobber_followable = false
-	#var bobber_followable : bool = false
-	#SignalBus.can_follow_bobber.emit(bobber_followable)
-	
+	Global.bobber_followable = false
 	character = state_machine.get_parent()
 	pole = character.get_node("Pole")
 	var main = get_node("/root/main")

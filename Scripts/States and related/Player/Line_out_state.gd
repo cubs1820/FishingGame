@@ -9,9 +9,6 @@ func enter():
 	var character = state_machine.get_parent()
 	character.velocity = character.velocity * Global.casting_grav
 	Global.bobber_followable = true
-	#bobber_followable = true
-	#SignalBus.can_follow_bobber.emit(bobber_followable)
-	#Global.bobber_scene.position = cast_dir
 	#print("Line out")
 
 func get_cast_dir(dir) -> void:

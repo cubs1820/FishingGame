@@ -15,13 +15,11 @@ var pole_sprite
 
 func _ready() -> void:
 	mouse_pos = get_viewport().get_mouse_position()
-	
-	
 
 
 func enter() -> void:
 	is_casting = true
-	
+	Global.bobber_followable = true
 	var cast_dir := player.global_position.direction_to(mouse_pos)
 	SignalBus.pole_dir.emit(cast_dir)
 	
