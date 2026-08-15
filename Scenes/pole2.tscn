@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://c1s0nav840pbu" path="res://Scenes/bobber.tscn" id="4_wg7s4"]
 
 [node name="Pole" type="CharacterBody2D" unique_id=167586561 groups=["Pole"]]
+z_index = 1
 position = Vector2(6, -1)
 motion_mode = 1
 script = ExtResource("1_mwq68")
@@ -20,6 +21,7 @@ offset = Vector2(7, -6)
 position = Vector2(17, -14)
 
 [node name="FishLine" type="Node2D" parent="." unique_id=1652594176]
+z_index = 1
 position = Vector2(17, -14)
 script = ExtResource("3_edfsd")
 rope_length = 10.0
