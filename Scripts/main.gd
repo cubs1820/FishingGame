@@ -4,7 +4,7 @@ class_name Main
 @onready var player: CharacterBody2D = $Player
 @onready var tile_map: TileMapLayer = $TileMapLayer
 @onready var pole: CharacterBody2D = $Player/Pole
-@onready var rod_tip: Marker2D = $"Player/Pole/Rod Tip"
+@onready var rod_tip: Marker2D = $"Player/Pole/PoleSprite/Rod Tip"
 
 @onready var left_edge: CollisionShape2D = $"Left Edge/CollisionShape2D"
 @onready var top_edge: CollisionShape2D = $"Top Edge/CollisionShape2D"
@@ -164,7 +164,7 @@ func position_in_r(position: Vector2) -> bool:
 	
 	var t_left : Vector2 = player_spawn_area.global_position - (size / 2)
 	var rect : Rect2 = Rect2(t_left, size)
-	print("rect: ", rect.size)
+	#print("rect: ", rect.size)
 	return rect.has_point(position)
 
 

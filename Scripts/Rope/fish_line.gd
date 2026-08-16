@@ -9,16 +9,20 @@ extends Node2D
 @export var startPin : bool = true
 @export var endPin : bool = true
 
-@onready var rod_tip: Marker2D = $"../Rod Tip"
+@onready var fish_line: Node2D = $"."
+@onready var pole: CharacterBody2D = $".."
+@onready var rod_tip:Node2D = $"../PoleSprite/Rod Tip"
+
 @onready var line2d: Line2D = $Line2D
 #@onready var bobber: RigidBody2D = $Bobber
 #onready var bobSprite: Sprite2D = $Bobber/Sprite2D
 #@onready var pole: CharacterBody2D = $".."
 @onready var bobber: RigidBody2D = $Bobber
 
-var parent
+
+var pole_sprite
 var player
-var pole
+
 var pole_tip : Vector2
 
 var pos : PackedVector2Array
@@ -33,6 +37,8 @@ var bob_lp : Vector2
 
 
 func _ready() -> void:
+	#pole_sprite = pole.get_child(0)
+	#rod_tip = pole_sprite.get_child(0)
 	SignalBus.cast_power.connect(power)
 	SignalBus.bobber_landed.connect(bobbber_landed)
 	SignalBus.bobber_position.connect(bob_velocity)
@@ -51,22 +57,22 @@ func resize_arrays() -> void:
 
 func init_position() -> void:
 	for i in range(pointCount):
-		pos[i] = rod_tip.global_position + Vector2(constrain * i, 0)
-		posPrev[i] = position + Vector2(constrain * i, 0)
+		pos[i] = to_local(rod_tip.global_position) + Vector2(constrain * i, 0)
+		posPrev[i] = to_local(rod_tip.global_position) + Vector2(constrain * i, 0)
 	position = Vector2.ZERO
 
 func _process(delta : float) -> void:
-	pos.set(0, pole_tip)
+	pos.set(0, to_local(rod_tip.global_position))
 	update_points(delta)
 	#draw_line1()
 	update_constraint()
-	pos.set(pos.size() - 1, bobber.position)
+	pos.set(pos.size() - 1, to_local(bobber.global_position))
 	
 	if has_landed == true:
 		bobber.freeze = true
 	#update_constraint()  can call again to tighten rope
 	
-	parent = self.get_parent()
+	#parent = self.get_parent()
 	#print(parent)
 	
 	
@@ -76,7 +82,7 @@ func _process(delta : float) -> void:
 func update_points(delta) -> void:
 	for i in range(pointCount):
 		if i == 0:
-			pos[i] = pole_tip
+			continue #pos[i] = rod_tip.position
 		else:
 			var velocity = (pos[i] - posPrev[i]) * dampening #bob_velo 
 			posPrev[i] = pos[i]

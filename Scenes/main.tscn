@@ -183,11 +183,11 @@ scale = Vector2(0.8125, 0.8125)
 texture = ExtResource("14_dmskm")
 offset = Vector2(7, -6)
 
-[node name="Rod Tip" type="Marker2D" parent="Player/Pole" unique_id=318816807]
-position = Vector2(17, -14)
+[node name="Rod Tip" type="Marker2D" parent="Player/Pole/PoleSprite" unique_id=318816807]
+position = Vector2(17.23077, -13.538462)
+scale = Vector2(1.2307693, 1.2307693)
 
 [node name="FishLine" type="Node2D" parent="Player/Pole" unique_id=1652594176]
-z_index = 1
 position = Vector2(17, -14)
 script = ExtResource("15_xdkp6")
 rope_length = 10.0

@@ -7,6 +7,7 @@ extends CharacterBody2D
 
 var pole #: CharacterBody2D = $Pole
 var rod_tip #: Marker2D = $"Pole/Rod Tip"
+var polesprite
 
 # Casting progress bar animation arrays
 @export var progress_animation : Array[CompressedTexture2D]
@@ -45,14 +46,15 @@ func _process(_delta: float) -> void:
 		player.add_child(pole)
 		print("New Pole added to player")
 		if player.find_child("Rod Tip", true, false) != null:
-			rod_tip = player.get_node("Pole/Rod Tip")
+			rod_tip = player.get_node("Pole/PoleSprite/Rod Tip")
 			pole_loc = rod_tip.global_position
 		else:
 			rod_tip = player.find_child("Rod Tip", true, false)
 			#print("rod tip not found")
 	else:
 		pole = get_node("Pole")
-		rod_tip = pole.get_node("Rod Tip")
+		polesprite = pole.get_node("PoleSprite")
+		rod_tip = polesprite.get_node("Rod Tip")
 		#print("Pole not found")
 		pole_loc = rod_tip.global_position
 	

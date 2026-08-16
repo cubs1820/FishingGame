@@ -27,7 +27,7 @@ func enter() -> void:
 	pole_sprite = pole.get_child(0)
 	
 	var tween = get_tree().create_tween()
-	tween.tween_property(pole_sprite, "rotation", -1.5, 0.3)
+	tween.tween_property(pole_sprite, "rotation_degrees", -90, 0.5)
 	tween.set_ease(Tween.EASE_OUT)
 	#print(cast_dir)
 	#print("Cast State")
@@ -54,7 +54,9 @@ func handle_input(_event : InputEvent) -> void:
 		SignalBus.casting.emit(is_casting)
 		Global.bobber_followable = true
 		var tween2 = get_tree().create_tween()
-		tween2.tween_property(pole_sprite, "rotation", 1, 0.05)
-		#tween2.set_ease(Tween.EASE_OUT)
+		tween2.tween_property(pole_sprite, "rotation_degrees", 90, 0.1)
+		var tween3 = get_tree().create_tween()
+		tween3.tween_property(pole_sprite, "rotation_degrees", -20, 1).set_delay(1)
+		tween3.set_ease(Tween.EASE_IN_OUT)
 		state_machine.change_state("lineinair")
 	pass
