@@ -166,11 +166,6 @@ func land() -> void:
 	line.reparent($"../../..")
 	if main_Scene.get_child(3):
 		var line_node = main_Scene.get_child(3)
-		#var nline = line_node.get_child(0)
-		#var new_line = FishLine.new()
-		#new_line.set_rope_length(20)
-		#new_line.pos[0] = rod_tip.global_position
-		#nline.hide()
 		pole.set_disable_mode(4)
 	else:
 		print("Line reparenting failed")

@@ -42,8 +42,8 @@ func _ready() -> void:
 	SignalBus.cast_power.connect(power)
 	SignalBus.bobber_landed.connect(bobbber_landed)
 	SignalBus.bobber_position.connect(bob_velocity)
-	SignalBus.bobber_land_position.connect(bob_land_pos)
-	SignalBus.rod_tip_pos.connect(rod_tip_update)
+	#SignalBus.bobber_land_position.connect(bob_land_pos)
+	#SignalBus.rod_tip_pos.connect(rod_tip_update)
 	pointCount = get_pointCount(rope_length)
 	resize_arrays()
 	init_position()
@@ -124,11 +124,11 @@ func bobbber_landed(bobL) -> void:
 func bob_velocity(velo) -> void:
 	bob_velo = velo
 
-func bob_land_pos(blp):
-	bob_lp = blp
+#func bob_land_pos(blp):
+	#bob_lp = blp
 
-func rod_tip_update(pos):
-	pole_tip = pos
+#func rod_tip_update(pos):
+	#pole_tip = pos
 
 func set_rope_length(length : int):
 	rope_length = length
