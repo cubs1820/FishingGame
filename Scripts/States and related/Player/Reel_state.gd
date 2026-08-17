@@ -36,6 +36,7 @@ func _physics_update(_delta: float) -> void:
 			on_reel_pressed()
 		else:
 			fishline_node.queue_free()
+			Global.bobber_followable = false
 			state_machine.change_state("idlestate")
 
 func handle_input(_event : InputEvent):

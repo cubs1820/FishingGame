@@ -5,7 +5,8 @@
 [ext_resource type="Script" uid="uid://dt24renkv2qdo" path="res://Scripts/Rope/fish_line.gd" id="3_edfsd"]
 [ext_resource type="PackedScene" uid="uid://c1s0nav840pbu" path="res://Scenes/bobber.tscn" id="4_wg7s4"]
 
-[node name="Pole" type="CharacterBody2D" unique_id=167586561]
+[node name="Pole" type="CharacterBody2D" unique_id=167586561 groups=["Pole"]]
+z_index = 1
 position = Vector2(6, -1)
 motion_mode = 1
 script = ExtResource("1_mwq68")
@@ -16,14 +17,14 @@ scale = Vector2(0.8125, 0.8125)
 texture = ExtResource("2_nagir")
 offset = Vector2(7, -6)
 
-[node name="Rod Tip" type="Marker2D" parent="." unique_id=318816807]
-position = Vector2(17, -14)
+[node name="Rod Tip" type="Node2D" parent="PoleSprite" unique_id=610119710]
+position = Vector2(17.23077, -13.538462)
+scale = Vector2(1.2307693, 1.2307693)
 
 [node name="FishLine" type="Node2D" parent="." unique_id=1652594176]
+z_index = 1
 position = Vector2(17, -14)
 script = ExtResource("3_edfsd")
-rope_length = 10.0
-dampening = 0.5
 
 [node name="Line2D" type="Line2D" parent="FishLine" unique_id=1331130924]
 points = PackedVector2Array(0, 1, 0, 2, 0, 3, 0, 4, 0, 5)

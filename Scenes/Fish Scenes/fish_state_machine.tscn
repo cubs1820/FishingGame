@@ -2,11 +2,17 @@
 
 [ext_resource type="Script" uid="uid://dpqq6bfiuio4v" path="res://Scripts/States and related/Fish/FishStateMachine.gd" id="1_d1fkj"]
 [ext_resource type="Script" uid="uid://d04xen3gs2rqw" path="res://Scripts/States and related/Fish/FishIdle.gd" id="2_yhp8n"]
+[ext_resource type="Script" uid="uid://d02vawrfqkwhb" path="res://Scripts/States and related/Fish/FishFollow.gd" id="3_udp1l"]
 
-[node name="FishStateMachine" type="Node" unique_id=1226763213]
+[node name="FishStateMachine" type="Node" unique_id=1226763213 node_paths=PackedStringArray("initial_state")]
 script = ExtResource("1_d1fkj")
+initial_state = NodePath("FishIdle")
 metadata/_custom_type_script = "uid://dpqq6bfiuio4v"
 
 [node name="FishIdle" type="Node" parent="." unique_id=2036889348]
 script = ExtResource("2_yhp8n")
 metadata/_custom_type_script = "uid://d04xen3gs2rqw"
+
+[node name="FishFollow" type="Node" parent="." unique_id=1894723223]
+script = ExtResource("3_udp1l")
+metadata/_custom_type_script = "uid://d02vawrfqkwhb"
