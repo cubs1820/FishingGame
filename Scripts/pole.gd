@@ -1,8 +1,8 @@
 extends CharacterBody2D
 
 @onready var player: CharacterBody2D = $".."
+@onready var rod_tip: Node2D = $"PoleSprite/Rod Tip"
 
-@onready var rod_tip: Marker2D = $"Rod Tip"
 var tip_pos : Vector2
 
 @onready var pole_sprite: Sprite2D = $PoleSprite
