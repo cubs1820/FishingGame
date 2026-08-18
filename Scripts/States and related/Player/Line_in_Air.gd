@@ -52,7 +52,7 @@ func enter() -> void:
 	if line == null:
 		if character.find_child("FishLine", true, false) != null:
 			line = character.find_child("FishLine", true, false)
-	rod_tip = character.get_node("Pole/Rod Tip")
+	rod_tip = character.get_node("Pole/PoleSprite/Rod Tip")
 	if character.find_child("Bobber", true, false) != null:
 		bobber = character.find_child("Bobber", true, false) # = character.find_child("Bobber", true, false)
 	

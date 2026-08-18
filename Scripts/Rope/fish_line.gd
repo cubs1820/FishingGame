@@ -1,6 +1,7 @@
 extends Node2D
 
-#class_name FishLine
+#MAKE MORE NEW STATIC BODIES AND MAKE THEM SMALLER / WHEN CASTING STARTS REMOVE THEM/DISABLE THEM 
+#SO THAT THEY DONT MESS WITH THE LINE2D AND BOBBER
 
 @export var rope_length : float = 8
 @export var constrain : float = 1 # distance between points
@@ -47,6 +48,7 @@ func _ready() -> void:
 	pointCount = get_pointCount(rope_length)
 	resize_arrays()
 	init_position()
+	
 
 func get_pointCount(distance : float) -> int:
 	return int(ceil(distance / constrain))
@@ -70,7 +72,8 @@ func _process(delta : float) -> void:
 	
 	if has_landed == true:
 		bobber.freeze = true
-	#update_constraint()  can call again to tighten rope
+	
+	#update_constraint()  #can call again to tighten rope
 	
 	#parent = self.get_parent()
 	#print(parent)
