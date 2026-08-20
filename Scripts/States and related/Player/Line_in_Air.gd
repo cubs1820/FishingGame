@@ -43,7 +43,7 @@ func _ready() -> void:
 	
 
 func enter() -> void:
-	print("Line in air")
+	#print("Line in air")
 	Global.bobber_followable = true
 	
 	character = state_machine.get_parent()
@@ -83,11 +83,11 @@ func update(delta: float) -> void:
 	if has_landed:
 		return
 	elapsed_time += delta
-	if character.find_child("Bobber", true, false) == null:
-		bobber = character.find_child("Bobber", true, false)
+	#if character.find_child("Bobber", true, false) == null:
+	bobber = get_tree().get_first_node_in_group("Bobber")
 	#else:
 		#print("Bobber is null")
-	bobber.apply_central_impulse(veloc * delta)
+	#bobber.apply_central_impulse(veloc * delta)
 	var bobgp = bobber.global_position
 	SignalBus.bobber_position.emit(bobgp)
 	var t = elapsed_time / total_flight_time
@@ -148,10 +148,12 @@ func launch(start_position: Vector2, target_position: Vector2, charge: float) ->
 	
 	veloc = (final_pos - start_position) / flight_time
 	
-	if pinjoint:
-		pinjoint.queue_free()
-	if bobber:
-		bobber.apply_central_impulse(veloc)
+	var tween = get_tree().create_tween()
+	tween.tween_property(bobber, "global_position", final_pos, 1)
+	#if pinjoint:
+		#pinjoint.queue_free()
+	#if bobber:
+		#bobber.apply_central_impulse(veloc * 0.1)
 	total_flight_time = flight_time
 	elapsed_time = 0.0
 	has_landed = false
@@ -165,12 +167,6 @@ func land() -> void:
 	#bobber.get_node("Sprite2D").position.y = 0
 	line.reparent($"../../..")
 	if main_Scene.get_child(3):
-		var line_node = main_Scene.get_child(3)
-		var nline = line_node.get_child(0)
-		#var new_line = FishLine.new()
-		#new_line.set_rope_length(20)
-		#new_line.pos[0] = rod_tip.global_position
-		#nline.hide()
 		pole.set_disable_mode(4)
 	else:
 		print("Line reparenting failed")

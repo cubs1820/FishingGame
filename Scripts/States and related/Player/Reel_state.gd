@@ -18,7 +18,7 @@ func enter() -> void:
 	
 	character = state_machine.get_parent()
 	main = character.get_parent()
-	pole_node = character.get_child(2)
+	pole_node = get_tree().get_first_node_in_group("Pole")
 	fishline_node = main.find_child("FishLine", true, false)
 	if character.find_child("Rod Tip", true, false) != null:
 		rod_tip = character.find_child("Rod Tip", true, false) # = pole_node.get_child(1)
@@ -35,6 +35,7 @@ func _physics_update(_delta: float) -> void:
 		if bobber.global_position.distance_to(character.global_position) > 50:
 			on_reel_pressed()
 		else:
+			pole_node.queue_free()
 			fishline_node.queue_free()
 			Global.bobber_followable = false
 			state_machine.change_state("idlestate")

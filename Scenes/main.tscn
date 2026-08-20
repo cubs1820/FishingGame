@@ -38,7 +38,6 @@
 [ext_resource type="Texture2D" uid="uid://byshr8dxgx8uq" path="res://Assets/Sprites/Progress Bars/Bubbles/Casting_bar_bubble_frames18.png" id="15_hdf80"]
 [ext_resource type="Script" uid="uid://dt24renkv2qdo" path="res://Scripts/Rope/fish_line.gd" id="15_xdkp6"]
 [ext_resource type="PackedScene" uid="uid://c1s0nav840pbu" path="res://Scenes/bobber.tscn" id="16_54nrm"]
-[ext_resource type="Texture2D" uid="uid://bvlpy7nn84sls" path="res://icon.svg" id="16_dmskm"]
 [ext_resource type="Texture2D" uid="uid://pj1xvmtuhg8h" path="res://Assets/Sprites/Progress Bars/Bubbles/Casting_bar_bubble_frames19.png" id="16_jwpg7"]
 [ext_resource type="Texture2D" uid="uid://clo0sctx0l87v" path="res://Assets/Sprites/Progress Bars/Bubbles/Casting_bar_bubble_frames3.png" id="17_k2e45"]
 [ext_resource type="Texture2D" uid="uid://bsj2km8yjeb63" path="res://Assets/Sprites/Progress Bars/Bubbles/Casting_bar_bubble_frames4.png" id="18_536cc"]
@@ -54,9 +53,9 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_cvnsp"]
 size = Vector2(12, 18)
 
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_xdkp6"]
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_v2nl5"]
 radius = 1.0
-height = 14.0
+height = 4.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_h4iuc"]
 radius = 22.135944
@@ -154,7 +153,7 @@ size = Vector2(433.25, 5781.5)
 size = Vector2(10285.5, 358.5)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_nwwfm"]
-size = Vector2(9576, 5192)
+size = Vector2(9586, 5210)
 
 [node name="main" type="Node2D" unique_id=1449984821]
 script = ExtResource("1_jjvhh")
@@ -206,61 +205,80 @@ joint_mode = 1
 begin_cap_mode = 2
 end_cap_mode = 2
 
-[node name="PinJoint2D5" type="PinJoint2D" parent="Player/Pole/FishLine" unique_id=1868446915]
+[node name="PinJoint2D" type="PinJoint2D" parent="Player/Pole/FishLine" unique_id=204980879]
 visible = false
 node_a = NodePath("../..")
-node_b = NodePath("../StaticBody2D")
-disable_collision = false
+node_b = NodePath("../PhysicsRope1")
 
-[node name="StaticBody2D" type="RigidBody2D" parent="Player/Pole/FishLine" unique_id=1542841415]
+[node name="PhysicsRope" type="RigidBody2D" parent="Player/Pole/FishLine" unique_id=496759432 groups=["PhysicsRope"]]
 visible = false
-position = Vector2(0, 7)
 collision_layer = 0
 collision_mask = 0
-mass = 0.1
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Player/Pole/FishLine/StaticBody2D" unique_id=673891551]
-shape = SubResource("CapsuleShape2D_xdkp6")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player/Pole/FishLine/PhysicsRope" unique_id=1033757373]
+position = Vector2(0, 2)
+shape = SubResource("CapsuleShape2D_v2nl5")
 
-[node name="Sprite2D" type="Sprite2D" parent="Player/Pole/FishLine/StaticBody2D" unique_id=632137264]
-position = Vector2(-5.9604645e-08, 2.3841858e-07)
-scale = Vector2(-0.013474891, 0.103934504)
-texture = ExtResource("16_dmskm")
-
-[node name="PinJoint2D" type="PinJoint2D" parent="Player/Pole/FishLine" unique_id=1701258452]
+[node name="PinJoint2D2" type="PinJoint2D" parent="Player/Pole/FishLine" unique_id=1449685150]
 visible = false
-position = Vector2(0, 14)
-node_a = NodePath("../StaticBody2D")
-node_b = NodePath("../StaticBody2D2")
-disable_collision = false
+position = Vector2(0, 4)
+node_a = NodePath("../PhysicsRope")
+node_b = NodePath("../PhysicsRope1")
 
-[node name="StaticBody2D2" type="RigidBody2D" parent="Player/Pole/FishLine" unique_id=1984021525]
+[node name="PhysicsRope1" type="RigidBody2D" parent="Player/Pole/FishLine" unique_id=1144545863 groups=["PhysicsRope"]]
 visible = false
-position = Vector2(0, 21)
+position = Vector2(0, 4)
 collision_layer = 0
 collision_mask = 0
-mass = 0.1
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Player/Pole/FishLine/StaticBody2D2" unique_id=597956593]
-shape = SubResource("CapsuleShape2D_xdkp6")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player/Pole/FishLine/PhysicsRope1" unique_id=1504976735]
+position = Vector2(0, 2)
+shape = SubResource("CapsuleShape2D_v2nl5")
 
-[node name="Sprite2D" type="Sprite2D" parent="Player/Pole/FishLine/StaticBody2D2" unique_id=468363447]
-position = Vector2(-5.9604645e-08, 2.3841858e-07)
-scale = Vector2(-0.013474891, 0.103934504)
-texture = ExtResource("16_dmskm")
-
-[node name="PinJoint2D2" type="PinJoint2D" parent="Player/Pole/FishLine" unique_id=913528076]
+[node name="PinJoint2D3" type="PinJoint2D" parent="Player/Pole/FishLine" unique_id=1477207051]
 visible = false
-position = Vector2(0, 27)
-node_a = NodePath("../StaticBody2D2")
+position = Vector2(0, 8)
+node_a = NodePath("../PhysicsRope1")
+node_b = NodePath("../PhysicsRope2")
+
+[node name="PhysicsRope2" type="RigidBody2D" parent="Player/Pole/FishLine" unique_id=1212734793 groups=["PhysicsRope"]]
+visible = false
+position = Vector2(0, 8)
+collision_layer = 0
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player/Pole/FishLine/PhysicsRope2" unique_id=2065716464]
+position = Vector2(0, 2)
+shape = SubResource("CapsuleShape2D_v2nl5")
+
+[node name="PinJoint2D4" type="PinJoint2D" parent="Player/Pole/FishLine" unique_id=1656413490]
+visible = false
+position = Vector2(0, 12)
+node_a = NodePath("../PhysicsRope2")
+node_b = NodePath("../PhysicsRope3")
+
+[node name="PhysicsRope3" type="RigidBody2D" parent="Player/Pole/FishLine" unique_id=1031934838 groups=["PhysicsRope"]]
+visible = false
+position = Vector2(0, 12)
+collision_layer = 0
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player/Pole/FishLine/PhysicsRope3" unique_id=200851488]
+position = Vector2(0, 2)
+shape = SubResource("CapsuleShape2D_v2nl5")
+
+[node name="PinJoint2D5" type="PinJoint2D" parent="Player/Pole/FishLine" unique_id=1986755387]
+visible = false
+position = Vector2(0, 12)
+node_a = NodePath("../PhysicsRope3")
 node_b = NodePath("../Bobber")
-disable_collision = false
 
-[node name="Bobber" parent="Player/Pole/FishLine" unique_id=1885282438 instance=ExtResource("16_54nrm")]
+[node name="Bobber" parent="Player/Pole/FishLine" unique_id=1885282438 groups=["Bobber"] instance=ExtResource("16_54nrm")]
 z_index = 2
-position = Vector2(0, 30)
+position = Vector2(0, 19)
 collision_layer = 8
 mass = 0.1
+gravity_scale = 0.0
 
 [node name="StopReelZone" type="Area2D" parent="Player" unique_id=1414682311]
 visible = false
@@ -299,13 +317,14 @@ script = ExtResource("10_neg2b")
 metadata/_custom_type_script = "uid://h6wadihpje5j"
 
 [node name="Fish Spawn Box" type="Area2D" parent="Player" unique_id=1974113356]
+visible = false
 script = ExtResource("24_jut3y")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Player/Fish Spawn Box" unique_id=285099248]
 shape = SubResource("RectangleShape2D_v2nl5")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1593159247]
-zoom = Vector2(1.5, 1.5)
+zoom = Vector2(2.5, 2.5)
 limit_left = 0
 limit_top = 0
 position_smoothing_enabled = true
@@ -320,12 +339,14 @@ offset_top = 14.000002
 offset_right = -39.0
 offset_bottom = 46.0
 scale = Vector2(4.5008607, 3.1730368)
+step = 0.1
 texture_progress = SubResource("AnimatedTexture_nwwfm")
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=858113104]
 tile_set = SubResource("TileSet_hptm8")
 
 [node name="Left Edge" type="StaticBody2D" parent="." unique_id=657390062]
+visible = false
 collision_layer = 3
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Left Edge" unique_id=250398043]
@@ -333,14 +354,16 @@ position = Vector2(66.375, 2876.5)
 shape = SubResource("RectangleShape2D_s8vy0")
 
 [node name="Top Edge" type="StaticBody2D" parent="." unique_id=861764881]
+visible = false
 position = Vector2(10240, 2)
 collision_layer = 3
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Top Edge" unique_id=131254477]
-position = Vector2(-5120, 10.5)
+position = Vector2(-5120, 17)
 shape = SubResource("RectangleShape2D_jut3y")
 
 [node name="Bot Edge" type="StaticBody2D" parent="." unique_id=307263099]
+visible = false
 position = Vector2(10243, 5761)
 collision_layer = 3
 
@@ -349,6 +372,7 @@ position = Vector2(-5107.75, -165.75)
 shape = SubResource("RectangleShape2D_jut3y")
 
 [node name="Right Edge" type="StaticBody2D" parent="." unique_id=2063758672]
+visible = false
 position = Vector2(10240, 2)
 collision_layer = 3
 
@@ -359,11 +383,12 @@ shape = SubResource("RectangleShape2D_s8vy0")
 [node name="FishSpawner" parent="." unique_id=235517949 instance=ExtResource("25_v2nl5")]
 
 [node name="Player Spawn Area" type="Area2D" parent="." unique_id=1956767762]
+visible = false
 collision_layer = 0
 collision_mask = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Player Spawn Area" unique_id=1467192813]
-position = Vector2(5084, 2796)
+position = Vector2(5079, 2805)
 shape = SubResource("RectangleShape2D_nwwfm")
 
 [connection signal="body_exited" from="Player/Fish Spawn Box" to="Player/Fish Spawn Box" method="_on_body_exited"]

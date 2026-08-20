@@ -1,0 +1,113 @@
+[gd_scene format=3 uid="uid://cemyekvmpc44m"]
+
+[ext_resource type="Script" uid="uid://bbquvfjub3uin" path="res://Scripts/pole.gd" id="1_y7cpt"]
+[ext_resource type="Texture2D" uid="uid://dl5rikynyqaec" path="res://Assets/Sprites/Player Assets/Fishing Poles/Fishing Pole1.png" id="2_vouwq"]
+[ext_resource type="Script" uid="uid://dt24renkv2qdo" path="res://Scripts/Rope/fish_line.gd" id="3_ympgo"]
+[ext_resource type="PackedScene" uid="uid://c1s0nav840pbu" path="res://Scenes/bobber.tscn" id="4_psefi"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_v2nl5"]
+radius = 1.0
+height = 4.0
+
+[node name="Pole" type="CharacterBody2D" unique_id=762438670 groups=["Pole"]]
+z_index = 1
+position = Vector2(6, -1)
+motion_mode = 1
+script = ExtResource("1_y7cpt")
+
+[node name="PoleSprite" type="Sprite2D" parent="." unique_id=1896314697]
+position = Vector2(3, -3)
+scale = Vector2(0.8125, 0.8125)
+texture = ExtResource("2_vouwq")
+offset = Vector2(7, -6)
+
+[node name="Rod Tip" type="Node2D" parent="PoleSprite" unique_id=2041882961]
+position = Vector2(17.23077, -13.538462)
+scale = Vector2(1.2307693, 1.2307693)
+
+[node name="FishLine" type="Node2D" parent="." unique_id=1521287446]
+z_index = 1
+position = Vector2(17, -14)
+script = ExtResource("3_ympgo")
+dampening = 1.0
+
+[node name="Line2D" type="Line2D" parent="FishLine" unique_id=1401192026]
+points = PackedVector2Array(0, 1, 0, 2, 0, 3, 0, 4, 0, 5, 0, 6, 0, 7, 0, 8, 0, 9, 0, 10)
+width = 1.0
+joint_mode = 1
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="PinJoint2D" type="PinJoint2D" parent="FishLine" unique_id=363902333]
+visible = false
+node_a = NodePath("../..")
+node_b = NodePath("../PhysicsRope1")
+
+[node name="PhysicsRope" type="RigidBody2D" parent="FishLine" unique_id=1976529438 groups=["PhysicsRope"]]
+visible = false
+collision_layer = 0
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FishLine/PhysicsRope" unique_id=1440147074]
+position = Vector2(0, 2)
+shape = SubResource("CapsuleShape2D_v2nl5")
+
+[node name="PinJoint2D2" type="PinJoint2D" parent="FishLine" unique_id=80269157]
+visible = false
+position = Vector2(0, 4)
+node_a = NodePath("../PhysicsRope")
+node_b = NodePath("../PhysicsRope1")
+
+[node name="PhysicsRope1" type="RigidBody2D" parent="FishLine" unique_id=640364207 groups=["PhysicsRope"]]
+visible = false
+position = Vector2(0, 4)
+collision_layer = 0
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FishLine/PhysicsRope1" unique_id=641189817]
+position = Vector2(0, 2)
+shape = SubResource("CapsuleShape2D_v2nl5")
+
+[node name="PinJoint2D3" type="PinJoint2D" parent="FishLine" unique_id=1591079955]
+visible = false
+position = Vector2(0, 8)
+node_a = NodePath("../PhysicsRope1")
+node_b = NodePath("../PhysicsRope2")
+
+[node name="PhysicsRope2" type="RigidBody2D" parent="FishLine" unique_id=1320733390 groups=["PhysicsRope"]]
+visible = false
+position = Vector2(0, 8)
+collision_layer = 0
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FishLine/PhysicsRope2" unique_id=1303391724]
+position = Vector2(0, 2)
+shape = SubResource("CapsuleShape2D_v2nl5")
+
+[node name="PinJoint2D4" type="PinJoint2D" parent="FishLine" unique_id=270367660]
+visible = false
+position = Vector2(0, 12)
+node_a = NodePath("../PhysicsRope2")
+node_b = NodePath("../PhysicsRope3")
+
+[node name="PhysicsRope3" type="RigidBody2D" parent="FishLine" unique_id=1589061857 groups=["PhysicsRope"]]
+visible = false
+position = Vector2(0, 12)
+collision_layer = 0
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FishLine/PhysicsRope3" unique_id=114177603]
+position = Vector2(0, 2)
+shape = SubResource("CapsuleShape2D_v2nl5")
+
+[node name="PinJoint2D5" type="PinJoint2D" parent="FishLine" unique_id=1780432900]
+visible = false
+position = Vector2(0, 12)
+node_a = NodePath("../PhysicsRope3")
+node_b = NodePath("../Bobber")
+
+[node name="Bobber" parent="FishLine" unique_id=1885282438 groups=["Bobber"] instance=ExtResource("4_psefi")]
+z_index = 2
+position = Vector2(0, 19)
+collision_layer = 8
+mass = 0.1

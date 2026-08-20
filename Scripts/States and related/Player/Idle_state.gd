@@ -11,7 +11,7 @@ var rod_tip_node
 var pole_tip : Vector2
 
 func enter() -> void:
-	print("Idle State")
+	#print("Idle State")
 	Global.bobber_followable = false
 	character = state_machine.get_parent()
 	pole = character.get_node("Pole")

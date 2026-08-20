@@ -42,21 +42,20 @@ func _process(_delta: float) -> void:
 			#rod_tip = player.get_node("Player/Pole/Rod Tip")
 	# Finding pole node
 	if player.find_child("Pole", false, false) == null:
-		pole = Global.pole2.instantiate()
+		pole = Global.pole3.instantiate()
 		player.add_child(pole)
-		print("New Pole added to player")
-		if player.find_child("Rod Tip", true, false) != null:
-			rod_tip = player.get_node("Pole/PoleSprite/Rod Tip")
-			pole_loc = rod_tip.global_position
-		else:
-			rod_tip = player.find_child("Rod Tip", true, false)
-			#print("rod tip not found")
+		#print("New Pole added to player")
+		#if player.find_child("Rod Tip", true, false) != null:
+			#rod_tip = player.get_node("Pole/PoleSprite/Rod Tip")
+			#pole_loc = rod_tip.global_position
+		#else:
+			#rod_tip = player.find_child("Rod Tip", true, false)
 	else:
 		pole = get_node("Pole")
-		polesprite = pole.get_node("PoleSprite")
-		rod_tip = polesprite.get_node("Rod Tip")
-		#print("Pole not found")
-		pole_loc = rod_tip.global_position
+		#polesprite = pole.get_node("PoleSprite")
+		#rod_tip = polesprite.get_node("Rod Tip")
+		##print("Pole not found")
+		#pole_loc = rod_tip.global_position
 	
 	
 	

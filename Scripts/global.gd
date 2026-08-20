@@ -14,6 +14,8 @@ var pole = preload("res://Scenes/pole.tscn")#.instantiate()
 
 const pole2 = preload("res://Scenes/pole2.tscn")
 
+const pole3 = preload("res://Scenes/pole3.tscn")
+
 var player = preload("res://Scenes/player.tscn").instantiate()
 
 var state_machine = preload("res://Scenes/state_machine.tscn").instantiate()

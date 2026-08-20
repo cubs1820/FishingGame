@@ -128,7 +128,7 @@ func get_spawn() -> void:
 		#print(water_spawns)
 		possible_spawn.x *= tilesize
 		possible_spawn.y *= tilesize
-		print("Possible :", possible_spawn)
+		#print("Possible :", possible_spawn)
 		#if possible_spawn.x < _map_size.size.x && possible_spawn.y < _map_size.size.y:
 		if position_in_r(possible_spawn) == true:
 			player_spawn = possible_spawn
@@ -152,7 +152,7 @@ func position_in_r(position: Vector2) -> bool:
 	
 	var t_left : Vector2 = player_spawn_area.global_position - (size / 2)
 	var rect : Rect2 = Rect2(t_left, size)
-	print("rect: ", rect.size)
+	#print("rect: ", rect.size)
 	return rect.has_point(position)
 
 
