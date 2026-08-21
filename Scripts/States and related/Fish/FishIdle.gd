@@ -25,7 +25,7 @@ func enter():
 		#bobber = main.find_child("Bobber", true, false)
 	##bobber = get_tree().get_first_node_in_group("Bobber")
 	random_wander()
-	print("FishIdle")
+	#print("FishIdle")
 
 func update(delta : float):
 	if wander_time > 0:

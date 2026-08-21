@@ -1,5 +1,6 @@
 extends State
 
+
 class_name LineInAir
 
 var character
@@ -30,12 +31,9 @@ var max_flight : float = 1.2
 var min_distance : float = 50
 var max_distance : float = 300
 
-
-
 var elapsed_time := 0.0
 var total_flight_time := 0.0
 var has_landed := false
-
 
 func _ready() -> void:
 	SignalBus.cast_power.connect(set_cast_power)
@@ -47,7 +45,7 @@ func enter() -> void:
 	Global.bobber_followable = true
 	
 	character = state_machine.get_parent()
-	pole = character.get_child(2)
+	pole = get_tree().get_first_node_in_group("Pole")
 	#line = character.get_node("Pole/FishLine")
 	if line == null:
 		if character.find_child("FishLine", true, false) != null:
@@ -56,49 +54,32 @@ func enter() -> void:
 	if character.find_child("Bobber", true, false) != null:
 		bobber = character.find_child("Bobber", true, false) # = character.find_child("Bobber", true, false)
 	
-	starting_pos = rod_tip.global_position
+	if bobber != null:
+		#bobber.global_position = starting_pos
+		starting_pos = bobber.global_position
 	final_pos = character.get_global_mouse_position()
-	#pinjoint = character.get_node("Pole/FishLine/PinJoint2D")
-	if character.find_child("PinJoint2D", true, false) != null:
-		pinjoint = character.find_child("PinJoint2D", true, false)
 	main_Scene = character.get_parent()
 	character.velocity = character.velocity * Global.casting_grav
 	
-	# Spawn bobber / When adding trolling, add bobber as child of character so that the bobber follows the player
-	#var new_bob = Global.bobber_scene.instantiate()
-	#character.add_child(new_bob)
-	#get_tree().current_scene.add_child(new_bob)
-	#bob = new_bob
-	#get_tree().current_scene.add_sibling(fish_line)
-	
-	if bobber != null:
-		bobber.global_position = starting_pos
+	#When adding trolling, add bobber as child of character so that the bobber follows the player
 	
 	launch(starting_pos, final_pos, velo)
-
-
 
 
 func update(delta: float) -> void:
 	if has_landed:
 		return
 	elapsed_time += delta
-	#if character.find_child("Bobber", true, false) == null:
 	bobber = get_tree().get_first_node_in_group("Bobber")
-	#else:
-		#print("Bobber is null")
 	#bobber.apply_central_impulse(veloc * delta)
-	var bobgp = bobber.global_position
-	SignalBus.bobber_position.emit(bobgp)
-	var t = elapsed_time / total_flight_time
+	#SignalBus.bobber_position.emit(bobgp)
+	#var t = elapsed_time / total_flight_time
 	
 	# Parabolic arc 
-	height = 4.0 * peak_height * t * (1.0 - t)
-	
-	#bobber.get_node("Sprite2D").position.y = -height
-	#bobber.position.y = -height
+	#height = 4.0 * peak_height * t * (1.0 - t)
 	
 	if elapsed_time >= total_flight_time:
+		
 		land()
 	
 
@@ -106,50 +87,27 @@ func update(delta: float) -> void:
 
 
 func launch(start_position: Vector2, target_position: Vector2, charge: float) -> void:
-	var cast_power = clamp(charge / 200.0, 0.0, 1.0)
-	#print(cast_power)
+	var cast_power = clamp(charge / 100.0, 0.0, 1.0)
 	var _cast_vec : Vector2 = Vector2(charge, charge)
-	var half_cast_vec : Vector2 = Vector2(charge * 0.5, charge * 0.5)
+	#var half_cast_vec : Vector2 = Vector2(charge * 0.5, charge * 0.5)
 	var to_mouse = target_position - start_position
 	
-	if to_mouse.x < 0 && to_mouse.y < 0: # Top Left (-,-)
-		if cast_power <= 0.25:
-			to_mouse = to_mouse + half_cast_vec
-		else:
-			to_mouse = to_mouse - half_cast_vec
-	elif to_mouse.x > 0 && to_mouse.y < 0: # Top Right (+,-)
-		if cast_power <= 0.25:
-			to_mouse.x = to_mouse.x - half_cast_vec.x
-			to_mouse.y = to_mouse.y + half_cast_vec.y
-		else:
-			to_mouse.x = to_mouse.x + half_cast_vec.x
-			to_mouse.y = to_mouse.y - half_cast_vec.y
-	elif to_mouse.x > 0 && to_mouse.y > 0: # Bot Right (+,+)
-		if cast_power <= 0.25:
-			to_mouse = to_mouse - half_cast_vec
-		else:
-			to_mouse = to_mouse + half_cast_vec
-	elif to_mouse.x < 0 && to_mouse.y > 0: # Bot Left (-,+)
-		if cast_power <= 0.25:
-			to_mouse.x = to_mouse.x + half_cast_vec.x
-			to_mouse.y = to_mouse.y - half_cast_vec.y
-		else:
-			to_mouse.x = to_mouse.x - half_cast_vec.x
-			to_mouse.y = to_mouse.y + half_cast_vec.y
+	to_mouse = to_mouse * cast_power
 	
 	if to_mouse.length() > max_distance:
 		to_mouse = to_mouse.normalized() * max_distance
 	
 	
 	var flight_time = lerp(min_flight, max_flight, cast_power)
-	peak_height = lerp(10, 75, cast_power)
+	#peak_height = lerp(10, 75, cast_power)
 	
-	final_pos = start_position + to_mouse
 	
-	veloc = (final_pos - start_position) / flight_time
+	
+	#veloc = (final_pos - start_position) / flight_time
 	
 	var tween = get_tree().create_tween()
-	tween.tween_property(bobber, "global_position", final_pos, 1)
+	tween.tween_property(bobber, "global_position", character.to_global(to_mouse), 1)
+	#bobber.global_position = final_pos
 	#if pinjoint:
 		#pinjoint.queue_free()
 	#if bobber:
@@ -163,7 +121,7 @@ func launch(start_position: Vector2, target_position: Vector2, charge: float) ->
 func land() -> void:
 	has_landed = true
 	var bobber_land_pos = bobber.global_position
-	bobber.global_position = final_pos
+	#bobber.global_position = final_pos
 	#bobber.get_node("Sprite2D").position.y = 0
 	line.reparent($"../../..")
 	if main_Scene.get_child(3):
@@ -172,8 +130,8 @@ func land() -> void:
 		print("Line reparenting failed")
 	veloc = Vector2.ZERO
 	SignalBus.bobber_landed.emit(has_landed)
-	SignalBus.bobber_land_position.emit(bobber_land_pos)
-	print("Landed")
+	#SignalBus.bobber_land_position.emit(bobber_land_pos)
+	#print("Landed")
 
 func set_cast_power(power) -> void:
 	velo = power

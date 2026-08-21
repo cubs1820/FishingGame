@@ -21,10 +21,10 @@ signal bobber_ready(is_ready)
 signal bobber_landed(has_landed)
 
 # Bobber gposition
-signal bobber_position(velo)
+#signal bobber_position(velo)
 
 # Bobber landing position
-signal bobber_land_position(pos)
+#signal bobber_land_position(pos)
 
 # Rod tip location
 signal rod_tip_pos(pos)
