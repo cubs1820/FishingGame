@@ -38,7 +38,7 @@ func update(_delta: float):
 	print("Reel complete: ", reel_complete)
 	if Input.is_action_pressed("Reel"):# && abs(reel_to_mouse.x) >= min_reel_range && abs(reel_to_mouse.y) >= min_reel_range: #&& bobber.global_position.distance_to(character.global_position) > 50:
 		on_reel_pressed()
-	elif reel_complete == true || abs(reel_to_mouse.x) >= min_reel_range && abs(reel_to_mouse.y) >= min_reel_range:
+	elif reel_complete == true || abs(reel_to_mouse.x) >= min_reel_range:
 		reinstantiate_pole()
 
 func handle_input(_event : InputEvent):
