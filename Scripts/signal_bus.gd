@@ -31,3 +31,6 @@ signal rod_tip_pos(pos)
 
 #If bobber should be followable by fish
 signal can_follow_bobber(followable)
+
+# To_mouse from line in air state to reel state
+signal to_mouse_to_reelstate(to_mouse)

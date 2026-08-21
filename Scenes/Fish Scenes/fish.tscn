@@ -19,7 +19,6 @@ metadata/_custom_type_script = "uid://c0ehqclkccbis"
 radius = 34.0147
 
 [node name="Fish" type="CharacterBody2D" unique_id=1995657027]
-z_index = 1
 collision_layer = 4
 collision_mask = 6
 script = ExtResource("1_mucm7")

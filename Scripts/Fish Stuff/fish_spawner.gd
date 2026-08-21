@@ -18,9 +18,6 @@ var fish_count : int
 
 func spawn_fish() -> void:
 	var spawned : bool = false
-	var spawn_size : Vector2 = collision_shape_2d.shape.size
-	var attempts : int = 0
-	
 	while not spawned:
 		fish = Global.temp_fish.instantiate()
 		fish.global_position = random_pos_in_shape(collision_shape_2d.shape)
@@ -39,7 +36,6 @@ func random_pos_in_shape(shape : Shape2D):
 	var rand_pos : Vector2 = Vector2.ZERO
 	rand_pos.x = randf_range(-rect_extents.x + player.global_position.x, rect_extents.x + player.global_position.x)
 	rand_pos.y = randf_range(-rect_extents.y + player.global_position.y, rect_extents.y + player.global_position.y)
-	
 	
 	return rand_pos
 

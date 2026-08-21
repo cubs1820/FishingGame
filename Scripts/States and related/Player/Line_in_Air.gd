@@ -91,19 +91,20 @@ func launch(start_position: Vector2, target_position: Vector2, charge: float) ->
 	var _cast_vec : Vector2 = Vector2(charge, charge)
 	#var half_cast_vec : Vector2 = Vector2(charge * 0.5, charge * 0.5)
 	var to_mouse = target_position - start_position
-	
 	to_mouse = to_mouse * cast_power
+	print(to_mouse)
+	SignalBus.to_mouse_to_reelstate.emit(to_mouse)
+	#if to_mouse.length() > max_distance:
+		#to_mouse = to_mouse.normalized() * max_distance
 	
-	if to_mouse.length() > max_distance:
-		to_mouse = to_mouse.normalized() * max_distance
 	
 	var flight_time = lerp(min_flight, max_flight, cast_power)
 	#peak_height = lerp(10, 75, cast_power)
 	
 	#veloc = (final_pos - start_position) / flight_time
-	
+	var player_pos_w_to_mouse : Vector2 = character.global_position + to_mouse
 	var tween = get_tree().create_tween()
-	tween.tween_property(bobber, "global_position", character.to_global(to_mouse), 1)
+	tween.tween_property(bobber, "global_position", player_pos_w_to_mouse, 1)
 	total_flight_time = flight_time
 	elapsed_time = 0.0
 	has_landed = false

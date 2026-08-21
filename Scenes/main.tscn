@@ -336,7 +336,7 @@ script = ExtResource("4_344ge")
 
 [node name="CastBar" parent="Camera2D" unique_id=1549016178 instance=ExtResource("7_6bp64")]
 visible = false
-z_index = 1
+z_index = 2
 offset_left = -71.0
 offset_top = 14.000002
 offset_right = -39.0
