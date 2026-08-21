@@ -119,7 +119,7 @@ func get_spawn() -> void:
 		for x in range(near_sand.size()):
 			if near_sand[x] not in land && near_sand[x] not in sand: 
 				water_spawns.append(near_sand[x])
-	if water_spawns.pick_random() == null:
+	if water_spawns.is_empty():
 		print("water_spawns is null, trying again")
 		coord_search()
 		get_spawn()

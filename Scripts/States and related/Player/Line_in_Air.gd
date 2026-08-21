@@ -97,21 +97,13 @@ func launch(start_position: Vector2, target_position: Vector2, charge: float) ->
 	if to_mouse.length() > max_distance:
 		to_mouse = to_mouse.normalized() * max_distance
 	
-	
 	var flight_time = lerp(min_flight, max_flight, cast_power)
 	#peak_height = lerp(10, 75, cast_power)
-	
-	
 	
 	#veloc = (final_pos - start_position) / flight_time
 	
 	var tween = get_tree().create_tween()
 	tween.tween_property(bobber, "global_position", character.to_global(to_mouse), 1)
-	#bobber.global_position = final_pos
-	#if pinjoint:
-		#pinjoint.queue_free()
-	#if bobber:
-		#bobber.apply_central_impulse(veloc * 0.1)
 	total_flight_time = flight_time
 	elapsed_time = 0.0
 	has_landed = false
