@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://c0ehqclkccbis" path="res://Scripts/Fish Stuff/fishResource.gd" id="2_lbgi4"]
 [ext_resource type="Script" uid="uid://d04xen3gs2rqw" path="res://Scripts/States and related/Fish/FishIdle.gd" id="4_lbgi4"]
 [ext_resource type="Script" uid="uid://d02vawrfqkwhb" path="res://Scripts/States and related/Fish/FishFollow.gd" id="6_pseyx"]
+[ext_resource type="Script" uid="uid://bw3xelabdjbls" path="res://Scripts/Fish Stuff/fish_hesitate.gd" id="7_5tadc"]
 
 [sub_resource type="Resource" id="Resource_uvhdx"]
 script = ExtResource("2_lbgi4")
@@ -46,10 +47,16 @@ metadata/_custom_type_script = "uid://dpqq6bfiuio4v"
 script = ExtResource("4_lbgi4")
 metadata/_custom_type_script = "uid://d04xen3gs2rqw"
 
-[node name="FishFollow" type="Node" parent="FishStateMachine" unique_id=794956096]
+[node name="FishFollow" type="Node" parent="FishStateMachine" unique_id=1894723223]
 script = ExtResource("6_pseyx")
 metadata/_custom_type_script = "uid://d02vawrfqkwhb"
 
-[connection signal="body_entered" from="Follow Zone" to="FishStateMachine/FishIdle" method="_on_follow_zone_body_entered"]
-[connection signal="body_entered" from="Follow Zone" to="FishStateMachine/FishFollow" method="_on_follow_zone_body_entered"]
-[connection signal="body_exited" from="Follow Zone" to="FishStateMachine/FishFollow" method="_on_follow_zone_body_exited"]
+[node name="FishHesitate" type="Node" parent="FishStateMachine" unique_id=1247979900]
+script = ExtResource("7_5tadc")
+metadata/_custom_type_script = "uid://bw3xelabdjbls"
+
+[node name="Timer" type="Timer" parent="FishStateMachine/FishHesitate" unique_id=524568549]
+wait_time = 2.0
+autostart = true
+
+[connection signal="timeout" from="FishStateMachine/FishHesitate/Timer" to="FishStateMachine/FishFollow" method="_on_timer_timeout"]
