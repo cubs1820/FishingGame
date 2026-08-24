@@ -5,7 +5,7 @@ class_name FishHesitate
 
 
 func enter() -> void:
-	pass
+	print("hesitate")
 
 
 func _process(delta: float) -> void:
