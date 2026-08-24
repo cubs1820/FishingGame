@@ -14,9 +14,10 @@ var reel_complete : bool = false
 var reel_to_mouse : Vector2
 var min_reel_range : int = 50
 
+func _ready() -> void:
+	SignalBus.to_mouse_to_reelstate.connect(get_to_mouse)
 
 func enter() -> void:
-	SignalBus.to_mouse_to_reelstate.connect(get_to_mouse)
 	Global.bobber_followable = true
 	reel_complete = false
 	character = state_machine.get_parent()
@@ -33,12 +34,14 @@ func enter() -> void:
 
 #func _physics_update(_delta: float) -> void:
 
+func get_to_mouse(to_mouse : Vector2) -> void:
+	reel_to_mouse = to_mouse
 
 func update(_delta: float):
 	print("Reel complete: ", reel_complete)
 	if Input.is_action_pressed("Reel"):# && abs(reel_to_mouse.x) >= min_reel_range && abs(reel_to_mouse.y) >= min_reel_range: #&& bobber.global_position.distance_to(character.global_position) > 50:
 		on_reel_pressed()
-	elif reel_complete == true || abs(reel_to_mouse.x) >= min_reel_range && abs(reel_to_mouse.y) >= min_reel_range:
+	if reel_complete == true:# || abs(reel_to_mouse.x) <= min_reel_range || abs(reel_to_mouse.y) <= min_reel_range:
 		reinstantiate_pole()
 
 func handle_input(_event : InputEvent):
@@ -57,6 +60,3 @@ func reinstantiate_pole() -> void:
 	fishline_node.queue_free()
 	Global.bobber_followable = false
 	state_machine.change_state("idlestate")
-
-func get_to_mouse(to_mouse : Vector2) -> void:
-	reel_to_mouse = to_mouse

@@ -27,10 +27,6 @@ func enter() -> void:
 	
 	rope_array = get_tree().get_nodes_in_group("PhysicsRope")
 	for i in rope_array.size():
-		#if rope_array[i].get_process_mode() != Node.PROCESS_MODE_DISABLED:
-			#rope_array[i].set_process_mode(Node.PROCESS_MODE_DISABLED)
-		#if rope_array[i].is_freeze_enabled() != true:
-			#rope_array[i].set_freeze_enabled(true)
 		rope_array[i].queue_free()
 	
 	bobber = get_tree().get_first_node_in_group("Bobber")

@@ -281,7 +281,8 @@ collision_layer = 8
 mass = 0.1
 
 [node name="StopReelZone" type="Area2D" parent="Player" unique_id=1414682311]
-scale = Vector2(1.1405686, 1.1200023)
+position = Vector2(1.9073486e-06, 0)
+scale = Vector2(1.2205684, 1.1600051)
 collision_layer = 0
 collision_mask = 8
 script = ExtResource("17_dmskm")

@@ -87,7 +87,7 @@ func update(delta: float) -> void:
 
 
 func launch(start_position: Vector2, target_position: Vector2, charge: float) -> void:
-	var cast_power = clamp(charge / 100.0, 0.0, 1.0)
+	var cast_power = clamp(charge / 100.0, 0.25, 1.0)
 	var _cast_vec : Vector2 = Vector2(charge, charge)
 	#var half_cast_vec : Vector2 = Vector2(charge * 0.5, charge * 0.5)
 	var to_mouse = target_position - start_position
