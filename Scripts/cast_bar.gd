@@ -10,6 +10,7 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
+	#cast_bar.value += cast_bar.step
 	pass
 
 func cast_anim(check_casting : bool):

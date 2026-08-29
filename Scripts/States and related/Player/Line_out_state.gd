@@ -15,7 +15,7 @@ func enter():
 	Global.bobber_followable = true
 	
 	#Global.bobber_scene.position = cast_dir
-	print("Line out")
+	#print("Line out")
 
 func get_cast_dir(dir) -> void:
 	cast_dir = dir

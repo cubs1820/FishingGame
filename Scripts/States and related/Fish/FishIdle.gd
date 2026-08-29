@@ -19,11 +19,6 @@ func random_wander():
 
 
 func enter():
-	#fish_node = fish_state_machine.get_parent()
-	#main = fish_node.get_parent()
-	#if main.find_child("Bobber", true, false) != null:
-		#bobber = main.find_child("Bobber", true, false)
-	##bobber = get_tree().get_first_node_in_group("Bobber")
 	random_wander()
 	#print("FishIdle")
 
@@ -45,4 +40,4 @@ func _physics_update(_delta : float):
 
 func _on_follow_zone_body_entered(body: Node2D) -> void:
 	if body is RigidBody2D && Global.bobber_followable == true:
-		fish_state_machine.change_state("FishFollow")
+		fish_state_machine.change_state("FishHesitate")

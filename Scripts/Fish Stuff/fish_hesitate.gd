@@ -2,18 +2,35 @@ extends FishState
 
 class_name FishHesitate
 
-
+@onready var fish: CharacterBody2D = $"../.."
+@onready var exclamation: Sprite2D = $"../../Exclamation"
+var exclamation_timer : float = 0.0
+var bobber : RigidBody2D
+var move_speed : int
 
 func enter() -> void:
 	print("hesitate")
+	
+	exclamation_timer = 0.0
+	exclamation.show()
 
+func _physics_update(_delta : float):
+	if fish:
+		fish.velocity = Vector2.ZERO
 
-func _process(delta: float) -> void:
-	pass
-
-
-
+func _update(_delta: float) -> void:
+	if bobber:
+		exclamation_timer += _delta
+		print(exclamation_timer)
+	
+	if exclamation_timer > 1:
+		exclamation.hide()
+		fish_state_machine.change_state("FishFollow")
 
 
 func _on_follow_zone_body_exited(body: Node2D) -> void:
 	fish_state_machine.change_state("FishIdle")
+
+
+func _on_follow_zone_body_entered(body: Node2D) -> void:
+	bobber = body
