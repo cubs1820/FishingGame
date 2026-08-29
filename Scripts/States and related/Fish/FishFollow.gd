@@ -6,19 +6,23 @@ class_name FishFollow
 
 var bobber : RigidBody2D
 var move_speed : int
-
+var direction
+var pos : Vector2 = Vector2(20, 20)
 
 func enter():
 	move_speed = fish.resource.speed
-	print("MS: ", move_speed)
+	#print("MS: ", move_speed)
 	print("Follow")
 
 func _physics_update(_delta: float) -> void:
 	if bobber:
-		var direction = bobber.global_position - fish.global_position
+		direction = bobber.global_position - fish.global_position
 		fish.velocity = (direction * move_speed) * 0.05
 
-
+func update(delta: float):
+	if direction:
+		if abs(direction.x) < pos.x:
+			fish_state_machine.change_state("FishHooked")
 
 func _on_follow_zone_body_entered(body: Node2D) -> void:
 	bobber = body

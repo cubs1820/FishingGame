@@ -3,7 +3,8 @@
 [ext_resource type="Script" uid="uid://dpqq6bfiuio4v" path="res://Scripts/States and related/Fish/FishStateMachine.gd" id="1_d1fkj"]
 [ext_resource type="Script" uid="uid://d04xen3gs2rqw" path="res://Scripts/States and related/Fish/FishIdle.gd" id="2_yhp8n"]
 [ext_resource type="Script" uid="uid://d02vawrfqkwhb" path="res://Scripts/States and related/Fish/FishFollow.gd" id="3_udp1l"]
-[ext_resource type="Script" uid="uid://bw3xelabdjbls" path="res://Scripts/Fish Stuff/fish_hesitate.gd" id="4_sah7y"]
+[ext_resource type="Script" uid="uid://bw3xelabdjbls" path="res://Scripts/States and related/Fish/fish_hesitate.gd" id="4_sah7y"]
+[ext_resource type="Script" uid="uid://bhgekgrwkg7k8" path="res://Scripts/States and related/Fish/fish_hooked.gd" id="5_x6rsg"]
 
 [node name="FishStateMachine" type="Node" unique_id=1226763213 node_paths=PackedStringArray("initial_state")]
 script = ExtResource("1_d1fkj")
@@ -22,8 +23,6 @@ metadata/_custom_type_script = "uid://d02vawrfqkwhb"
 script = ExtResource("4_sah7y")
 metadata/_custom_type_script = "uid://bw3xelabdjbls"
 
-[node name="Timer" type="Timer" parent="FishHesitate" unique_id=524568549]
-wait_time = 2.0
-autostart = true
-
-[connection signal="timeout" from="FishHesitate/Timer" to="FishFollow" method="_on_timer_timeout"]
+[node name="FishHooked" type="Node" parent="." unique_id=1879850357]
+script = ExtResource("5_x6rsg")
+metadata/_custom_type_script = "uid://bhgekgrwkg7k8"

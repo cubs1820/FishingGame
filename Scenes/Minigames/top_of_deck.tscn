@@ -1,0 +1,64 @@
+[gd_scene format=3 uid="uid://dippjfchs3g6e"]
+
+[ext_resource type="Script" uid="uid://bvgcr8niqnhw7" path="res://Scripts/Minigames/top_of_deck.gd" id="1_3cnn1"]
+[ext_resource type="Texture2D" uid="uid://pq5qh1222gue" path="res://Assets/Sprite-0001.png" id="2_khl0c"]
+
+[node name="Top of Deck" type="Node2D" unique_id=1784632646]
+top_level = true
+z_index = 7
+scale = Vector2(0.7, 0.7)
+script = ExtResource("1_3cnn1")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=421082434]
+scale = Vector2(28.73733, 17.732437)
+texture = ExtResource("2_khl0c")
+
+[node name="Player output" type="RichTextLabel" parent="." unique_id=945638501]
+offset_left = -447.0
+offset_top = -272.0
+offset_right = -407.0
+offset_bottom = -180.0
+scale = Vector2(8.501566, 2.1404772)
+text = " Your card: "
+fit_content = true
+scroll_active = false
+
+[node name="Player Card" type="RichTextLabel" parent="." unique_id=321951814]
+offset_left = -77.0
+offset_top = -201.99997
+offset_right = -37.0
+offset_bottom = -161.99997
+scale = Vector2(5.1607113, 2.01261)
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+
+[node name="Opp output" type="RichTextLabel" parent="." unique_id=141662483]
+offset_left = -447.0
+offset_top = -93.0
+offset_right = -407.0
+offset_bottom = -47.0
+scale = Vector2(8.709859, 4.3868175)
+text = "Fish's card"
+fit_content = true
+scroll_active = false
+autowrap_mode = 2
+
+[node name="Opp Card" type="RichTextLabel" parent="." unique_id=1004397695]
+offset_left = -49.0
+offset_right = -9.0
+offset_bottom = 39.999996
+scale = Vector2(4.976318, 1.8042405)
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+
+[node name="Winner output" type="RichTextLabel" parent="." unique_id=1142650225]
+offset_left = -388.5714
+offset_top = 137.14285
+offset_right = -348.5714
+offset_bottom = 229.14285
+scale = Vector2(6.293501, 2.8186824)
+fit_content = true
+scroll_active = false
+autowrap_mode = 0

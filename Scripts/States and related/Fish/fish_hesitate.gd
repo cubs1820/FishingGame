@@ -18,10 +18,11 @@ func _physics_update(_delta : float):
 	if fish:
 		fish.velocity = Vector2.ZERO
 
-func _update(_delta: float) -> void:
+func update(delta: float) -> void:
+	#print(exclamation_timer)
 	if bobber:
-		exclamation_timer += _delta
-		print(exclamation_timer)
+		exclamation_timer += delta
+		
 	
 	if exclamation_timer > 1:
 		exclamation.hide()
@@ -29,6 +30,7 @@ func _update(_delta: float) -> void:
 
 
 func _on_follow_zone_body_exited(body: Node2D) -> void:
+	exclamation.hide()
 	fish_state_machine.change_state("FishIdle")
 
 

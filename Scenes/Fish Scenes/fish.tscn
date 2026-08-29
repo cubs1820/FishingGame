@@ -7,7 +7,8 @@
 [ext_resource type="Texture2D" uid="uid://dc408o7ohnruo" path="res://Assets/Sprites/Fish/Exclamation mark.png" id="4_ixvpk"]
 [ext_resource type="Script" uid="uid://d04xen3gs2rqw" path="res://Scripts/States and related/Fish/FishIdle.gd" id="4_lbgi4"]
 [ext_resource type="Script" uid="uid://d02vawrfqkwhb" path="res://Scripts/States and related/Fish/FishFollow.gd" id="6_pseyx"]
-[ext_resource type="Script" uid="uid://bw3xelabdjbls" path="res://Scripts/Fish Stuff/fish_hesitate.gd" id="7_5tadc"]
+[ext_resource type="Script" uid="uid://bw3xelabdjbls" path="res://Scripts/States and related/Fish/fish_hesitate.gd" id="7_5tadc"]
+[ext_resource type="Script" uid="uid://bhgekgrwkg7k8" path="res://Scripts/States and related/Fish/fish_hooked.gd" id="9_3vu7a"]
 
 [sub_resource type="Resource" id="Resource_uvhdx"]
 script = ExtResource("2_lbgi4")
@@ -60,6 +61,10 @@ metadata/_custom_type_script = "uid://d02vawrfqkwhb"
 [node name="FishHesitate" type="Node" parent="FishStateMachine" unique_id=1247979900]
 script = ExtResource("7_5tadc")
 metadata/_custom_type_script = "uid://bw3xelabdjbls"
+
+[node name="FishHooked" type="Node" parent="FishStateMachine" unique_id=1341361535]
+script = ExtResource("9_3vu7a")
+metadata/_custom_type_script = "uid://bhgekgrwkg7k8"
 
 [connection signal="body_entered" from="Follow Zone" to="FishStateMachine/FishIdle" method="_on_follow_zone_body_entered"]
 [connection signal="body_entered" from="Follow Zone" to="FishStateMachine/FishFollow" method="_on_follow_zone_body_entered"]

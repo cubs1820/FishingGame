@@ -25,3 +25,5 @@ var temp_fish = preload("res://Scenes/Fish Scenes/fish.tscn")
 var bobber_followable :  bool = true
 
 var all_water_tiles : Array = []
+
+var top_deck = preload("res://Scenes/Minigames/top_of_deck.tscn")
