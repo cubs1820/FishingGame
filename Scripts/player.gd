@@ -21,9 +21,8 @@ var cast_boat_decel : float = 5
 
 var rot_speed : float = 30
 var target_angle : float
-var is_casting : bool = false
-var isReeling : bool = false
-var isReelingFish : bool = false
+
+var caught_fish
 
 var mouse_pos : Vector2 = DisplayServer.mouse_get_position()
 
@@ -38,28 +37,13 @@ func _ready() -> void:
 
 
 func _process(_delta: float) -> void:
-	#if player.find_child("Rod Tip", true, false) == null:
-			#rod_tip = player.get_node("Player/Pole/Rod Tip")
 	# Finding pole node
 	if player.find_child("Pole", false, false) == null:
 		pole = Global.pole3.instantiate()
 		player.add_child(pole)
-		#print("New Pole added to player")
-		#if player.find_child("Rod Tip", true, false) != null:
-			#rod_tip = player.get_node("Pole/PoleSprite/Rod Tip")
-			#pole_loc = rod_tip.global_position
-		#else:
-			#rod_tip = player.find_child("Rod Tip", true, false)
 	else:
 		pole = get_node("Pole")
-		#polesprite = pole.get_node("PoleSprite")
-		#rod_tip = polesprite.get_node("Rod Tip")
-		##print("Pole not found")
-		#pole_loc = rod_tip.global_position
 	
-	
-	
-
 
 func _physics_process(_delta: float) -> void:
 	move_and_slide()

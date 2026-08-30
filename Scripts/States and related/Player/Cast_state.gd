@@ -32,6 +32,7 @@ func enter() -> void:
 	bobber = get_tree().get_first_node_in_group("Bobber")
 	bobber.gravity_scale = 0.0
 	
+	
 	pole = get_tree().get_first_node_in_group("Pole")
 	pole_sprite = pole.get_child(0)
 	
