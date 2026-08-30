@@ -1,8 +1,11 @@
 extends Node2D
 
-@onready var player_card_text: RichTextLabel = $"Player Card"
-@onready var opp_card_text: RichTextLabel = $"Opp Card"
-@onready var winner_output: RichTextLabel = $"Winner output"
+@onready var sprite_2d: Sprite2D = $Sprite2D
+@onready var player_card_text: RichTextLabel = $"Sprite2D/Player Card"
+@onready var opp_card_text: RichTextLabel = $"Sprite2D/Opp Card"
+@onready var winner_output: RichTextLabel = $"Sprite2D/Winner output"
+
+
 var ready_to_be_played : bool = true
 var jack_value : Array = ["Jack", 1]
 var queen_value : Array = ["Queen", 2]
@@ -17,6 +20,8 @@ var timer : float = 0.0
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	sprite_2d.scale.x = get_viewport().size.x * .01
+	sprite_2d.scale.y = get_viewport().size.y * .01
 	FishSignals.minigame_ready.connect(game_ready)
 	draw_cards()
 

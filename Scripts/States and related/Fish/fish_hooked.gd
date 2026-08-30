@@ -15,7 +15,7 @@ func enter():
 	main.add_child(topdeck)
 	topdeck.set_rotation_degrees(0)
 	topdeck.global_position = player.global_position
-	print("Added")
+	
 	
 	fish.velocity = Vector2.ZERO
 

@@ -7,7 +7,7 @@ class_name FishFollow
 var bobber : RigidBody2D
 var move_speed : int
 var direction
-var pos : Vector2 = Vector2(20, 20)
+var pos : Vector2 = Vector2(5, 5)
 
 func enter():
 	move_speed = fish.resource.speed
