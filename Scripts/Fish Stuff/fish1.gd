@@ -13,8 +13,11 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	#if fish.global_position
-	pass
+	FishSignals.fish_caught.connect(send_fish_info)
 
 func _physics_process(delta: float) -> void:
 	move_and_slide()
+
+func send_fish_info(caught):
+	if caught == true:
+		FishSignals.fish_info.emit(resource)

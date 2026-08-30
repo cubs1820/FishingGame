@@ -17,11 +17,13 @@ var player_card_value : int
 var opp_card : String
 var opp_card_value : int
 var timer : float = 0.0
+var caught : bool = false
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	sprite_2d.scale.x = get_viewport().size.x * .01
 	sprite_2d.scale.y = get_viewport().size.y * .01
+	caught = false
 	FishSignals.minigame_ready.connect(game_ready)
 	draw_cards()
 
@@ -36,6 +38,8 @@ func _process(delta: float) -> void:
 		
 		if player_card_value > opp_card_value:
 			winner_output.text = "You win!"
+			caught = true
+			FishSignals.fish_caught.emit(caught)
 		elif opp_card_value > player_card_value:
 			winner_output.text = "You lost to a fish!"
 		elif player_card_value == opp_card_value:
