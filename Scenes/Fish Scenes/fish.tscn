@@ -12,6 +12,7 @@
 
 [sub_resource type="Resource" id="Resource_uvhdx"]
 script = ExtResource("2_lbgi4")
+size = 2
 speed = 10
 sprite = ExtResource("1_rqxq1")
 metadata/_custom_type_script = "uid://c0ehqclkccbis"

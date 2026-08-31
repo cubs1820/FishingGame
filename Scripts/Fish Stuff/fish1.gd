@@ -8,16 +8,17 @@ var speed : int
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	sprite_2d.set_texture(resource.sprite)
-	 
+	FishSignals.fish_caught.connect(send_fish_info)
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	FishSignals.fish_caught.connect(send_fish_info)
+	pass
 
 func _physics_process(delta: float) -> void:
 	move_and_slide()
 
 func send_fish_info(caught):
 	if caught == true:
-		FishSignals.fish_info.emit(resource)
+		resource.send_fish_data(resource.size)
+		caught = false

@@ -32,9 +32,11 @@ var end_loc : Vector2
 var cast_power : float
 var cast_direction : int
 
+var fish_data_array : Array[Array] = []
+
 func _ready() -> void:
 	SignalBus.main_ready.connect(set_player_position)
-	FishSignals.fish_caught.connect(num_of_fish_caught)
+	FishSignals.fish_info.connect(fish_data_collector)
 
 
 func _process(_delta: float) -> void:
@@ -54,7 +56,9 @@ func _physics_process(_delta: float) -> void:
 func set_player_position(spawn_loc):
 	player.position = spawn_loc
 
-func num_of_fish_caught(caught):
-	if caught == true:
-		num_fish_caught += 1
-		
+#FIX IT SO INSTEAD OF DISCONNECTING THE SIGNAL IT ONLY FIRES ONCE. RIGHT NOW IT WONT WORK IF YOU CATCH A SECOND FISH
+func fish_data_collector(fish_data):
+	fish_data_array.append(fish_data)
+	FishSignals.fish_info.disconnect(fish_data_collector)
+	num_fish_caught = fish_data_array.size()
+	print(fish_data_array)

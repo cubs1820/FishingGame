@@ -8,4 +8,48 @@ class_name FishResource
 @export_enum("Shallow", "Medium", "Deep", "SM", "SMD", "MD") var depth : int
 @export_enum("Slow:10", "Average:20", "Fast:40", "Very Fast:100") var speed : int
 @export var sprite : Texture2D
-@export_enum("BlackJack", "Texas Hold'em", "Slots", "Platformer", "Coinflip") var minigame : int = 4
+@export_enum("BlackJack", "Texas Hold'em", "Slots", "Platformer", "War") var minigame : int = 4
+
+var fish_caught : bool = false
+
+
+func send_fish_data(size):
+	var data = randomize_length_weight(size)
+	FishSignals.fish_info.emit(data)
+
+func randomize_length_weight(size) -> Array:
+	var fish_sizes : Array = []
+	var weight : float
+	var length : float
+	var category : String
+	match size:
+		0:
+			weight = randf_range(0.2, 1)
+			length = randf_range(3.5, 12)
+			category = "Small"
+		1:
+			weight = randf_range(1, 8.5)
+			length = randf_range(10, 24)
+			category = "Medium"
+		2:
+			weight = randf_range(10, 18)
+			length = randf_range(18, 34)
+			category = "Large"
+		3:
+			weight = randf_range(22, 40)
+			length = randf_range(35, 60)
+			category = "Giant"
+		4:
+			weight = randf_range(42, 300)
+			length = randf_range(65, 96)
+			category = "Gargantuan"
+		5:
+			weight = randf_range(500, 5000)
+			length = randf_range(120, 500)
+		_:
+			push_error("Unknown fish size: %s" % size)
+			return fish_sizes
+	fish_sizes.append(weight)
+	fish_sizes.append(length)
+	fish_sizes.append(category)
+	return fish_sizes

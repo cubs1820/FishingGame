@@ -40,10 +40,17 @@ func _process(delta: float) -> void:
 			winner_output.text = "You win!"
 			caught = true
 			FishSignals.fish_caught.emit(caught)
+			caught = false
 		elif opp_card_value > player_card_value:
 			winner_output.text = "You lost to a fish!"
+			var fish_escaped : bool = true
+			FishSignals.fish_lost.emit(fish_escaped)
+			fish_escaped = false
 		elif player_card_value == opp_card_value:
 			winner_output.text = "Tie"
+			FishSignals.game_tied.emit("Tie")
+			if timer > 2:
+				self.queue_free()
 	
 	if timer > 3:
 		self.queue_free()

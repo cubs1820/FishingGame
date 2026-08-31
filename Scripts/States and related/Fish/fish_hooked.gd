@@ -9,6 +9,10 @@ var player
 
 func enter():
 	print("hooked")
+	if FishSignals.game_tied.is_connected(reinstantiate_minigame):
+		pass
+	else:
+		FishSignals.game_tied.connect(reinstantiate_minigame)
 	topdeck = Global.top_deck.instantiate()
 	player = get_tree().get_first_node_in_group("Player")
 	main = get_tree().get_first_node_in_group("Main")
@@ -31,6 +35,9 @@ func _physics_update(_delta: float) -> void:
 func handle_input(_event : InputEvent):
 	pass
 
-
+func reinstantiate_minigame(game_result):
+	if game_result == "Tie":
+		topdeck.queue_free()
+		main.add_child(topdeck)
 
 # When fish types are more fleshed out check the lure type in hesitation phase

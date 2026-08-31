@@ -50,6 +50,7 @@
 [ext_resource type="Script" uid="uid://c70y2x4mulwx1" path="res://Scripts/Fish Stuff/fish_spawn_box.gd" id="24_jut3y"]
 [ext_resource type="Texture2D" uid="uid://cfgyt5r4ftukv" path="res://Assets/Sprites/Progress Bars/Bubbles/Casting_bar_bubble_frames10.png" id="24_kqrg6"]
 [ext_resource type="PackedScene" uid="uid://ddllm45axuc3y" path="res://Scenes/Fish Scenes/fish_spawner.tscn" id="25_v2nl5"]
+[ext_resource type="Script" uid="uid://b84c2nejsroeh" path="res://Scripts/num_fish_caught_temporary.gd" id="47_xdkp6"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_cvnsp"]
 size = Vector2(12, 18)
@@ -104,6 +105,12 @@ frame_17/texture = ExtResource("15_hdf80")
 frame_17/duration = 0.08
 frame_18/texture = ExtResource("16_jwpg7")
 frame_18/duration = 16.0
+
+[sub_resource type="SystemFont" id="SystemFont_ilm5l"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_3vu7a"]
+font = SubResource("SystemFont_ilm5l")
+font_size = 20
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_6bp64"]
 texture = ExtResource("4_6bp64")
@@ -345,6 +352,15 @@ offset_right = -39.0
 offset_bottom = 46.0
 scale = Vector2(4.5008607, 3.1730368)
 texture_progress = SubResource("AnimatedTexture_nwwfm")
+
+[node name="Label" type="Label" parent="Camera2D" unique_id=1038168800]
+offset_left = 81.0
+offset_top = 44.0
+offset_right = 121.0
+offset_bottom = 67.0
+scale = Vector2(2.081206, 1.4953235)
+label_settings = SubResource("LabelSettings_3vu7a")
+script = ExtResource("47_xdkp6")
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=858113104]
 tile_set = SubResource("TileSet_hptm8")
