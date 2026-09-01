@@ -40,6 +40,10 @@ func _ready() -> void:
 
 
 func _process(_delta: float) -> void:
+	if FishSignals.fish_info.is_connected(fish_data_collector):
+		pass
+	else:
+		FishSignals.fish_info.connect(fish_data_collector)
 	# Finding pole node
 	if player.find_child("Pole", false, false) == null:
 		pole = Global.pole3.instantiate()
