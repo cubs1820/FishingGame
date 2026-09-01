@@ -37,8 +37,8 @@ func handle_input(_event : InputEvent):
 
 func reinstantiate_minigame(game_result):
 	if game_result == "Tie":
-		main.remove_child(topdeck)
-		#topdeck.queue_free()
+		#main.remove_child(topdeck)
+		topdeck.queue_free()
 		
 		main.add_child(topdeck)
 

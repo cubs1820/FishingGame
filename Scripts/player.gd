@@ -63,6 +63,6 @@ func set_player_position(spawn_loc):
 #FIX IT SO INSTEAD OF DISCONNECTING THE SIGNAL IT ONLY FIRES ONCE. RIGHT NOW IT WONT WORK IF YOU CATCH A SECOND FISH
 func fish_data_collector(fish_data):
 	fish_data_array.append(fish_data)
-	FishSignals.fish_info.disconnect(fish_data_collector)
+	#FishSignals.fish_info.disconnect(fish_data_collector)
 	num_fish_caught = fish_data_array.size()
 	print(fish_data_array)
