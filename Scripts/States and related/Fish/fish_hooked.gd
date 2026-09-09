@@ -6,6 +6,7 @@ class_name FishHooked
 var topdeck
 var main
 var player
+var card_game_ready : bool = false
 
 func enter():
 	print("hooked")
@@ -13,7 +14,12 @@ func enter():
 		pass
 	else:
 		FishSignals.game_tied.connect(reinstantiate_minigame)
+	card_game_ready = true
+	FishSignals.minigame_ready.emit(card_game_ready)
+	
 	topdeck = Global.top_deck.instantiate()
+	topdeck.hooked_fish = fish
+	#topdeck.draw_cards()
 	player = get_tree().get_first_node_in_group("Player")
 	main = get_tree().get_first_node_in_group("Main")
 	main.add_child(topdeck)
@@ -40,6 +46,6 @@ func reinstantiate_minigame(game_result):
 		#main.remove_child(topdeck)
 		topdeck.queue_free()
 		
-		main.add_child(topdeck)
+		#main.add_child(topdeck)
 
 # When fish types are more fleshed out check the lure type in hesitation phase

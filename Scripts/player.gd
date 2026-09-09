@@ -31,7 +31,7 @@ var pole_loc : Vector2
 var end_loc : Vector2
 var cast_power : float
 var cast_direction : int
-
+#var num_fish_added : int = 0
 var fish_data_array : Array[Array] = []
 
 func _ready() -> void:
@@ -62,7 +62,10 @@ func set_player_position(spawn_loc):
 
 #FIX IT SO INSTEAD OF DISCONNECTING THE SIGNAL IT ONLY FIRES ONCE. RIGHT NOW IT WONT WORK IF YOU CATCH A SECOND FISH
 func fish_data_collector(fish_data):
+	#if num_fish_added == 0:
 	fish_data_array.append(fish_data)
+	#num_fish_added += 1
+	print(fish_data_array)
 	#FishSignals.fish_info.disconnect(fish_data_collector)
 	num_fish_caught = fish_data_array.size()
-	print(fish_data_array)
+	#print(fish_data_array)

@@ -15,7 +15,9 @@ var fish_caught : bool = false
 
 func send_fish_data(size):
 	var data = randomize_length_weight(size)
-	FishSignals.fish_info.emit(data)
+	#print("emitting fish info")
+	#FishSignals.fish_info.emit(data)
+	return data
 
 func randomize_length_weight(size) -> Array:
 	var fish_sizes : Array = []

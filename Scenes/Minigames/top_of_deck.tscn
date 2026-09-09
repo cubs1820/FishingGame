@@ -53,10 +53,11 @@ scroll_active = false
 autowrap_mode = 0
 
 [node name="Winner output" type="RichTextLabel" parent="Sprite2D" unique_id=1142650225]
-offset_left = -9.246311
-offset_top = 10.070326
-offset_right = 122.75369
-offset_bottom = 102.07033
+z_index = 2
+offset_left = -9.246312
+offset_top = 7.653448
+offset_right = 122.753685
+offset_bottom = 99.65345
 scale = Vector2(0.12678269, 0.15719166)
 fit_content = true
 scroll_active = false

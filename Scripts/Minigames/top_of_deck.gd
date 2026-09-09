@@ -5,6 +5,7 @@ extends Node2D
 @onready var opp_card_text: RichTextLabel = $"Sprite2D/Opp Card"
 @onready var winner_output: RichTextLabel = $"Sprite2D/Winner output"
 
+var hooked_fish : CharacterBody2D
 
 var ready_to_be_played : bool = true
 var jack_value : Array = ["Jack", 1]
@@ -24,40 +25,18 @@ func _ready() -> void:
 	sprite_2d.scale.x = get_viewport().size.x * .01
 	sprite_2d.scale.y = get_viewport().size.y * .01
 	caught = false
-	FishSignals.minigame_ready.connect(game_ready)
+	#FishSignals.minigame_ready.connect(game_ready)
 	draw_cards()
+	#flip_cards()
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	timer += delta
-	
-	if ready_to_be_played == true:
-		player_card_text.text = player_card
-		opp_card_text.text = opp_card
-		
-		if player_card_value > opp_card_value:
-			winner_output.text = "You win!"
-			caught = true
-			FishSignals.fish_caught.emit(caught)
-			caught = false
-		elif opp_card_value > player_card_value:
-			winner_output.text = "You lost to a fish!"
-			var fish_escaped : bool = true
-			FishSignals.fish_lost.emit(fish_escaped)
-			fish_escaped = false
-		elif player_card_value == opp_card_value:
-			winner_output.text = "Tie"
-			FishSignals.game_tied.emit("Tie")
-			if timer > 2:
-				self.queue_free()
-	
 	if timer > 3:
 		self.queue_free()
-
-func game_ready(value: bool) -> void:
-	ready_to_be_played = value
-	
+	if ready_to_be_played == true:
+		flip_cards()
 
 func draw_cards():
 	var drawn_card = cards.pick_random()
@@ -66,3 +45,30 @@ func draw_cards():
 	var opp_draw = cards.pick_random()
 	opp_card = opp_draw[0]
 	opp_card_value = opp_draw[1]
+	player_card_text.text = player_card
+	opp_card_text.text = opp_card
+
+#func game_ready(value: bool) -> void:
+	#ready_to_be_played = value
+	#print(ready_to_be_played)
+
+
+func flip_cards() -> void:
+	ready_to_be_played = false
+	if player_card_value > opp_card_value:
+		winner_output.text = "You win!"
+		caught = true
+		FishSignals.fish_caught.emit(caught)
+		if hooked_fish:
+			hooked_fish.send_fish_info(true)
+	elif opp_card_value > player_card_value:
+		winner_output.text = "You lost to a fish!"
+		var fish_escaped : bool = true
+		caught = false
+		FishSignals.fish_lost.emit(fish_escaped)
+		fish_escaped = false
+	elif player_card_value == opp_card_value:
+		winner_output.text = "Tie"
+		caught = false
+		FishSignals.game_tied.emit("Tie")
+	
