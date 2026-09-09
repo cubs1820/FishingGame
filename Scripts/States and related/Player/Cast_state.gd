@@ -68,6 +68,6 @@ func handle_input(_event : InputEvent) -> void:
 		tween2.tween_property(pole_sprite, "rotation_degrees", 90, 0.1)
 		var tween3 = get_tree().create_tween()
 		tween3.tween_property(pole_sprite, "rotation_degrees", -20, 1).set_delay(1)
-		bobber.gravity_scale = 0
+		#bobber.gravity_scale = 0
 		state_machine.change_state("lineinair")
 	pass
