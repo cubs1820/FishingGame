@@ -51,7 +51,7 @@ func randomize_length_weight(size) -> Array:
 		_:
 			push_error("Unknown fish size: %s" % size)
 			return fish_sizes
-	fish_sizes.append(weight)
-	fish_sizes.append(length)
+	fish_sizes.append(snappedf(weight, .01))
+	fish_sizes.append(snappedf(length, .01))
 	fish_sizes.append(category)
 	return fish_sizes
