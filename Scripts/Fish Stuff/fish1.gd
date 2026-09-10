@@ -28,4 +28,4 @@ func send_fish_info(caught):
 		data = resource.send_fish_data(resource.size)
 		FishSignals.fish_info.emit(data)
 		num = 0
-		self.queue_free()
+		#self.queue_free()

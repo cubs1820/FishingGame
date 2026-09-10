@@ -9,6 +9,7 @@
 [ext_resource type="Script" uid="uid://d02vawrfqkwhb" path="res://Scripts/States and related/Fish/FishFollow.gd" id="6_pseyx"]
 [ext_resource type="Script" uid="uid://bw3xelabdjbls" path="res://Scripts/States and related/Fish/fish_hesitate.gd" id="7_5tadc"]
 [ext_resource type="Script" uid="uid://bhgekgrwkg7k8" path="res://Scripts/States and related/Fish/fish_hooked.gd" id="9_3vu7a"]
+[ext_resource type="Script" uid="uid://dhrf7fkmcqhim" path="res://Scripts/States and related/Fish/fish_reeling_in.gd" id="10_ilm5l"]
 
 [sub_resource type="Resource" id="Resource_uvhdx"]
 script = ExtResource("2_lbgi4")
@@ -66,6 +67,10 @@ metadata/_custom_type_script = "uid://bw3xelabdjbls"
 [node name="FishHooked" type="Node" parent="FishStateMachine" unique_id=1341361535]
 script = ExtResource("9_3vu7a")
 metadata/_custom_type_script = "uid://bhgekgrwkg7k8"
+
+[node name="FishReelingIn" type="Node" parent="FishStateMachine" unique_id=511640870]
+script = ExtResource("10_ilm5l")
+metadata/_custom_type_script = "uid://dhrf7fkmcqhim"
 
 [connection signal="body_entered" from="Follow Zone" to="FishStateMachine/FishIdle" method="_on_follow_zone_body_entered"]
 [connection signal="body_entered" from="Follow Zone" to="FishStateMachine/FishFollow" method="_on_follow_zone_body_entered"]

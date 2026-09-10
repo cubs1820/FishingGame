@@ -81,6 +81,7 @@ func update(delta: float) -> void:
 	if elapsed_time >= total_flight_time:
 		
 		land()
+		state_machine.change_state("LineOutState")
 	
 
 
@@ -92,12 +93,9 @@ func launch(start_position: Vector2, target_position: Vector2, charge: float) ->
 	#var half_cast_vec : Vector2 = Vector2(charge * 0.5, charge * 0.5)
 	var to_mouse = target_position - start_position
 	to_mouse = to_mouse * cast_power
-	print(to_mouse)
+	#print(to_mouse)
 	SignalBus.to_mouse_to_reelstate.emit(to_mouse)
-	#if to_mouse.length() > max_distance:
-		#to_mouse = to_mouse.normalized() * max_distance
-	
-	
+
 	var flight_time = lerp(min_flight, max_flight, cast_power)
 	#peak_height = lerp(10, 75, cast_power)
 	

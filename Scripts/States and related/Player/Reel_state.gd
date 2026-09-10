@@ -31,14 +31,10 @@ func enter() -> void:
 	bobber_pos = bobber.global_position
 	character.velocity = character.velocity * Global.GRAVITY
 
-
-#func _physics_update(_delta: float) -> void:
-
 func get_to_mouse(to_mouse : Vector2) -> void:
 	reel_to_mouse = to_mouse
 
 func update(_delta: float):
-	#print("Reel complete: ", reel_complete)
 	if Input.is_action_pressed("Reel"):# && abs(reel_to_mouse.x) >= min_reel_range && abs(reel_to_mouse.y) >= min_reel_range: #&& bobber.global_position.distance_to(character.global_position) > 50:
 		on_reel_pressed()
 	if reel_complete == true:# || abs(reel_to_mouse.x) <= min_reel_range || abs(reel_to_mouse.y) <= min_reel_range:
@@ -54,6 +50,7 @@ func on_reel_pressed() -> void:
 
 func _on_stop_reel_zone_body_entered(body: Node2D) -> void:
 	reel_complete = true
+	SignalBus.reel_complete.emit(reel_complete)
 
 func reinstantiate_pole() -> void:
 	pole_node.queue_free()

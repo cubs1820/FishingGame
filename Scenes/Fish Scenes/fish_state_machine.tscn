@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://d02vawrfqkwhb" path="res://Scripts/States and related/Fish/FishFollow.gd" id="3_udp1l"]
 [ext_resource type="Script" uid="uid://bw3xelabdjbls" path="res://Scripts/States and related/Fish/fish_hesitate.gd" id="4_sah7y"]
 [ext_resource type="Script" uid="uid://bhgekgrwkg7k8" path="res://Scripts/States and related/Fish/fish_hooked.gd" id="5_x6rsg"]
+[ext_resource type="Script" uid="uid://dhrf7fkmcqhim" path="res://Scripts/States and related/Fish/fish_reeling_in.gd" id="6_mekwc"]
 
 [node name="FishStateMachine" type="Node" unique_id=1226763213 node_paths=PackedStringArray("initial_state")]
 script = ExtResource("1_d1fkj")
@@ -26,3 +27,7 @@ metadata/_custom_type_script = "uid://bw3xelabdjbls"
 [node name="FishHooked" type="Node" parent="." unique_id=1879850357]
 script = ExtResource("5_x6rsg")
 metadata/_custom_type_script = "uid://bhgekgrwkg7k8"
+
+[node name="FishReelingIn" type="Node" parent="." unique_id=970482763]
+script = ExtResource("6_mekwc")
+metadata/_custom_type_script = "uid://dhrf7fkmcqhim"

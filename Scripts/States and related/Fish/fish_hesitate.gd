@@ -9,7 +9,7 @@ var bobber : RigidBody2D
 var move_speed : int
 
 func enter() -> void:
-	print("hesitate")
+	#print("hesitate")
 	
 	exclamation_timer = 0.0
 	exclamation.show()

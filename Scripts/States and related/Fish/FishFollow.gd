@@ -12,7 +12,7 @@ var pos : Vector2 = Vector2(5, 5)
 func enter():
 	move_speed = fish.resource.speed
 	#print("MS: ", move_speed)
-	print("Follow")
+	#print("Follow")
 
 func _physics_update(_delta: float) -> void:
 	if bobber:
