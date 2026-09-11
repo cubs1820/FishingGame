@@ -26,7 +26,7 @@ func enter() -> void:
 			pole.queue_free()
 
 func _physics_update(delta: float) -> void:
-	var character = state_machine.get_parent()
+	character = state_machine.get_parent()
 	var input : Vector2 = Vector2(Input.get_action_strength("ui_right") - Input.get_action_strength("ui_left"), 
 	Input.get_action_strength("ui_down") - Input.get_action_strength("ui_up")).normalized()
 	

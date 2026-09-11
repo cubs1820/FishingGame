@@ -13,13 +13,13 @@ class_name FishResource
 var fish_caught : bool = false
 
 
-func send_fish_data(size):
+func send_fish_data(_size):
 	var data = randomize_length_weight(size)
 	#print("emitting fish info")
 	#FishSignals.fish_info.emit(data)
 	return data
 
-func randomize_length_weight(size) -> Array:
+func randomize_length_weight(_size) -> Array:
 	var fish_sizes : Array = []
 	var weight : float
 	var length : float

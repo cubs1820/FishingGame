@@ -79,7 +79,6 @@ func update(delta: float) -> void:
 	#height = 4.0 * peak_height * t * (1.0 - t)
 	
 	if elapsed_time >= total_flight_time:
-		
 		land()
 		state_machine.change_state("LineOutState")
 	
@@ -111,7 +110,7 @@ func launch(start_position: Vector2, target_position: Vector2, charge: float) ->
 
 func land() -> void:
 	has_landed = true
-	var bobber_land_pos = bobber.global_position
+	var _bobber_land_pos = bobber.global_position
 	#bobber.global_position = final_pos
 	#bobber.get_node("Sprite2D").position.y = 0
 	line.reparent($"../../..")

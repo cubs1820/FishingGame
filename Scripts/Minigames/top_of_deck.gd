@@ -59,6 +59,7 @@ func flip_cards() -> void:
 		winner_output.text = "You win!"
 		caught = true
 		FishSignals.fish_caught.emit(caught)
+		#print("fish_caught emitted")
 		if hooked_fish:
 			hooked_fish.send_fish_info(true)
 	elif opp_card_value > player_card_value:

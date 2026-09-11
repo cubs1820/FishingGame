@@ -48,7 +48,7 @@ func _physics_update(_delta: float) -> void:
 func handle_input(_event : InputEvent):
 	pass
 
-func reinstantiate_minigame(game_result):
+func reinstantiate_minigame(_game_result):
 	
 	pass#if game_result == "Tie":
 		#main.remove_child(topdeck)

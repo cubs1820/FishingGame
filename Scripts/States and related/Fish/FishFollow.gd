@@ -19,7 +19,7 @@ func _physics_update(_delta: float) -> void:
 		direction = bobber.global_position - fish.global_position
 		fish.velocity = (direction * move_speed) * 0.05
 
-func update(delta: float):
+func update(_delta: float):
 	if direction:
 		if abs(direction.x) < pos.x:
 			fish_state_machine.change_state("FishHooked")
@@ -28,6 +28,6 @@ func _on_follow_zone_body_entered(body: Node2D) -> void:
 	bobber = body
 
 
-func _on_follow_zone_body_exited(body: Node2D) -> void:
+func _on_follow_zone_body_exited(_body: Node2D) -> void:
 	bobber = null
 	fish_state_machine.change_state("FishIdle")

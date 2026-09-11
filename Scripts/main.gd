@@ -146,14 +146,14 @@ func get_spawn() -> void:
 		return
 	
 
-func position_in_r(position: Vector2) -> bool:
+func position_in_r(position1: Vector2) -> bool:
 	var rec : RectangleShape2D = player_spawn_area.shape
 	var size : Vector2 = rec.size
 	
 	var t_left : Vector2 = player_spawn_area.global_position - (size / 2)
 	var rect : Rect2 = Rect2(t_left, size)
 	#print("rect: ", rect.size)
-	return rect.has_point(position)
+	return rect.has_point(position1)
 
 
 func coord_search() -> void:

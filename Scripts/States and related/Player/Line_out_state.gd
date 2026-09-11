@@ -3,6 +3,7 @@ extends State
 class_name LineOutState
 
 var cast_dir : Vector2
+var is_fish_caught : bool = false
 
 func enter():
 	var character = state_machine.get_parent()
@@ -19,10 +20,13 @@ func get_cast_dir(dir) -> void:
 	cast_dir = dir
 
 func handle_input(_event : InputEvent) -> void:
-	if Input.is_action_pressed("Reel"):
+	if Input.is_action_pressed("Reel"): # || is_fish_caught == true:
 		state_machine.change_state("reelstate")
 
 func reel_on_fish_caught(value) -> void:
-	print(value)
-	if value == true:
-		Input.action_press("Reel")
+	is_fish_caught = value
+
+func update(_delta : float):
+	if is_fish_caught == true:
+		#print("changing state")
+		state_machine.change_state("reelstate")

@@ -29,7 +29,7 @@ func update(delta: float) -> void:
 		fish_state_machine.change_state("FishFollow")
 
 
-func _on_follow_zone_body_exited(body: Node2D) -> void:
+func _on_follow_zone_body_exited(_body: Node2D) -> void:
 	exclamation.hide()
 	fish_state_machine.change_state("FishIdle")
 
