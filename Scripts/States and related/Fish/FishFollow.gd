@@ -8,8 +8,10 @@ var bobber : RigidBody2D
 var move_speed : int
 var direction
 var pos : Vector2 = Vector2(5, 5)
+var bobber_being_followed : bool = false
 
 func enter():
+	bobber_being_followed = true
 	move_speed = fish.resource.speed
 	#print("MS: ", move_speed)
 	#print("Follow")

@@ -27,4 +27,4 @@ func send_fish_info(caught):
 		#self.queue_free()
 
 func other_fish_interested(value : bool): # Set up system that only allows one fish to be interested in the lure at a time
-	pass
+	pass # First catch still doesnt automatically reel in
