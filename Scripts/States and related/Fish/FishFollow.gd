@@ -12,6 +12,7 @@ var bobber_being_followed : bool = false
 
 func enter():
 	bobber_being_followed = true
+	Global.fish_already_interested = true
 	move_speed = fish.resource.speed
 	#print("MS: ", move_speed)
 	#print("Follow")

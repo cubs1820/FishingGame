@@ -27,3 +27,5 @@ var bobber_followable :  bool = true
 var all_water_tiles : Array = []
 
 var top_deck = preload("res://Scenes/Minigames/top_of_deck.tscn")
+
+var fish_already_interested : bool = false

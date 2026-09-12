@@ -22,7 +22,8 @@ func update(delta: float) -> void:
 	#print(exclamation_timer)
 	if bobber:
 		exclamation_timer += delta
-		
+	if Global.fish_already_interested == true:
+		fish_state_machine.change_state("FishIdle")
 	
 	if exclamation_timer > 1:
 		exclamation.hide()

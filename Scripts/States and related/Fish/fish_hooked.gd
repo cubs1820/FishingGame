@@ -37,7 +37,7 @@ func enter():
 	fish.velocity = Vector2.ZERO
 
 func exit():
-	pass
+	Global.fish_already_interested = false
 
 func update(_delta : float):
 	pass
