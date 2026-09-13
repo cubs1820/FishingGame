@@ -6,7 +6,7 @@ extends Node2D
 var sand : Array = []
 var shop
 var spawned_shops : int = 0
-var num_of_shops_to_spawn : int = 100
+var num_of_shops_to_spawn : int = 20
 
 
 # Change spawn func so that it picks a sand tile close to the water and not nearby another shop
@@ -30,14 +30,14 @@ func fish_shop_spawn() -> void:
 		var possible_spawn = sand.pick_random()
 		possible_spawn.x *= Global.tilesize
 		possible_spawn.y *= Global.tilesize
-		#if pos_in_area(possible_spawn):
-		shop = Global.tackle_shop.instantiate()
-		shop.global_position = possible_spawn
-		#print(shop.global_position)
-		spawned_shops_node.add_child(shop)
-		spawned_shops += 1
+		if pos_in_area(possible_spawn):
+			shop = Global.tackle_shop.instantiate()
+			shop.global_position = possible_spawn
+			#print(shop.global_position)
+			spawned_shops_node.add_child(shop)
+			spawned_shops += 1
 
-#func pos_in_area(position : Vector2):
-	#var rect : Rect2 = Rect2(to_global(collision_shape_2d.position), collision_shape_2d.shape.size)
-	#
-	#return rect.has_point(position)
+func pos_in_area(pposition : Vector2):
+	var rect : Rect2 = Rect2(to_global(collision_shape_2d.position), collision_shape_2d.shape.size)
+	
+	return rect.has_point(pposition)
