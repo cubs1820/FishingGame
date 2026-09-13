@@ -30,7 +30,7 @@ func enter() -> void:
 	if character.find_child("Rod Tip", true, false) != null:
 		rod_tip = character.find_child("Rod Tip", true, false) # = pole_node.get_child(1)
 	
-	bobber = main.find_child("Bobber", true, false) #get_tree().get_first_node_in_group("Bobber")
+	bobber = get_tree().get_first_node_in_group("Bobber") #main.find_child("Bobber", true, false) #
 	bobber_pos = bobber.global_position
 	character.velocity = character.velocity * Global.GRAVITY
 
@@ -66,4 +66,4 @@ func reinstantiate_pole() -> void:
 
 func on_fish_caught(value) -> void:
 	if value == true:
-		on_reel_pressed()
+		on_reel_pressed.call_deferred()

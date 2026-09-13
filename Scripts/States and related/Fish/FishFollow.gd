@@ -33,4 +33,5 @@ func _on_follow_zone_body_entered(body: Node2D) -> void:
 
 func _on_follow_zone_body_exited(_body: Node2D) -> void:
 	bobber = null
+	Global.fish_already_interested = false
 	fish_state_machine.change_state("FishIdle")

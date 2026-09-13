@@ -8,6 +8,7 @@ var bobber : RigidBody2D
 func enter():
 	#print("FishReeling")
 	bobber = get_tree().get_first_node_in_group("Bobber")
+	Global.fish_already_interested = false
 	if SignalBus.reel_complete.is_connected(is_reel_complete):
 		pass
 	else:

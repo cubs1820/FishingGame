@@ -12,6 +12,7 @@ var bobber : RigidBody2D
 
 func enter():
 	#print("hooked")
+	Global.fish_already_interested = true
 	if FishSignals.game_tied.is_connected(reinstantiate_minigame):
 		pass
 	else:
@@ -37,7 +38,7 @@ func enter():
 	fish.velocity = Vector2.ZERO
 
 func exit():
-	Global.fish_already_interested = false
+	pass
 
 func update(_delta : float):
 	pass
