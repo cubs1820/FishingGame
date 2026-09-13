@@ -2,6 +2,8 @@ extends Node
 
 var GRAVITY : float = 0.99
 
+var tilesize : int = 16
+
 var casting_grav : float = 0.95
 
 var bobber_scene = preload("res://Scenes/bobber.tscn")
@@ -29,3 +31,5 @@ var all_water_tiles : Array = []
 var top_deck = preload("res://Scenes/Minigames/top_of_deck.tscn")
 
 var fish_already_interested : bool = false
+
+var tackle_shop = preload("res://Scenes/tackle_shop.tscn")

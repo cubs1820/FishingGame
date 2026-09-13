@@ -46,6 +46,3 @@ func _on_timer_timeout() -> void:
 
 func _process(_delta: float) -> void:
 	fish_count = spawned_fish.get_child_count()
-
-#func fish_size_weight():
-	#

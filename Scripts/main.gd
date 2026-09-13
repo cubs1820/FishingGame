@@ -43,7 +43,7 @@ var d_water : Array = []
 var land : Array = []
 var sand : Array = []
 
-
+var shop
 
 var mouse_pos : Vector2 = DisplayServer.mouse_get_position()
 var cast_state : bool
@@ -79,7 +79,7 @@ func generate_noisemap(noise_seed, frequency, oct, lac):
 		for y in maph:
 			var val = abs(noise_map.get_noise_2d(x, y) * 2 - 1)
 			var trunc_val = snappedf(val, 0.01)
-			grid[Vector2i(x, y)] = trunc_val
+			grid[Vector2(x, y)] = trunc_val
 	
 	
 	return grid
@@ -87,29 +87,29 @@ func generate_noisemap(noise_seed, frequency, oct, lac):
 func generate_biomes(width, height):
 	for x in width:
 		for y in height:
-			var pos = Vector2i(x, y)
+			var pos = Vector2(x, y)
 			var alt = altitude_noise_layer[pos]
 			
 			if alt < 0.9: # Deep 
-				tile_map.set_cell(pos, 4, Vector2i(0, 0), 0)
-				d_water.append(Vector2i(x, y))
-				all_water.append(Vector2i(x, y))
+				tile_map.set_cell(pos, 4, Vector2(0, 0), 0)
+				d_water.append(Vector2(x, y))
+				all_water.append(Vector2(x, y))
 			elif alt >= 0.9 && alt < 1.1: # Medium Depth
-				tile_map.set_cell(pos, 4, Vector2i(0, 1), 0)
-				m_water.append(Vector2i(x, y))
-				all_water.append(Vector2i(x, y))
+				tile_map.set_cell(pos, 4, Vector2(0, 1), 0)
+				m_water.append(Vector2(x, y))
+				all_water.append(Vector2(x, y))
 			elif alt >= 1.1 && alt < 1.22: # Shallow 
-				tile_map.set_cell(pos, 4, Vector2i(0, 2), 0)
-				s_water.append(Vector2i(x, y))
-				all_water.append(Vector2i(x, y))
+				tile_map.set_cell(pos, 4, Vector2(0, 2), 0)
+				s_water.append(Vector2(x, y))
+				all_water.append(Vector2(x, y))
 			elif alt >= 1.22 && alt < 1.25: # Sand
-				tile_map.set_cell(pos, 1, Vector2i(0, 0), 0)
-				sand.append(Vector2i(x, y))
+				tile_map.set_cell(pos, 1, Vector2(0, 0), 0)
+				sand.append(Vector2(x, y))
 			else: # Land
-				tile_map.set_cell(pos, 3, Vector2i(0,0), 0)
-				land.append(Vector2i(x, y))
+				tile_map.set_cell(pos, 3, Vector2(0,0), 0)
+				land.append(Vector2(x, y))
 	_map_size = tile_map.get_used_rect()
-
+	SignalBus.sand_tiles.emit(sand)
 
 func get_spawn() -> void:
 	var attempts : int = 0
@@ -128,13 +128,9 @@ func get_spawn() -> void:
 		#print(water_spawns)
 		possible_spawn.x *= tilesize
 		possible_spawn.y *= tilesize
-		#print("Possible :", possible_spawn)
-		#if possible_spawn.x < _map_size.size.x && possible_spawn.y < _map_size.size.y:
 		if position_in_r(possible_spawn) == true:
 			player_spawn = possible_spawn
-			#player_spawn.x *= tilesize
-			#player_spawn.y *= tilesize
-			print("player spawn", player_spawn)
+			#print("player spawn", player_spawn)
 		else:
 			#get_spawn()
 			print("Spawn point not in spawn box")
@@ -144,7 +140,6 @@ func get_spawn() -> void:
 	if attempts > 5:
 		print("Max attempts reached")
 		return
-	
 
 func position_in_r(position1: Vector2) -> bool:
 	var rec : RectangleShape2D = player_spawn_area.shape
@@ -155,13 +150,12 @@ func position_in_r(position1: Vector2) -> bool:
 	#print("rect: ", rect.size)
 	return rect.has_point(position1)
 
-
 func coord_search() -> void:
-	var random_sand : Vector2i = sand.pick_random()
-	var search : Vector2i
+	var random_sand : Vector2 = sand.pick_random()
+	var search : Vector2
 	for y in range(-4, 4):
 		for x in range(-4, 4):
 			var plusx = random_sand.x + x
 			var plusy = random_sand.y + y
-			search = Vector2i(plusx, plusy)
+			search = Vector2(plusx, plusy)
 			near_sand.append(search)

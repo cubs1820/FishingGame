@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://byyl1mu5h52k7"]
+
+[ext_resource type="Texture2D" uid="uid://5edhrt3ni8jy" path="res://Assets/Sprites/Environment/FishStore.png" id="1_uspur"]
+
+[node name="TackleShop" type="Node2D" unique_id=1619395348]
+
+[node name="Node2D" type="Sprite2D" parent="." unique_id=1854570154]
+texture = ExtResource("1_uspur")

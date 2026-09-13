@@ -38,9 +38,9 @@ func get_to_mouse(to_mouse : Vector2) -> void:
 	reel_to_mouse = to_mouse
 
 func update(_delta: float):
-	if Input.is_action_pressed("Reel"):# && abs(reel_to_mouse.x) >= min_reel_range && abs(reel_to_mouse.y) >= min_reel_range: #&& bobber.global_position.distance_to(character.global_position) > 50:
+	if Input.is_action_pressed("Reel"):
 		on_reel_pressed()
-	if reel_complete == true:# || abs(reel_to_mouse.x) <= min_reel_range || abs(reel_to_mouse.y) <= min_reel_range:
+	if reel_complete == true:
 		reinstantiate_pole()
 
 func handle_input(_event : InputEvent):

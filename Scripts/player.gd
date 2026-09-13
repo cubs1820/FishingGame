@@ -60,7 +60,7 @@ func _physics_process(_delta: float) -> void:
 func set_player_position(spawn_loc):
 	player.position = spawn_loc
 
-#FIX IT SO INSTEAD OF DISCONNECTING THE SIGNAL IT ONLY FIRES ONCE. RIGHT NOW IT WONT WORK IF YOU CATCH A SECOND FISH
+
 func fish_data_collector(fish_data):
 	#if num_fish_added == 0:
 	fish_data_array.append(fish_data)

@@ -51,6 +51,7 @@
 [ext_resource type="Texture2D" uid="uid://cfgyt5r4ftukv" path="res://Assets/Sprites/Progress Bars/Bubbles/Casting_bar_bubble_frames10.png" id="24_kqrg6"]
 [ext_resource type="PackedScene" uid="uid://ddllm45axuc3y" path="res://Scenes/Fish Scenes/fish_spawner.tscn" id="25_v2nl5"]
 [ext_resource type="Script" uid="uid://b84c2nejsroeh" path="res://Scripts/num_fish_caught_temporary.gd" id="47_xdkp6"]
+[ext_resource type="PackedScene" uid="uid://tlibwop6fm6n" path="res://Scenes/shop_spawner.tscn" id="52_54nrm"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_cvnsp"]
 size = Vector2(12, 18)
@@ -285,7 +286,6 @@ node_b = NodePath("../Bobber")
 z_index = 2
 position = Vector2(0, 19)
 collision_layer = 8
-collision_mask = 4
 mass = 0.1
 
 [node name="StopReelZone" type="Area2D" parent="Player" unique_id=1414682311]
@@ -403,6 +403,8 @@ position = Vector2(-147.25, 2882.25)
 shape = SubResource("RectangleShape2D_s8vy0")
 
 [node name="FishSpawner" parent="." unique_id=235517949 instance=ExtResource("25_v2nl5")]
+
+[node name="ShopSpawner" parent="." unique_id=563906231 instance=ExtResource("52_54nrm")]
 
 [node name="Player Spawn Area" type="Area2D" parent="." unique_id=1956767762]
 visible = false

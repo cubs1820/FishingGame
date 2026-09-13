@@ -34,3 +34,6 @@ signal can_follow_bobber(followable)
 
 # To_mouse from line in air state to reel state
 signal to_mouse_to_reelstate(to_mouse)
+
+# Send sand tile data to shop spawner
+signal sand_tiles(array)

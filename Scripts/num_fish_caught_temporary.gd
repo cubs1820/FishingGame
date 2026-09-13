@@ -10,4 +10,5 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
-	label.text = "Fish count:" + str(player.num_fish_caught)
+	pass
+	#label.text = "Fish count:" + str(player.num_fish_caught)
