@@ -13,6 +13,7 @@ var queen_value : Array = ["Queen", 2]
 var king_value : Array = ["King", 3]
 var ace_value : Array = ["Ace", 4]
 var cards : Array[Array] = [jack_value, queen_value, king_value, ace_value]
+var stacked_deck : Array[Array] = [ace_value]
 var player_card : String
 var player_card_value : int
 var opp_card : String
@@ -39,7 +40,7 @@ func _process(delta: float) -> void:
 		flip_cards()
 
 func draw_cards():
-	var drawn_card = cards.pick_random()
+	var drawn_card = stacked_deck.pick_random()
 	player_card = drawn_card[0]
 	player_card_value = drawn_card[1]
 	var opp_draw = cards.pick_random()

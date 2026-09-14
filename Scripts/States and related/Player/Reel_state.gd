@@ -14,6 +14,7 @@ var reel_complete : bool = false
 var reel_to_mouse : Vector2
 var min_reel_range : int = 50
 var first_reel : bool = true
+var fish_caught_in_other_state : bool = false
 
 func _ready() -> void:
 	SignalBus.to_mouse_to_reelstate.connect(get_to_mouse)
@@ -34,11 +35,12 @@ func enter() -> void:
 	bobber_pos = bobber.global_position
 	character.velocity = character.velocity * Global.GRAVITY
 
+
 func get_to_mouse(to_mouse : Vector2) -> void:
 	reel_to_mouse = to_mouse
 
 func update(_delta: float):
-	if Input.is_action_pressed("Reel"):
+	if Input.is_action_pressed("Reel") || fish_caught_in_other_state == true:
 		on_reel_pressed()
 	if reel_complete == true:
 		reinstantiate_pole()
@@ -51,6 +53,7 @@ func on_reel_pressed() -> void:
 		var tween = create_tween()
 		tween.tween_property(bobber, "global_position", rod_tip.global_position, 1).set_trans(Tween.TRANS_LINEAR).set_ease(Tween.EASE_IN_OUT)
 		first_reel = false
+		fish_caught_in_other_state = false
 	else:
 		pass
 
@@ -65,5 +68,4 @@ func reinstantiate_pole() -> void:
 	state_machine.change_state("idlestate")
 
 func on_fish_caught(value) -> void:
-	if value == true:
-		on_reel_pressed.call_deferred()
+	fish_caught_in_other_state = value

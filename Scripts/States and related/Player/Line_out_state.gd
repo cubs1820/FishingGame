@@ -14,7 +14,7 @@ func enter():
 		FishSignals.fish_caught.connect(reel_on_fish_caught)
 	character.velocity = character.velocity * Global.casting_grav
 	Global.bobber_followable = true
-	print("Line out")
+	#print("Line out")
 
 func get_cast_dir(dir) -> void:
 	cast_dir = dir

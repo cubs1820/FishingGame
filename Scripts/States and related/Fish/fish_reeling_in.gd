@@ -14,6 +14,7 @@ func enter():
 	else:
 		SignalBus.reel_complete.connect(is_reel_complete)
 
+
 func _physics_update(_delta: float) -> void:
 	fish.global_position = bobber.global_position
 	
