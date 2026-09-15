@@ -37,3 +37,6 @@ signal to_mouse_to_reelstate(to_mouse)
 
 # Send sand tile data to shop spawner
 signal sand_tiles(array)
+
+# Player entered shop area
+signal player_entered_shop_zone(value)

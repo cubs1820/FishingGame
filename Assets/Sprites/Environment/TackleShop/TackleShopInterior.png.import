@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://5edhrt3ni8jy"
-path="res://.godot/imported/FishStore.png-63d5b8b9738f123b74a07889782bc9f2.ctex"
+uid="uid://dcs1r52a4ucox"
+path="res://.godot/imported/TackleShopInterior.png-c5e89daab7f4bac3de0c42039e60d056.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Sprites/Environment/FishStore.png"
-dest_files=["res://.godot/imported/FishStore.png-63d5b8b9738f123b74a07889782bc9f2.ctex"]
+source_file="res://Assets/Sprites/Environment/TackleShop/TackleShopInterior.png"
+dest_files=["res://.godot/imported/TackleShopInterior.png-c5e89daab7f4bac3de0c42039e60d056.ctex"]
 
 [params]
 

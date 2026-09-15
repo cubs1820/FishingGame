@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://bcho7gdq7mv6w"]
+
+[ext_resource type="Texture2D" uid="uid://ccd7fww55bg04" path="res://Assets/Sprites/Environment/TackleShop/RoosterTail_White.png" id="1_crflq"]
+[ext_resource type="Texture2D" uid="uid://bnj7tjusnsp4r" path="res://Assets/Sprites/Environment/TackleShop/FishCoin.png" id="2_rs7bq"]
+
+[node name="SellLures" type="Control" unique_id=1434827703]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=756878899]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("1_crflq")
+
+[node name="Label" type="Label" parent="TextureRect" unique_id=1671149350]
+layout_mode = 0
+offset_left = 9.0
+offset_top = 37.0
+offset_right = 49.0
+offset_bottom = 60.0
+text = "25"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="TextureRect" unique_id=581107055]
+layout_mode = 0
+offset_left = -1.0000001
+offset_top = 39.0
+offset_right = 39.0
+offset_bottom = 79.0
+scale = Vector2(0.5813285, 0.5813285)
+texture = ExtResource("2_rs7bq")

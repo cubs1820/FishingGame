@@ -9,14 +9,9 @@ var spawned_shops : int = 0
 var num_of_shops_to_spawn : int = 20
 var spawned_shop_locations : Array = []
 
-
-# Change spawn func so that it picks a sand tile close to the water and not nearby another shop
 func _ready() -> void:
 	SignalBus.sand_tiles.connect(get_sand_data)
-	
 
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
 	spawned_shops = spawned_shops_node.get_child_count()
 	
@@ -24,7 +19,7 @@ func _process(_delta: float) -> void:
 
 func get_sand_data(sand_array : Array):
 	sand = sand_array
-	
+
 
 func pick_sand():
 	var possible_spawn = sand.pick_random()
@@ -46,7 +41,6 @@ func pos_not_near_other_shop(pposition : Vector2) -> bool:
 		if spawned_shop_locations[i].distance_to(pposition) > 100:
 			return true
 		else:
-			print(spawned_shop_locations[i].distance_to(pposition))
 			return false
 	return false
 
