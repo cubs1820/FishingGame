@@ -6,7 +6,7 @@ extends Node2D
 var sand : Array = []
 var shop
 var spawned_shops : int = 0
-var num_of_shops_to_spawn : int = 2
+var num_of_shops_to_spawn : int = 20
 var spawned_shop_locations : Array = []
 
 
@@ -34,22 +34,7 @@ func pick_sand():
 
 func fish_shop_spawn() -> void:
 	while spawned_shops < num_of_shops_to_spawn:
-		var possible_spawn = pick_sand()
-		if pos_in_area(possible_spawn):
-			spawned_shop_locations.append(possible_spawn)
-			if num_of_shops_to_spawn == 0:
-				shop = Global.tackle_shop.instantiate()
-				shop.global_position = possible_spawn
-				#print(shop.global_position)
-				spawned_shops_node.add_child(shop)
-				spawned_shops += 1
-			elif pos_not_near_other_shop(possible_spawn) == true:
-				shop = Global.tackle_shop.instantiate()
-				shop.global_position = possible_spawn
-				#print(shop.global_position)
-				spawned_shops_node.add_child(shop)
-				spawned_shops += 1
-				# Might have to move everything in the while loop to separate methods
+		spawn_shop()
 
 func pos_in_area(pposition : Vector2):
 	var rect : Rect2 = Rect2(to_global(collision_shape_2d.position), collision_shape_2d.shape.size)
@@ -58,9 +43,30 @@ func pos_in_area(pposition : Vector2):
 
 func pos_not_near_other_shop(pposition : Vector2) -> bool:
 	for i in spawned_shop_locations.size():
-		if spawned_shop_locations[i].distance_to(pposition) > 50:
+		if spawned_shop_locations[i].distance_to(pposition) > 100:
 			return true
 		else:
-			print("Location within 50 units")
+			print(spawned_shop_locations[i].distance_to(pposition))
 			return false
 	return false
+
+func spawn_shop() -> void:
+	var possible_spawn = pick_sand()
+	if pos_in_area(possible_spawn):
+		spawned_shop_locations.append(possible_spawn)
+		if num_of_shops_to_spawn == 0:
+			shop = Global.tackle_shop.instantiate()
+			shop.add_to_group("TackleShops")
+			shop.global_position = possible_spawn
+			#print(shop.global_position)
+			spawned_shops_node.add_child(shop)
+			spawned_shops += 1
+		else:
+			while pos_not_near_other_shop(possible_spawn) == false && pos_in_area(possible_spawn):
+				possible_spawn = pick_sand()
+				shop = Global.tackle_shop.instantiate()
+				shop.add_to_group("TackleShops")
+				shop.global_position = possible_spawn
+				#print(shop.global_position)
+				spawned_shops_node.add_child(shop)
+				spawned_shops += 1
