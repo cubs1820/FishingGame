@@ -1,0 +1,28 @@
+extends Control
+
+class_name sell_lure
+
+@export var lure : TextureRect
+var hovering : bool
+
+func _process(_delta):
+	if is_mouse_over_lure():
+		hovering = true
+		lure.scale = Vector2(1.2, 1.2)
+	else:
+		hovering = false
+		lure.scale = Vector2(1.0, 1.0)
+
+func is_mouse_over_lure() -> bool:
+	var mouse_pos = get_global_mouse_position()
+	var sprite_rect = Rect2(lure.global_position, lure.texture.get_size())
+	
+	return sprite_rect.has_point(mouse_pos)
+
+func _input(event: InputEvent) -> void:
+	if event is InputEventMouseButton && event.button_index == MOUSE_BUTTON_LEFT:
+		if event.pressed && hovering:
+			
+			# add store logic here later
+			
+			self.queue_free()
