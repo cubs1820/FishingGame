@@ -22,6 +22,7 @@ var _map_size
 var noise_map
 var altitude_noise_layer = {}
 
+@export var shop_button : Control
 @export var freq : float = 0.004 # Good gen(freq, seed, octave, lac): (.009, 7272727, 10, 2), (.009, 69420, 10, 2)
 @export var seedd : int  # 1345
 @export var octave : int = 0
@@ -60,6 +61,7 @@ func _ready() -> void:
 	coord_search()
 	get_spawn()
 	SignalBus.main_ready.emit(player_spawn)
+	SignalBus.player_entered_shop_zone.connect(open_shop)
 
 
 func _process(_delta):
@@ -159,3 +161,7 @@ func coord_search() -> void:
 			var plusy = random_sand.y + y
 			search = Vector2(plusx, plusy)
 			near_sand.append(search)
+
+func open_shop(value : bool) -> void:
+	if value == true:
+		shop_button.show()

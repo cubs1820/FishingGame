@@ -8,14 +8,15 @@ var hovering : bool
 func _process(_delta):
 	if is_mouse_over_lure():
 		hovering = true
-		lure.scale = Vector2(1.2, 1.2)
+		lure.scale = Vector2(1.1, 1.1)
 	else:
 		hovering = false
 		lure.scale = Vector2(1.0, 1.0)
 
 func is_mouse_over_lure() -> bool:
 	var mouse_pos = get_global_mouse_position()
-	var sprite_rect = Rect2(lure.global_position, lure.texture.get_size())
+	#var sprite_rect = Rect2(lure.global_position, lure.texture.get_size())
+	var sprite_rect: Rect2 = lure.get_global_transform() * lure.get_rect()
 	
 	return sprite_rect.has_point(mouse_pos)
 

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://tlibwop6fm6n"]
 
-[ext_resource type="Script" uid="uid://bpip0qp5ytnmg" path="res://Scripts/shop_spawner.gd" id="1_262t3"]
+[ext_resource type="Script" uid="uid://bpip0qp5ytnmg" path="res://Scripts/TackleShop/shop_spawner.gd" id="1_262t3"]
 
 [node name="ShopSpawner" type="Node2D" unique_id=563906231]
 script = ExtResource("1_262t3")

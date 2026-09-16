@@ -19,6 +19,7 @@ metadata/_custom_type_script = "uid://defh5v31crehn"
 
 [node name="MoveState" type="Node" parent="." unique_id=680822495]
 script = ExtResource("3_julof")
+max_speed = 600.0
 metadata/_custom_type_script = "uid://corg45eo7fw3"
 
 [node name="CastState" type="Node" parent="." unique_id=68390468]

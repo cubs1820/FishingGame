@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://8bsidxhjex5y"]
+
+[ext_resource type="Texture2D" uid="uid://b03cdi2hpdvq2" path="res://Assets/Sprites/Environment/TackleShop/EButton.png" id="1_mte63"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_e1fkg"]
+outline_size = 4
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_2e846"]
+outline_size = 4
+outline_color = Color(0, 0, 0, 1)
+
+[node name="ShopButton" type="Control" unique_id=58431682]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=2065701056]
+layout_mode = 0
+offset_left = 45.0
+offset_right = 85.0
+offset_bottom = 40.0
+texture = ExtResource("1_mte63")
+
+[node name="Label" type="Label" parent="TextureRect" unique_id=342678426]
+layout_mode = 0
+offset_left = 43.0
+offset_top = 8.0
+offset_right = 145.0
+offset_bottom = 31.0
+text = "to open shop"
+label_settings = SubResource("LabelSettings_e1fkg")
+
+[node name="Label2" type="Label" parent="TextureRect" unique_id=361729572]
+layout_mode = 0
+offset_left = -46.0
+offset_top = 10.0
+offset_right = -4.0
+offset_bottom = 33.0
+text = "Press"
+label_settings = SubResource("LabelSettings_2e846")
