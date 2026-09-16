@@ -53,6 +53,9 @@ var cast_state : bool
 var distance_traveled : float
 var fish_line : Line2D
 
+var shop_interior_scene = preload("res://Scenes/TackleShop/TackleShopInterior.tscn")
+var shop_id
+var player_in_range_of_shop : bool = true
 
 func _ready() -> void:
 	shop_button.hide()
@@ -61,11 +64,16 @@ func _ready() -> void:
 	coord_search()
 	get_spawn()
 	SignalBus.main_ready.emit(player_spawn)
-	SignalBus.player_entered_shop_zone.connect(open_shop)
+	SignalBus.player_entered_shop_zone.connect(show_shop_text)
+	SignalBus.pass_shop_identity.connect(get_shop_id)
 
 
 func _process(_delta):
-	pass
+	if Input.is_action_just_pressed("Interact") && player_in_range_of_shop == true:
+		print("Shop is supposed to be opening now")
+		var instantiate_shop = shop_interior_scene.instantiate()
+		shop_id.add_child(instantiate_shop)
+		#shop_interior_scene.global_position = player.global_position
 
 func generate_noisemap(noise_seed, frequency, oct, lac):
 	noise_map = FastNoiseLite.new()
@@ -162,8 +170,13 @@ func coord_search() -> void:
 			search = Vector2(plusx, plusy)
 			near_sand.append(search)
 
-func open_shop(value : bool) -> void:
+func get_shop_id(value):
+	shop_id = value
+
+func show_shop_text(value : bool) -> void:
+	player_in_range_of_shop = value
 	if value == true:
 		shop_button.show()
 	else:
 		shop_button.hide()
+	
