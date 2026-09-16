@@ -2,20 +2,23 @@
 
 [ext_resource type="Texture2D" uid="uid://5edhrt3ni8jy" path="res://Assets/Sprites/Environment/TackleShop/FishStore.png" id="1_uspur"]
 [ext_resource type="Script" uid="uid://be175o6q27d7e" path="res://Scripts/TackleShop/TackleShopInteractionArea.gd" id="2_5ir6g"]
+[ext_resource type="PackedScene" uid="uid://cajs4rd5njnfr" path="res://Scenes/TackleShop/TackleShopInterior.tscn" id="3_l6auq"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_8hmf1"]
 radius = 176.63805
 
 [node name="TackleShop" type="Node2D" unique_id=1619395348]
+scale = Vector2(0.9336104, 0.9336104)
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1854570154]
 position = Vector2(-2, -6)
 texture = ExtResource("1_uspur")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=1692394441]
-scale = Vector2(0.44, 0.44)
+scale = Vector2(0.14931272, 0.14931272)
 collision_layer = 0
 script = ExtResource("2_5ir6g")
+scene = ExtResource("3_l6auq")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1077779728]
 shape = SubResource("CircleShape2D_8hmf1")

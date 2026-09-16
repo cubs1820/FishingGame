@@ -1,14 +1,9 @@
 extends Node2D
 
 var map_array : Array = []
-#var pixel_color : Array = []
-#@export var noise_map : Image
 var noise_map : Image
 var sorted_array : Array = []
-
-#@export var map_layer : TileMapLayer
 @onready var map_layer: TileMapLayer = $TileMapLayer
-
 
 var land : Array[Vector2i] = []
 var water : Array[Vector2i] = []
@@ -59,20 +54,12 @@ func _ready():
 		median2 = sorted_array[mid_index]
 		median = (median1 + median2) / 2.0
 	
-
-	
 	place_land()
-	#water_depth.sort()
-	
 	calc_depth_median()
-	
 	place_water()
 	coord_search()
 	get_spawn()
-	
 	print("water depth: ", water_depth[0])
-	#print(water_spawns)
-	
 
 # Previous implementation
 #func grab_pixel_color() -> void:
@@ -94,7 +81,6 @@ func place_land() -> void:
 		for y in range(map_array[x].size()):
 			if map_array[x][y] < median:
 				#Water Tile
-				#map_layer.set_cell(Vector2i(x,y), 4, Vector2i(0,0), 0)
 				water.append(Vector2i(x, y))
 				water_depth.append(map_array[x][y])
 			elif map_array[x][y] > median:
@@ -123,12 +109,10 @@ func place_water() -> void:
 
 
 func get_spawn() -> void:
-	#print(possible_spawns)
 	if possible_spawns.size() == 0:
 		coord_search()
 	else:
 		for x in range(possible_spawns.size()):
-			#print(possible_spawns[x])
 			if possible_spawns[x] not in land && possible_spawns[x] not in sand:  #water.has(possible_spawns[x]):
 				water_spawns.append(possible_spawns[x])
 	if water_spawns.pick_random() == null:
@@ -145,14 +129,11 @@ func coord_search() -> void:
 		for x in range(-4, 4):
 			var plusx = random_sand.x + x
 			var plusy = random_sand.y + y
-			#print(plusx, plusy)
 			search = Vector2i(plusx, plusy)
 			possible_spawns.append(search)
-			#print(possible_spawns)
 
 func calc_depth_median() -> void:
 	var w_size : int = water.size()
-	#print(w_size)
 	var w_mid_index : float = w_size / 2.0
 	var w_mid_index2 : float = w_mid_index - 1
 	if w_size % 2 == 1: #Odd number of indexes

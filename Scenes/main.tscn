@@ -333,13 +333,15 @@ shape = SubResource("RectangleShape2D_v2nl5")
 zoom = Vector2(2.3, 2.3)
 limit_left = 0
 limit_top = 0
+limit_right = 10240
+limit_bottom = 5760
 position_smoothing_enabled = true
 editor_draw_limits = true
 script = ExtResource("4_344ge")
 
 [node name="ShopButton" parent="Camera2D" unique_id=58431682 instance=ExtResource("27_54nrm")]
 visible = false
-z_index = 5
+z_index = 2
 offset_left = -42.0
 offset_top = 31.0
 offset_right = -42.0

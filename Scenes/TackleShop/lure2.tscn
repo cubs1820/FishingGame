@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://cshj6ck0umhn5"]
+
+[ext_resource type="Script" uid="uid://b5x6ovfw56jtv" path="res://Scripts/TackleShop/sell_lure.gd" id="1_v65vi"]
+[ext_resource type="Texture2D" uid="uid://ceuwys25le2mc" path="res://Assets/Sprites/Environment/TackleShop/RoosterTail_WhiteV2.png" id="2_v65vi"]
+[ext_resource type="Texture2D" uid="uid://bnj7tjusnsp4r" path="res://Assets/Sprites/Environment/TackleShop/FishCoin.png" id="3_ivt5g"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_l8ngy"]
+font_size = 12
+
+[node name="Lure2" type="Control" unique_id=1434827703 node_paths=PackedStringArray("lure")]
+custom_minimum_size = Vector2(20, 0)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 275.19034
+offset_bottom = 436.31512
+scale = Vector2(1.0828868, 0.8892655)
+script = ExtResource("1_v65vi")
+lure = NodePath("TextureRect")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=756878899]
+propagate_maximum_size = true
+layout_mode = 0
+offset_right = 18.0
+offset_bottom = 31.0
+scale = Vector2(11.807853, 13.274513)
+texture = ExtResource("2_v65vi")
+
+[node name="Label" type="Label" parent="TextureRect" unique_id=1671149350]
+layout_mode = 0
+offset_left = 6.021945
+offset_top = 29.56483
+offset_right = 46.021946
+offset_bottom = 52.56483
+scale = Vector2(0.37011257, 0.38061514)
+text = "25"
+label_settings = SubResource("LabelSettings_l8ngy")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="TextureRect/Label" unique_id=581107055]
+layout_mode = 0
+offset_left = -8.240941
+offset_top = 0.44513965
+offset_right = 23.75906
+offset_bottom = 34.271103
+scale = Vector2(0.71777076, 0.71777076)
+texture = ExtResource("3_ivt5g")

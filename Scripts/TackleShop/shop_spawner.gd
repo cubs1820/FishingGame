@@ -6,7 +6,7 @@ extends Node2D
 var sand : Array = []
 var shop
 var spawned_shops : int = 0
-var num_of_shops_to_spawn : int = 20
+var num_of_shops_to_spawn : int = 15
 var spawned_shop_locations : Array = []
 
 func _ready() -> void:
@@ -56,7 +56,7 @@ func spawn_shop() -> void:
 			spawned_shops_node.add_child(shop)
 			spawned_shops += 1
 		else:
-			while pos_not_near_other_shop(possible_spawn) == false && pos_in_area(possible_spawn):
+			while pos_not_near_other_shop(possible_spawn) == true && pos_in_area(possible_spawn):
 				possible_spawn = pick_sand()
 				shop = Global.tackle_shop.instantiate()
 				shop.add_to_group("TackleShops")

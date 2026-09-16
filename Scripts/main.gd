@@ -55,7 +55,7 @@ var fish_line : Line2D
 
 
 func _ready() -> void:
-	
+	shop_button.hide()
 	altitude_noise_layer = generate_noisemap(seedd, freq, octave, lacunarity)
 	generate_biomes(mapw, maph)
 	coord_search()
@@ -165,3 +165,5 @@ func coord_search() -> void:
 func open_shop(value : bool) -> void:
 	if value == true:
 		shop_button.show()
+	else:
+		shop_button.hide()
