@@ -51,7 +51,7 @@
 [ext_resource type="Texture2D" uid="uid://cfgyt5r4ftukv" path="res://Assets/Sprites/Progress Bars/Bubbles/Casting_bar_bubble_frames10.png" id="24_kqrg6"]
 [ext_resource type="PackedScene" uid="uid://ddllm45axuc3y" path="res://Scenes/Fish Scenes/fish_spawner.tscn" id="25_v2nl5"]
 [ext_resource type="Script" uid="uid://b84c2nejsroeh" path="res://Scripts/num_fish_caught_temporary.gd" id="47_xdkp6"]
-[ext_resource type="PackedScene" uid="uid://tlibwop6fm6n" path="res://Scenes/shop_spawner.tscn" id="52_54nrm"]
+[ext_resource type="PackedScene" uid="uid://tlibwop6fm6n" path="res://Scenes/TackleShop/shop_spawner.tscn" id="52_54nrm"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_cvnsp"]
 size = Vector2(12, 18)
