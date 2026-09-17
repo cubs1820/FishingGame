@@ -52,6 +52,7 @@ var cast_state : bool
 # Draw Fishing Line vars
 var distance_traveled : float
 var fish_line : Line2D
+@onready var camera: Camera2D = $Camera2D
 
 var shop_interior_scene = preload("res://Scenes/TackleShop/TackleShopInterior.tscn")
 var shop_id
@@ -70,7 +71,7 @@ func _ready() -> void:
 
 func _process(_delta):
 	if Input.is_action_just_pressed("Interact") && player_in_range_of_shop == true:
-		print("Shop is supposed to be opening now")
+		#camera.zoom = Vector2(1, 1)
 		var instantiate_shop = shop_interior_scene.instantiate()
 		shop_id.add_child(instantiate_shop)
 		#shop_interior_scene.global_position = player.global_position

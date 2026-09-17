@@ -4,6 +4,7 @@ extends Control
 @export var lure2 : PackedScene
 @export var Hbox_container : HBoxContainer
 
+
 func _ready() -> void:
 	for i in range(2):
 		if i == 1:
