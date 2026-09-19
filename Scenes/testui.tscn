@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://2yabj3cg3jjk"]
+
+[ext_resource type="Script" uid="uid://duf81hvagktu2" path="res://Scripts/TackleShop/tackle_shop_interior.gd" id="1_wpude"]
+[ext_resource type="PackedScene" uid="uid://bcho7gdq7mv6w" path="res://Scenes/TackleShop/lure.tscn" id="2_js2cb"]
+[ext_resource type="PackedScene" uid="uid://cshj6ck0umhn5" path="res://Scenes/TackleShop/lure2.tscn" id="3_rlfjf"]
+[ext_resource type="Texture2D" uid="uid://te6d8jiwif3y" path="res://Assets/test_shop.png" id="4_js2cb"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_kip8w"]
+texture = ExtResource("4_js2cb")
+
+[sub_resource type="LabelSettings" id="LabelSettings_8hmf1"]
+font_size = 42
+outline_size = 10
+outline_color = Color(0, 0, 0, 1)
+
+[node name="Control" type="Control" unique_id=1974681207 node_paths=PackedStringArray("Hbox_container")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_wpude")
+lure1 = ExtResource("2_js2cb")
+lure2 = ExtResource("3_rlfjf")
+Hbox_container = NodePath("Panel/HBoxContainer")
+
+[node name="Panel" type="Panel" parent="." unique_id=1660395937]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_kip8w")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Panel" unique_id=2106923707]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.075
+anchor_top = 0.35500002
+anchor_right = 0.37500003
+anchor_bottom = 0.568
+offset_left = -12.0
+offset_top = 0.3999939
+offset_right = -3.0517578e-05
+offset_bottom = 0.039978027
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="Panel" unique_id=203779452]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.22100002
+anchor_top = 0.284
+anchor_right = 0.22100002
+anchor_bottom = 0.284
+offset_left = -56.880005
+offset_top = -29.480011
+offset_right = 56.119995
+offset_bottom = 29.144989
+text = "Lures"
+label_settings = SubResource("LabelSettings_8hmf1")

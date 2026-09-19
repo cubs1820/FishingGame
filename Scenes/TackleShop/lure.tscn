@@ -11,8 +11,7 @@ font_size = 12
 custom_minimum_size = Vector2(20, 0)
 layout_mode = 3
 anchors_preset = 0
-offset_right = 275.19034
-offset_bottom = 436.31512
+offset_right = 20.0
 scale = Vector2(1.0828868, 0.8892655)
 script = ExtResource("1_rs7bq")
 lure = NodePath("TextureRect")
@@ -20,8 +19,10 @@ lure = NodePath("TextureRect")
 [node name="TextureRect" type="TextureRect" parent="." unique_id=756878899]
 propagate_maximum_size = true
 layout_mode = 0
-offset_right = 18.0
-offset_bottom = 31.0
+offset_left = 20.316086
+offset_top = 43.85646
+offset_right = 38.316086
+offset_bottom = 74.85646
 scale = Vector2(11.807853, 13.274513)
 texture = ExtResource("2_amb2q")
 

@@ -17,41 +17,21 @@ grow_vertical = 2
 script = ExtResource("1_l8ngy")
 lure1 = ExtResource("2_l8ngy")
 lure2 = ExtResource("3_3pney")
-Hbox_container = NodePath("TextureRect/HBoxContainer")
+Hbox_container = NodePath("HBoxContainer")
 
-[node name="TextureRect" type="TextureRect" parent="." unique_id=1110380698]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=556871737]
+layout_mode = 0
 offset_right = 1280.0
 offset_bottom = 720.0
-grow_horizontal = 2
-grow_vertical = 2
-texture = ExtResource("1_sjmnu")
-
-[node name="HBoxContainer" type="HBoxContainer" parent="TextureRect" unique_id=556871737]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.069000006
-anchor_top = 0.27600002
-anchor_right = 0.326
-anchor_bottom = 0.55300003
-offset_left = -0.32001495
-offset_top = 0.27998352
-offset_right = -289.28003
-offset_bottom = -165.7546
-scale = Vector2(8.238882, 5.9571123)
 theme_override_constants/separation = 4
-metadata/_edit_use_anchors_ = true
 
-[node name="Label" type="Label" parent="TextureRect" unique_id=1515169397]
-layout_mode = 0
-offset_left = 211.0
-offset_top = 135.0
-offset_right = 254.0
-offset_bottom = 158.0
-scale = Vector2(2.3599985, 2.2400012)
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1265674170]
+layout_mode = 1
+
+[node name="Label" type="Label" parent="PanelContainer" unique_id=1515169397]
+layout_mode = 2
 text = "Lures"
+
+[node name="TextureRect" type="TextureRect" parent="PanelContainer" unique_id=1110380698]
+layout_mode = 2
+texture = ExtResource("1_sjmnu")
