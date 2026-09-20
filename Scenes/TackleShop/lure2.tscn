@@ -8,7 +8,7 @@
 font_size = 12
 
 [node name="Lure2" type="Control" unique_id=1434827703 node_paths=PackedStringArray("lure")]
-custom_minimum_size = Vector2(40, 0)
+custom_minimum_size = Vector2(30, 0)
 layout_mode = 3
 anchors_preset = 0
 offset_right = 219.0
@@ -26,11 +26,11 @@ texture = ExtResource("2_v65vi")
 
 [node name="Label" type="Label" parent="TextureRect" unique_id=1671149350]
 layout_mode = 0
-offset_left = 6.021945
-offset_top = 29.56483
-offset_right = 46.021946
-offset_bottom = 52.56483
-scale = Vector2(0.37011257, 0.38061514)
+offset_left = 1.8631668
+offset_top = 27.646963
+offset_right = 41.863167
+offset_bottom = 50.646965
+scale = Vector2(0.7149533, 0.7352413)
 text = "25"
 label_settings = SubResource("LabelSettings_l8ngy")
 horizontal_alignment = 1

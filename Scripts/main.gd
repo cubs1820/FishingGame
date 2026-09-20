@@ -5,7 +5,7 @@ class_name Main
 @onready var tile_map: TileMapLayer = $TileMapLayer
 @onready var pole: CharacterBody2D = $Player/Pole
 @onready var rod_tip: Node2D = $"Player/Pole/PoleSprite/Rod Tip"
-
+@onready var state_machine: StateMachine = $Player/StateMachine
 @onready var left_edge: CollisionShape2D = $"Left Edge/CollisionShape2D"
 @onready var top_edge: CollisionShape2D = $"Top Edge/CollisionShape2D"
 @onready var bot_edge: CollisionShape2D = $"Bot Edge/CollisionShape2D"
@@ -71,10 +71,15 @@ func _ready() -> void:
 
 func _process(_delta):
 	if Input.is_action_just_pressed("Interact") && player_in_range_of_shop == true:
-		#camera.zoom = Vector2(1, 1)
+		@warning_ignore("standalone_expression")
+		Global.shopping == true
 		var instantiate_shop = shop_interior_scene.instantiate()
 		shop_id.add_child(instantiate_shop)
-		#shop_interior_scene.global_position = player.global_position
+		
+	if Global.shopping == true:
+		get_tree().paused = true
+	else:
+		get_tree().paused = false
 
 func generate_noisemap(noise_seed, frequency, oct, lac):
 	noise_map = FastNoiseLite.new()

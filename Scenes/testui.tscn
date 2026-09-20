@@ -1,11 +1,16 @@
 [gd_scene format=3 uid="uid://2yabj3cg3jjk"]
 
 [ext_resource type="Script" uid="uid://duf81hvagktu2" path="res://Scripts/TackleShop/tackle_shop_interior.gd" id="1_wpude"]
+[ext_resource type="Theme" uid="uid://ddb2sunsxx6wp" path="res://Assets/Themes/new_theme.tres" id="3_js2cb"]
 [ext_resource type="PackedScene" uid="uid://cshj6ck0umhn5" path="res://Scenes/TackleShop/lure2.tscn" id="3_rlfjf"]
-[ext_resource type="Texture2D" uid="uid://te6d8jiwif3y" path="res://Assets/test_shop.png" id="4_js2cb"]
+[ext_resource type="Texture2D" uid="uid://te6d8jiwif3y" path="res://Assets/Sprites/Environment/TackleShop/test_shop.png" id="4_js2cb"]
+[ext_resource type="Texture2D" uid="uid://5jken66nj46s" path="res://Assets/Sprites/Environment/TackleShop/ExitButton.png" id="5_rlfjf"]
+[ext_resource type="Script" uid="uid://bev3j0uqjep4g" path="res://Scripts/TackleShop/ShopExitButton.gd" id="6_kip8w"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vrs3o"]
-bg_color = Color(0.2845703, 0.17454469, 0.023000218, 1)
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_vrs3o"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8hmf1"]
+bg_color = Color(0.28627452, 0.1764706, 0.023529412, 1)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_e1fkg"]
 texture = ExtResource("4_js2cb")
@@ -15,7 +20,9 @@ font_size = 22
 outline_size = 5
 outline_color = Color(0, 0, 0, 1)
 
-[node name="TestShop" type="Control" unique_id=1217088692 node_paths=PackedStringArray("Hbox_container")]
+[node name="CanvasLayer" type="CanvasLayer" unique_id=1498304050]
+
+[node name="TestShop" type="Control" parent="." unique_id=1217088692 node_paths=PackedStringArray("Hbox_container")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -27,42 +34,136 @@ lure1 = ExtResource("3_rlfjf")
 lure2 = ExtResource("3_rlfjf")
 Hbox_container = NodePath("Control/HBoxContainer")
 
-[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1223099016]
+[node name="PanelContainer" type="PanelContainer" parent="TestShop" unique_id=1223099016]
 layout_mode = 1
-offset_right = 879.0
-offset_bottom = 506.0
-theme_override_styles/panel = SubResource("StyleBoxFlat_vrs3o")
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -498.0
+offset_top = -291.0
+offset_right = 507.81226
+offset_bottom = 288.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_vrs3o")
 
-[node name="MarginContainer" type="MarginContainer" parent="PanelContainer" unique_id=11308060]
+[node name="BoxOutline" type="Panel" parent="TestShop/PanelContainer" unique_id=770371900]
+layout_mode = 2
+theme = ExtResource("3_js2cb")
+
+[node name="MarginContainer2" type="MarginContainer" parent="TestShop" unique_id=628510023]
+layout_mode = 0
+offset_left = 236.98022
+offset_top = 128.0
+offset_right = 1043.0198
+offset_bottom = 592.0
+theme_override_constants/margin_left = 15
+theme_override_constants/margin_top = 15
+theme_override_constants/margin_right = 15
+theme_override_constants/margin_bottom = 15
+
+[node name="Dark Brown Outline" type="PanelContainer" parent="TestShop/MarginContainer2" unique_id=1590647963]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_8hmf1")
+
+[node name="MarginContainer" type="MarginContainer" parent="TestShop/MarginContainer2" unique_id=11308060]
 layout_mode = 2
 theme_override_constants/margin_left = 12
 theme_override_constants/margin_top = 12
 theme_override_constants/margin_right = 12
 theme_override_constants/margin_bottom = 12
 
-[node name="Panel" type="Panel" parent="PanelContainer/MarginContainer" unique_id=1307669951]
+[node name="ShopPanel" type="Panel" parent="TestShop/MarginContainer2/MarginContainer" unique_id=1307669951]
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxTexture_e1fkg")
 
-[node name="Control" type="Control" parent="." unique_id=693691713]
+[node name="Control" type="Control" parent="TestShop" unique_id=693691713]
 layout_mode = 1
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
 
-[node name="Label" type="Label" parent="Control" unique_id=1235131577]
+[node name="Label" type="Label" parent="TestShop/Control" unique_id=1235131577]
 layout_mode = 1
-offset_left = 175.0
-offset_top = 133.0
-offset_right = 234.0
-offset_bottom = 163.70834
+offset_left = -217.0
+offset_top = -82.0
+offset_right = -158.0
+offset_bottom = -51.291656
 text = "Lures"
 label_settings = SubResource("LabelSettings_e1fkg")
 
-[node name="HBoxContainer" type="HBoxContainer" parent="Control" unique_id=38876754]
+[node name="HBoxContainer" type="HBoxContainer" parent="TestShop/Control" unique_id=38876754]
 layout_mode = 1
-offset_left = 74.0
-offset_top = 181.0
-offset_right = 325.0
-offset_bottom = 267.0
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -403.0
+offset_top = -64.0
+offset_right = -191.0
+offset_bottom = -12.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1.84, 1.84)
 alignment = 1
+
+[node name="Control2" type="Control" parent="TestShop" unique_id=926249685]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="TestShop/Control2" unique_id=1843156017]
+layout_mode = 1
+offset_left = -217.0
+offset_top = 52.0
+offset_right = -158.0
+offset_bottom = 82.70834
+text = "Bait"
+label_settings = SubResource("LabelSettings_e1fkg")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="TestShop/Control2" unique_id=1406031158]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -403.0
+offset_top = 63.0
+offset_right = -191.0
+offset_bottom = 115.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1.84, 1.84)
+alignment = 1
+
+[node name="Button" type="Button" parent="TestShop" unique_id=945605023]
+layout_mode = 0
+offset_left = 1049.0
+offset_top = 94.0
+offset_right = 1072.0
+offset_bottom = 115.0
+scale = Vector2(2.5621123, 3.1221206)
+icon = ExtResource("5_rlfjf")
+icon_alignment = 1
+script = ExtResource("6_kip8w")

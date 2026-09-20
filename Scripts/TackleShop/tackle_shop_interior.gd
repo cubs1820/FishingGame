@@ -6,6 +6,6 @@ extends Control
 
 
 func _ready() -> void:
-	for i in range(5):
+	for i in range(3):
 		var lure_instance = lure2.instantiate()
 		Hbox_container.add_child(lure_instance)

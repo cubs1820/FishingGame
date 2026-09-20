@@ -33,3 +33,5 @@ var top_deck = preload("res://Scenes/Minigames/top_of_deck.tscn")
 var fish_already_interested : bool = false
 
 var tackle_shop = preload("res://Scenes/TackleShop/tackle_shop_sprite.tscn")
+
+var shopping : bool = false

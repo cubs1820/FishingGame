@@ -37,6 +37,7 @@ var fish_data_array : Array[Array] = []
 func _ready() -> void:
 	SignalBus.main_ready.connect(set_player_position)
 	FishSignals.fish_info.connect(fish_data_collector)
+	var _process_mode = player.PROCESS_MODE_PAUSABLE
 
 
 func _process(_delta: float) -> void:

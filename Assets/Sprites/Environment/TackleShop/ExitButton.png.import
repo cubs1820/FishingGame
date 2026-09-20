@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://fq785ehkctt7"
-path="res://.godot/imported/testtextbox.png-35719491a456d7d8fcc8ce5a08b7194d.ctex"
+uid="uid://5jken66nj46s"
+path="res://.godot/imported/ExitButton.png-b21f03166cfc3a7fd8714c96f1df6c50.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Sprites/Environment/TackleShop/testtextbox.png"
-dest_files=["res://.godot/imported/testtextbox.png-35719491a456d7d8fcc8ce5a08b7194d.ctex"]
+source_file="res://Assets/Sprites/Environment/TackleShop/ExitButton.png"
+dest_files=["res://.godot/imported/ExitButton.png-b21f03166cfc3a7fd8714c96f1df6c50.ctex"]
 
 [params]
 

@@ -25,7 +25,7 @@ func _physics_process(delta: float) -> void:
 	if current_state:
 		current_state._physics_update(delta)
 
-func _input(event: InputEvent) -> void:
+func _unhandled_input(event: InputEvent) -> void:
 	if current_state:
 		current_state.handle_input(event)
 
