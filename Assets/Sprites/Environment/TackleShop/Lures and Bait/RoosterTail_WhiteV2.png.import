@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ccd7fww55bg04"
-path="res://.godot/imported/RoosterTail_White.png-e4a65bbd98808a394d09bced681ee2df.ctex"
+uid="uid://ceuwys25le2mc"
+path="res://.godot/imported/RoosterTail_WhiteV2.png-c78ce7071235e7485b2a794a93bb49a7.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Sprites/Environment/TackleShop/RoosterTail_White.png"
-dest_files=["res://.godot/imported/RoosterTail_White.png-e4a65bbd98808a394d09bced681ee2df.ctex"]
+source_file="res://Assets/Sprites/Environment/TackleShop/Lures and Bait/RoosterTail_WhiteV2.png"
+dest_files=["res://.godot/imported/RoosterTail_WhiteV2.png-c78ce7071235e7485b2a794a93bb49a7.ctex"]
 
 [params]
 

@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bcho7gdq7mv6w"]
 
 [ext_resource type="Script" uid="uid://b5x6ovfw56jtv" path="res://Scripts/TackleShop/sell_lure.gd" id="1_rs7bq"]
-[ext_resource type="Texture2D" uid="uid://cdaaqj2ul128w" path="res://Assets/Sprites/Environment/TackleShop/LureSmall.png" id="2_amb2q"]
+[ext_resource type="Texture2D" uid="uid://cdaaqj2ul128w" path="res://Assets/Sprites/Environment/TackleShop/Lures and Bait/LureSmall.png" id="2_amb2q"]
 [ext_resource type="Texture2D" uid="uid://bnj7tjusnsp4r" path="res://Assets/Sprites/Environment/TackleShop/FishCoin.png" id="2_rs7bq"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_l8ngy"]
