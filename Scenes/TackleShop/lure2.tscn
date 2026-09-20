@@ -8,12 +8,11 @@
 font_size = 12
 
 [node name="Lure2" type="Control" unique_id=1434827703 node_paths=PackedStringArray("lure")]
-custom_minimum_size = Vector2(20, 0)
+custom_minimum_size = Vector2(40, 0)
 layout_mode = 3
 anchors_preset = 0
-offset_right = 275.19034
-offset_bottom = 436.31512
-scale = Vector2(1.0828868, 0.8892655)
+offset_right = 219.0
+offset_bottom = 410.0
 script = ExtResource("1_v65vi")
 lure = NodePath("TextureRect")
 

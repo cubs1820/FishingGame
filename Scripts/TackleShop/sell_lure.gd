@@ -8,7 +8,7 @@ var hovering : bool
 func _process(_delta):
 	if is_mouse_over_lure():
 		hovering = true
-		lure.scale = Vector2(1.1, 1.1)
+		lure.scale = Vector2(1.2, 1.2)
 	else:
 		hovering = false
 		lure.scale = Vector2(1.0, 1.0)
