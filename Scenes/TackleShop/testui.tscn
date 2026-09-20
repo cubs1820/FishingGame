@@ -1,11 +1,12 @@
 [gd_scene format=3 uid="uid://2yabj3cg3jjk"]
 
-[ext_resource type="Script" uid="uid://duf81hvagktu2" path="res://Scripts/TackleShop/tackle_shop_interior.gd" id="1_wpude"]
-[ext_resource type="Theme" uid="uid://ddb2sunsxx6wp" path="res://Assets/Themes/new_theme.tres" id="3_js2cb"]
-[ext_resource type="PackedScene" uid="uid://cshj6ck0umhn5" path="res://Scenes/TackleShop/lure2.tscn" id="3_rlfjf"]
-[ext_resource type="Texture2D" uid="uid://te6d8jiwif3y" path="res://Assets/Sprites/Environment/TackleShop/test_shop.png" id="4_js2cb"]
-[ext_resource type="Texture2D" uid="uid://5jken66nj46s" path="res://Assets/Sprites/Environment/TackleShop/ExitButton.png" id="5_rlfjf"]
-[ext_resource type="Script" uid="uid://bev3j0uqjep4g" path="res://Scripts/TackleShop/ShopExitButton.gd" id="6_kip8w"]
+[ext_resource type="Script" uid="uid://duf81hvagktu2" path="res://Scripts/TackleShop/tackle_shop_interior.gd" id="1_rugda"]
+[ext_resource type="PackedScene" uid="uid://cshj6ck0umhn5" path="res://Scenes/TackleShop/lure2.tscn" id="2_b4npy"]
+[ext_resource type="PackedScene" uid="uid://drgbx8hpingpj" path="res://Scenes/TackleShop/worm_can.tscn" id="2_hknlx"]
+[ext_resource type="Theme" uid="uid://ddb2sunsxx6wp" path="res://Assets/Themes/new_theme.tres" id="3_hknlx"]
+[ext_resource type="Texture2D" uid="uid://te6d8jiwif3y" path="res://Assets/Sprites/Environment/TackleShop/test_shop.png" id="4_xelk7"]
+[ext_resource type="Texture2D" uid="uid://5jken66nj46s" path="res://Assets/Sprites/Environment/TackleShop/ExitButton.png" id="5_u7m80"]
+[ext_resource type="Script" uid="uid://bev3j0uqjep4g" path="res://Scripts/TackleShop/ShopExitButton.gd" id="6_qsiub"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_vrs3o"]
 
@@ -13,7 +14,7 @@
 bg_color = Color(0.28627452, 0.1764706, 0.023529412, 1)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_e1fkg"]
-texture = ExtResource("4_js2cb")
+texture = ExtResource("4_xelk7")
 
 [sub_resource type="LabelSettings" id="LabelSettings_e1fkg"]
 font_size = 22
@@ -22,17 +23,18 @@ outline_color = Color(0, 0, 0, 1)
 
 [node name="CanvasLayer" type="CanvasLayer" unique_id=1498304050]
 
-[node name="TestShop" type="Control" parent="." unique_id=1217088692 node_paths=PackedStringArray("Hbox_container")]
+[node name="TestShop" type="Control" parent="." unique_id=1217088692 node_paths=PackedStringArray("lure_container", "bait_container")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("1_wpude")
-lure1 = ExtResource("3_rlfjf")
-lure2 = ExtResource("3_rlfjf")
-Hbox_container = NodePath("Control/HBoxContainer")
+script = ExtResource("1_rugda")
+bait = ExtResource("2_hknlx")
+lure2 = ExtResource("2_b4npy")
+lure_container = NodePath("Control/HBoxContainer")
+bait_container = NodePath("Control2/HBoxContainer")
 
 [node name="PanelContainer" type="PanelContainer" parent="TestShop" unique_id=1223099016]
 layout_mode = 1
@@ -51,7 +53,7 @@ theme_override_styles/panel = SubResource("StyleBoxEmpty_vrs3o")
 
 [node name="BoxOutline" type="Panel" parent="TestShop/PanelContainer" unique_id=770371900]
 layout_mode = 2
-theme = ExtResource("3_js2cb")
+theme = ExtResource("3_hknlx")
 
 [node name="MarginContainer2" type="MarginContainer" parent="TestShop" unique_id=628510023]
 layout_mode = 0
@@ -164,6 +166,6 @@ offset_top = 94.0
 offset_right = 1072.0
 offset_bottom = 115.0
 scale = Vector2(2.5621123, 3.1221206)
-icon = ExtResource("5_rlfjf")
+icon = ExtResource("5_u7m80")
 icon_alignment = 1
-script = ExtResource("6_kip8w")
+script = ExtResource("6_qsiub")

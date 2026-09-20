@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://drgbx8hpingpj"]
+
+[ext_resource type="Script" uid="uid://b5x6ovfw56jtv" path="res://Scripts/TackleShop/sell_lure.gd" id="1_pe2de"]
+[ext_resource type="Texture2D" uid="uid://coaixup7pqqa" path="res://Assets/Sprites/Environment/TackleShop/Lures and Bait/WormCan.png" id="2_tc1ip"]
+[ext_resource type="Texture2D" uid="uid://bnj7tjusnsp4r" path="res://Assets/Sprites/Environment/TackleShop/FishCoin.png" id="3_elcd7"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_jol8u"]
+font_size = 12
+
+[node name="WormCan" type="Control" unique_id=541867357 node_paths=PackedStringArray("lure")]
+custom_minimum_size = Vector2(30, 0)
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_pe2de")
+lure = NodePath("TextureRect")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1688683434]
+propagate_maximum_size = true
+layout_mode = 0
+offset_right = 18.0
+offset_bottom = 31.0
+scale = Vector2(11.807853, 13.274513)
+texture = ExtResource("2_tc1ip")
+
+[node name="Label" type="Label" parent="TextureRect" unique_id=63445471]
+layout_mode = 0
+offset_left = 5.250743
+offset_top = 25.61299
+offset_right = 45.250744
+offset_bottom = 48.61299
+scale = Vector2(0.7149533, 0.7352413)
+text = "25"
+label_settings = SubResource("LabelSettings_jol8u")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="TextureRect/Label" unique_id=519959583]
+layout_mode = 0
+offset_left = -8.240941
+offset_top = 0.44513965
+offset_right = 23.75906
+offset_bottom = 34.271103
+scale = Vector2(0.71777076, 0.71777076)
+texture = ExtResource("3_elcd7")

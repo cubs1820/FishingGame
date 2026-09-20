@@ -9,8 +9,7 @@ var pole #: CharacterBody2D = $Pole
 var rod_tip #: Marker2D = $"Pole/Rod Tip"
 var polesprite
 
-# Casting progress bar animation arrays
-@export var progress_animation : Array[CompressedTexture2D]
+@export var stat_sheet : Resource
 
 #@export var max_speed : float = 5000
 var current_speed : float = 0

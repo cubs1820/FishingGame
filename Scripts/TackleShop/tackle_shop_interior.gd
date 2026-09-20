@@ -1,11 +1,15 @@
 extends Control
 
-@export var lure1 : PackedScene
+@export var bait : PackedScene
 @export var lure2 : PackedScene
-@export var Hbox_container : HBoxContainer
+@export var lure_container : HBoxContainer
+@export var bait_container : HBoxContainer
+
 
 
 func _ready() -> void:
 	for i in range(3):
 		var lure_instance = lure2.instantiate()
-		Hbox_container.add_child(lure_instance)
+		lure_container.add_child(lure_instance)
+		var bait_instance = bait.instantiate()
+		bait_container.add_child(bait_instance)

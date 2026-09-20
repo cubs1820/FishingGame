@@ -54,7 +54,7 @@ var distance_traveled : float
 var fish_line : Line2D
 @onready var camera: Camera2D = $Camera2D
 
-var shop_interior_scene = preload("res://Scenes/testui.tscn")
+var shop_interior_scene = preload("res://Scenes/TackleShop/testui.tscn")
 var shop_id
 var player_in_range_of_shop : bool = true
 
