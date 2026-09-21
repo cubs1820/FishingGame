@@ -8,6 +8,59 @@
 [ext_resource type="Texture2D" uid="uid://5jken66nj46s" path="res://Assets/Sprites/Environment/TackleShop/ExitButton.png" id="5_u7m80"]
 [ext_resource type="Script" uid="uid://bev3j0uqjep4g" path="res://Scripts/TackleShop/ShopExitButton.gd" id="6_qsiub"]
 
+[sub_resource type="Animation" id="Animation_b4npy"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:offset")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, -600)]
+}
+
+[sub_resource type="Animation" id="Animation_hknlx"]
+resource_name = "TransIn"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:offset")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.53333336),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, -600), Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_xelk7"]
+resource_name = "TransOut"
+length = 0.46666667
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:offset")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.44),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, 600)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_u7m80"]
+_data = {
+&"RESET": SubResource("Animation_b4npy"),
+&"TransIn": SubResource("Animation_hknlx"),
+&"TransOut": SubResource("Animation_xelk7")
+}
+
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_vrs3o"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8hmf1"]
@@ -22,6 +75,12 @@ outline_size = 5
 outline_color = Color(0, 0, 0, 1)
 
 [node name="CanvasLayer" type="CanvasLayer" unique_id=1498304050]
+process_mode = 3
+offset = Vector2(0, -600)
+transform = Transform2D(1, 0, 0, 1, 0, -600)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=322023215]
+libraries/ = SubResource("AnimationLibrary_u7m80")
 
 [node name="TestShop" type="Control" parent="." unique_id=1217088692 node_paths=PackedStringArray("lure_container", "bait_container")]
 layout_mode = 3
@@ -169,3 +228,6 @@ scale = Vector2(2.5621123, 3.1221206)
 icon = ExtResource("5_u7m80")
 icon_alignment = 1
 script = ExtResource("6_qsiub")
+
+[connection signal="animation_finished" from="AnimationPlayer" to="TestShop/Button" method="_on_animation_player_animation_finished"]
+[connection signal="animation_started" from="AnimationPlayer" to="TestShop" method="_on_animation_player_animation_started"]

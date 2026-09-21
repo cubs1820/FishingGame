@@ -50,7 +50,6 @@ var mouse_pos : Vector2 = DisplayServer.mouse_get_position()
 var cast_state : bool
 
 # Draw Fishing Line vars
-var distance_traveled : float
 var fish_line : Line2D
 @onready var camera: Camera2D = $Camera2D
 
@@ -78,8 +77,6 @@ func _process(_delta):
 		
 	if Global.shopping == true:
 		get_tree().paused = true
-	else:
-		get_tree().paused = false
 
 func generate_noisemap(noise_seed, frequency, oct, lac):
 	noise_map = FastNoiseLite.new()

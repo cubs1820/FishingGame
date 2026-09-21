@@ -3,6 +3,7 @@ extends Control
 class_name sell_lure
 
 @export var lure : TextureRect
+
 var hovering : bool
 
 func _process(_delta):
@@ -24,6 +25,7 @@ func _input(event: InputEvent) -> void:
 	if event is InputEventMouseButton && event.button_index == MOUSE_BUTTON_LEFT:
 		if event.pressed && hovering:
 			
+			self.queue_free()
 			# add store logic here later
 			
-			self.queue_free()
+			

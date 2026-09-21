@@ -1,6 +1,5 @@
 extends CharacterBody2D
 
-
 @onready var player : CharacterBody2D = $"."
 @onready var main: Node2D = $".."
 @onready var sprite_2d: Sprite2D = $Sprite2D
@@ -21,7 +20,6 @@ var cast_boat_decel : float = 5
 var rot_speed : float = 30
 var target_angle : float
 
-var caught_fish : Array = []
 var num_fish_caught : int = 0
 
 var mouse_pos : Vector2 = DisplayServer.mouse_get_position()
@@ -30,8 +28,11 @@ var pole_loc : Vector2
 var end_loc : Vector2
 var cast_power : float
 var cast_direction : int
-#var num_fish_added : int = 0
 var fish_data_array : Array[Array] = []
+var fish_weight : float
+var fish_length : float
+#var num_fish_added : int = 0
+
 
 func _ready() -> void:
 	SignalBus.main_ready.connect(set_player_position)
@@ -60,12 +61,16 @@ func _physics_process(_delta: float) -> void:
 func set_player_position(spawn_loc):
 	player.position = spawn_loc
 
-
 func fish_data_collector(fish_data):
-	#if num_fish_added == 0:
+	fish_weight = fish_data[0]
+	fish_length = fish_data[1]
 	fish_data_array.append(fish_data)
-	#num_fish_added += 1
 	print(fish_data_array)
-	#FishSignals.fish_info.disconnect(fish_data_collector)
 	num_fish_caught = fish_data_array.size()
-	#print(fish_data_array)
+
+func check_fish_size(fish_data) -> void:
+	if fish_data_array.size() == 0:
+		stat_sheet.largest_fish = fish_data_array[0][0] # Fish array stores weight in [i][0] and length in [i][1]
+	for i in fish_data_array.size():
+		if fish_weight > fish_data_array[i][0]:
+			stat_sheet.largest_fish = fish_weight
