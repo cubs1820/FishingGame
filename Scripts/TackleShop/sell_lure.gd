@@ -3,8 +3,13 @@ extends Control
 class_name sell_lure
 
 @export var lure : TextureRect
+@onready var label: Label = $TextureRect/Label
 
 var hovering : bool
+var price : int = 25
+
+func _ready() -> void:
+	label.text = str(price)
 
 func _process(_delta):
 	if is_mouse_over_lure():
