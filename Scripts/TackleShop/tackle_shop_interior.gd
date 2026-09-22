@@ -19,10 +19,10 @@ func _ready() -> void:
 			if this_shop_lure_inventory[y] == 0:
 				var lure_scene = ShopGlobal.shop_items[this_shop_lure_inventory[y]]["Scene"]
 				lure_container.add_child(lure_scene.instantiate())
-				print("Lure Scene: ", lure_scene)
+				#print("Lure Scene: ", lure_scene)
 			if this_shop_bait_inventory[y] == 1:
 				var bait_scene = ShopGlobal.shop_items[this_shop_bait_inventory[y]]["Scene"]
-				print("Bait Scene: ", bait_scene)
+				#print("Bait Scene: ", bait_scene)
 				bait_container.add_child(bait_scene.instantiate())
 
 
