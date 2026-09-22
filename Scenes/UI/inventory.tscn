@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://ddxkfisqnp6mi"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_e1fkg"]
+bg_color = Color(0.4488243, 0.2038154, 0.05531641, 1)
+
+[node name="Inventory" type="CanvasLayer" unique_id=335124990]
+
+[node name="Control" type="Control" parent="." unique_id=407086378]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="TabBar" type="TabBar" parent="Control" unique_id=197924365]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="PanelContainer" type="PanelContainer" parent="Control" unique_id=799772374]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Panel" type="Panel" parent="Control/PanelContainer" unique_id=279589555]
+custom_minimum_size = Vector2(640, 360)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_e1fkg")

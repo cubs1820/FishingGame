@@ -21,9 +21,10 @@ bait = NodePath("TextureRect")
 [node name="TextureRect" type="TextureRect" parent="." unique_id=1688683434]
 propagate_maximum_size = true
 layout_mode = 0
-offset_right = 18.0
-offset_bottom = 31.0
+offset_right = 32.0
+offset_bottom = 32.0
 scale = Vector2(11.807853, 13.274513)
+pivot_offset = Vector2(16.82397, 20.114956)
 texture = ExtResource("2_tc1ip")
 
 [node name="Label" type="Label" parent="TextureRect" unique_id=63445471]

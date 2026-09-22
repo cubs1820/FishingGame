@@ -22,6 +22,7 @@ layout_mode = 0
 offset_right = 18.0
 offset_bottom = 31.0
 scale = Vector2(11.807853, 13.274513)
+pivot_offset = Vector2(13.841951, 20.63076)
 texture = ExtResource("2_v65vi")
 
 [node name="Label" type="Label" parent="TextureRect" unique_id=1671149350]

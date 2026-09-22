@@ -75,8 +75,8 @@ func _process(_delta):
 		var instantiate_shop = shop_interior_scene.instantiate()
 		shop_id.add_child(instantiate_shop)
 		
-	if Global.shopping == true:
-		get_tree().paused = true
+	#if Global.shopping == true:
+		#get_tree().paused = true
 
 func generate_noisemap(noise_seed, frequency, oct, lac):
 	noise_map = FastNoiseLite.new()
