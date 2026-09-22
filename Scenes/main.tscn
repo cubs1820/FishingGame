@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://bm3or4mgmxo8y" path="res://Scripts/main.gd" id="1_jjvhh"]
 [ext_resource type="Script" uid="uid://dxjbrkbhaqt8y" path="res://Scripts/player.gd" id="2_s8vy0"]
 [ext_resource type="Script" uid="uid://dx8s1ckrgrd0h" path="res://Scripts/States and related/Player/StateMachine.gd" id="3_7k868"]
-[ext_resource type="Script" uid="uid://cyfgg05iw8av0" path="res://Scripts/player_stats.gd" id="3_aa8k8"]
+[ext_resource type="Script" uid="uid://cyfgg05iw8av0" path="res://Scripts/Globals/player_stats.gd" id="3_aa8k8"]
 [ext_resource type="Texture2D" uid="uid://bxlxdedtl08e3" path="res://Assets/Sprites/Environment/Land/PinoCriollo.png" id="3_kry3j"]
 [ext_resource type="Texture2D" uid="uid://im32f06vvorf" path="res://Assets/Sprites/Environment/Land/Sand.png" id="4_6bp64"]
 [ext_resource type="Texture2D" uid="uid://bd5dlmahd12op" path="res://Assets/Sprites/Environment/Water/WaterDepths.png" id="4_21xkr"]

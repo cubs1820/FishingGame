@@ -1,13 +1,13 @@
 [gd_scene format=3 uid="uid://drgbx8hpingpj"]
 
-[ext_resource type="Script" uid="uid://b5x6ovfw56jtv" path="res://Scripts/TackleShop/sell_lure.gd" id="1_pe2de"]
+[ext_resource type="Script" uid="uid://d3or1nr1i7kmm" path="res://Scripts/TackleShop/sell_worms.gd" id="1_pe2de"]
 [ext_resource type="Texture2D" uid="uid://coaixup7pqqa" path="res://Assets/Sprites/Environment/TackleShop/Lures and Bait/WormCan.png" id="2_tc1ip"]
 [ext_resource type="Texture2D" uid="uid://bnj7tjusnsp4r" path="res://Assets/Sprites/Environment/TackleShop/FishCoin.png" id="3_elcd7"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_jol8u"]
 font_size = 12
 
-[node name="WormCan" type="Control" unique_id=541867357 node_paths=PackedStringArray("lure")]
+[node name="WormCan" type="Control" unique_id=541867357 node_paths=PackedStringArray("bait")]
 custom_minimum_size = Vector2(30, 0)
 layout_mode = 3
 anchors_preset = 15
@@ -16,7 +16,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_pe2de")
-lure = NodePath("TextureRect")
+bait = NodePath("TextureRect")
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=1688683434]
 propagate_maximum_size = true

@@ -6,7 +6,7 @@ class_name sell_lure
 @onready var label: Label = $TextureRect/Label
 
 var hovering : bool
-var price : int = 25
+var price : int = ShopGlobal.shop_items[0]["Cost"]
 
 func _ready() -> void:
 	label.text = str(price)
