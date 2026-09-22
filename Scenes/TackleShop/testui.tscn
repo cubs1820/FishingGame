@@ -229,5 +229,17 @@ icon = ExtResource("5_u7m80")
 icon_alignment = 1
 script = ExtResource("6_qsiub")
 
+[node name="Control3" type="Control" parent="TestShop" unique_id=1786666080]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Label" type="Label" parent="TestShop/Control3" unique_id=1128223191]
+layout_mode = 0
+offset_left = 857.0
+offset_top = 519.0
+offset_right = 934.0
+offset_bottom = 542.0
+
 [connection signal="animation_finished" from="AnimationPlayer" to="TestShop/Button" method="_on_animation_player_animation_finished"]
 [connection signal="animation_started" from="AnimationPlayer" to="TestShop" method="_on_animation_player_animation_started"]
