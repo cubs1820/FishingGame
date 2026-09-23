@@ -1,7 +1,20 @@
 [gd_scene format=3 uid="uid://ddxkfisqnp6mi"]
 
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_11mti"]
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_e1fkg"]
-bg_color = Color(0.4488243, 0.2038154, 0.05531641, 1)
+bg_color = Color(0, 0.18, 0.07200002, 1)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8hmf1"]
+bg_color = Color(0.76862746, 0.76862746, 0.76862746, 1)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
 
 [node name="Inventory" type="CanvasLayer" unique_id=335124990]
 
@@ -11,17 +24,42 @@ anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
-[node name="TabBar" type="TabBar" parent="Control" unique_id=197924365]
+[node name="TabContainer" type="TabContainer" parent="Control" unique_id=403716801]
 layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+offset_left = 29.0
+offset_top = 22.0
+offset_right = 37.0
+offset_bottom = 62.0
+current_tab = 0
+
+[node name="Lures" type="GridContainer" parent="Control/TabContainer" unique_id=2133432455]
+custom_minimum_size = Vector2(580, 50)
+layout_mode = 2
+columns = 5
+metadata/_tab_index = 0
 
 [node name="PanelContainer" type="PanelContainer" parent="Control" unique_id=799772374]
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
+theme_override_styles/panel = SubResource("StyleBoxEmpty_11mti")
 
-[node name="Panel" type="Panel" parent="Control/PanelContainer" unique_id=279589555]
+[node name="Green" type="Panel" parent="Control/PanelContainer" unique_id=279589555]
 custom_minimum_size = Vector2(640, 360)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_e1fkg")
+
+[node name="MarginContainer" type="MarginContainer" parent="Control" unique_id=663767723]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+scale = Vector2(0.95307916, 0.92121214)
+theme_override_constants/margin_left = 15
+theme_override_constants/margin_top = 15
+theme_override_constants/margin_right = 15
+theme_override_constants/margin_bottom = 15
+
+[node name="White" type="Panel" parent="Control/MarginContainer" unique_id=2042833959]
+custom_minimum_size = Vector2(640, 360)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_8hmf1")

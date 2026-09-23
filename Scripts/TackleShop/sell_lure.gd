@@ -5,10 +5,25 @@ class_name sell_lure
 @export var lure : TextureRect
 @onready var label: Label = $TextureRect/Label
 
+
 var hovering : bool
-var price : int = ShopGlobal.shop_items[0]["Cost"]
+
+var item_data : Array = [] # Array organzied as [Category, Item, Price, Scene, Texture, Color]
+var category
+var item
+var color
+var price
+var scene
+var texture
 
 func _ready() -> void:
+	item_data = AllItems.get_lure_data("Lure", "Rooster Tail", "White")
+	category = item_data[0]
+	item = item_data[1]
+	price = item_data[2]
+	scene = item_data[3]
+	texture = item_data[4]
+	color = item_data[5]
 	label.text = str(price)
 	lure.hide()
 
@@ -33,8 +48,9 @@ func _input(event: InputEvent) -> void:
 	if event is InputEventMouseButton && event.button_index == MOUSE_BUTTON_LEFT:
 		if event.pressed && hovering && flush(PlayerStats.cash_money):
 			PlayerStats.cash_money -= price
-			PlayerStats.inventory[PlayerStats.inventory.size() + 1] = ShopGlobal.shop_items[1]
-			print(PlayerStats.inventory)
+			#if category == "Bait":
+			PlayerStats.lure_inventory[0][0].append(color)
+			print(PlayerStats.master_inventory)
 			self.queue_free()
 		elif event.pressed && hovering:
 			var tween = get_tree().create_tween()

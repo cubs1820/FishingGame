@@ -5,11 +5,23 @@ class_name sell_worms
 @export var bait : TextureRect
 @onready var label: Label = $TextureRect/Label
 
+
 var hovering : bool
-var price : int
+
+var item_data : Array = [] # Array organzied as [Category, Item, Price, Scene, Texture]
+var category
+var item
+var price
+var scene
+var texture
 
 func _ready() -> void:
-	price = ShopGlobal.shop_items[1]["Cost"]
+	item_data = AllItems.get_item_data("Bait", "Can of Worms")
+	category = item_data[0]
+	item = item_data[1]
+	price = item_data[2]
+	scene = item_data[3]
+	texture = item_data[4]
 	label.text = str(price)
 	bait.hide()
 
@@ -34,8 +46,15 @@ func _input(event: InputEvent) -> void:
 	if event is InputEventMouseButton && event.button_index == MOUSE_BUTTON_LEFT:
 		if event.pressed && hovering && flush(PlayerStats.cash_money):
 			PlayerStats.cash_money -= price
-			PlayerStats.inventory[PlayerStats.inventory.size() + 1] = ShopGlobal.shop_items[1]
-			print(PlayerStats.inventory)
+			#if category == "Bait":
+			match item:
+				"Can of Worms":
+					PlayerStats.bait_inventory[0] += 1
+				"Grubs":
+					PlayerStats.bait_inventory[1] += 1
+				_:
+					print("Item did not match any of the available items")
+			print(PlayerStats.master_inventory)
 			self.queue_free()
 		elif event.pressed && hovering:
 			var tween = get_tree().create_tween()

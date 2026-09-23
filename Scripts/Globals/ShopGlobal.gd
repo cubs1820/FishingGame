@@ -5,6 +5,7 @@ var shop_items = {
 	0: {
 		"Name": "Rooster tail",
 		"Type": "Lure",
+		"Color": "White",
 		"Scene": load("res://Scenes/TackleShop/lure2.tscn"),
 		"Cost": 25,
 	},
