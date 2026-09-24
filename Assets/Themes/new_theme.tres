@@ -1,13 +1,11 @@
 [gd_resource type="Theme" format=4 uid="uid://ddb2sunsxx6wp"]
 
 [ext_resource type="Texture2D" uid="uid://cx0diddk8na00" path="res://Assets/Sprites/Environment/TackleShop/WoodBoxOutline.png" id="1_ufiqs"]
+[ext_resource type="Texture2D" uid="uid://dg1b6e6mx4l5d" path="res://Assets/Sprites/Buttons/temp_tab_icon.png" id="2_vrs3o"]
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_8hmf1"]
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_osrsm"]
 texture = ExtResource("1_ufiqs")
-texture_margin_left = 6.0
-texture_margin_top = 6.0
-texture_margin_right = 6.0
-texture_margin_bottom = 6.0
+region_rect = Rect2(6, 6, 30, 30)
 
 [sub_resource type="Image" id="Image_ufiqs"]
 data = {
@@ -652,29 +650,12 @@ _source = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\">
 _source = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\"><circle cx=\"8\" cy=\"8\" r=\"6\" fill=\"#fefffe\"/><path fill=\"none\" stroke=\"#1a1a1a\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"m7 5 3 3-3 3\"/></svg>
 "
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kyo88"]
-content_margin_left = 4.0
-content_margin_top = 4.0
-content_margin_right = 4.0
-content_margin_bottom = 4.0
-bg_color = Color(0.1, 0.1, 0.1, 0.6)
-corner_radius_top_left = 3
-corner_radius_top_right = 3
-corner_radius_bottom_right = 3
-corner_radius_bottom_left = 3
-corner_detail = 5
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ycgdj"]
+texture = ExtResource("2_vrs3o")
+region_rect = Rect2(0, 0, 20, 12.919771)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ifd4r"]
-content_margin_left = 4.0
-content_margin_top = 4.0
-content_margin_right = 4.0
-content_margin_bottom = 4.0
-bg_color = Color(0, 0, 0, 0.6)
-corner_radius_top_left = 3
-corner_radius_top_right = 3
-corner_radius_bottom_right = 3
-corner_radius_bottom_left = 3
-corner_detail = 5
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_vrs3o"]
+texture = ExtResource("2_vrs3o")
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ob6el"]
 content_margin_left = 10.0
@@ -719,15 +700,9 @@ border_width_right = 1
 border_color = Color(0.175, 0.175, 0.175, 1)
 corner_detail = 1
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0o7dh"]
-content_margin_left = 10.0
-content_margin_top = 4.0
-content_margin_right = 10.0
-content_margin_bottom = 4.0
-bg_color = Color(0.1, 0.1, 0.1, 0.6)
-border_width_top = 2
-border_color = Color(1, 1, 1, 0.75)
-corner_detail = 1
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_1l5sw"]
+texture = ExtResource("2_vrs3o")
+region_rect = Rect2(0, 0, 20, 13.067994)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_giafq"]
 content_margin_left = 10.0
@@ -741,7 +716,7 @@ border_color = Color(0.175, 0.175, 0.175, 1)
 corner_detail = 1
 
 [resource]
-Panel/styles/panel = SubResource("StyleBoxTexture_8hmf1")
+Panel/styles/panel = SubResource("StyleBoxTexture_osrsm")
 TabBar/colors/drop_mark_color = Color(1, 1, 1, 1)
 TabBar/colors/font_disabled_color = Color(0.875, 0.875, 0.875, 0.5)
 TabBar/colors/font_hovered_color = Color(0.95, 0.95, 0.95, 1)
@@ -764,10 +739,10 @@ TabBar/icons/decrement_highlight = SubResource("DPITexture_asmxk")
 TabBar/icons/drop_mark = SubResource("DPITexture_ehp03")
 TabBar/icons/increment = SubResource("DPITexture_a4smu")
 TabBar/icons/increment_highlight = SubResource("DPITexture_p77tj")
-TabBar/styles/button_highlight = SubResource("StyleBoxFlat_kyo88")
-TabBar/styles/button_pressed = SubResource("StyleBoxFlat_ifd4r")
+TabBar/styles/button_highlight = SubResource("StyleBoxTexture_ycgdj")
+TabBar/styles/button_pressed = SubResource("StyleBoxTexture_vrs3o")
 TabBar/styles/tab_disabled = SubResource("StyleBoxFlat_ob6el")
 TabBar/styles/tab_focus = SubResource("StyleBoxFlat_l831y")
 TabBar/styles/tab_hovered = SubResource("StyleBoxFlat_k5ow8")
-TabBar/styles/tab_selected = SubResource("StyleBoxFlat_0o7dh")
+TabBar/styles/tab_selected = SubResource("StyleBoxTexture_1l5sw")
 TabBar/styles/tab_unselected = SubResource("StyleBoxFlat_giafq")

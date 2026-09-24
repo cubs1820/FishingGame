@@ -11,17 +11,11 @@ var all_items = {
 	"Lure": {
 		"Rooster Tail": {
 			"Cost": 25,
+			"Scene": load("res://Scenes/TackleShop/lure2.tscn"),
 			"Color": {
-				"White": {
-					"Scene": load("res://Scenes/TackleShop/lure2.tscn"),
-					"Texture": load("res://Assets/Sprites/Environment/TackleShop/Lures and Bait/RoosterTail_WhiteV2.png")
-				},
-				"Green": {
-					"Scene": load("res://Assets/Sprites/Environment/TackleShop/Lures and Bait/RoosterTail_Green.png"),
-					"Texture": load("res://Assets/Sprites/Environment/TackleShop/Lures and Bait/RoosterTail_Green.png")
+				"White": load("res://Assets/Sprites/Environment/TackleShop/Lures and Bait/RoosterTail_WhiteV2.png"),
+				"Green": load("res://Assets/Sprites/Environment/TackleShop/Lures and Bait/RoosterTail_Green.png")
 				}
-			}
-				
 			}
 		},
 	"Bobber": {
@@ -55,7 +49,7 @@ func get_lure_data(cat : String, it : String, col : String) -> Array:
 	var color = col
 	var dict_entry = all_items[category][item]
 	var price = dict_entry["Cost"]
-	var texture = dict_entry["Color"][color]["Texture"]
-	var scene = dict_entry["Color"][color]["Scene"]
+	var texture = dict_entry["Color"][color]
+	var scene = dict_entry["Scene"]
 	var lure_data : Array = [category, item, price, scene, texture, color]
 	return lure_data

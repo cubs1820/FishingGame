@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bu37fds1c0ddj"
-path="res://.godot/imported/Cast_Button1.png-6e809b9e687c9d9a881e46068d9ab5c5.ctex"
+uid="uid://qtgw8ss0rhft"
+path="res://.godot/imported/TackleboxInterior.png-e974ead90d2a53ac57d04c2af621acc3.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Sprites/Buttons/Cast_Button1.png"
-dest_files=["res://.godot/imported/Cast_Button1.png-6e809b9e687c9d9a881e46068d9ab5c5.ctex"]
+source_file="res://Scenes/UI/TackleboxInterior.png"
+dest_files=["res://.godot/imported/TackleboxInterior.png-e974ead90d2a53ac57d04c2af621acc3.ctex"]
 
 [params]
 

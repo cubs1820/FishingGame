@@ -5,6 +5,8 @@ class_name sell_lure
 @export var lure : TextureRect
 @onready var label: Label = $TextureRect/Label
 
+@onready var texture_rect: TextureRect = $TextureRect
+
 
 var hovering : bool
 
@@ -24,6 +26,7 @@ func _ready() -> void:
 	scene = item_data[3]
 	texture = item_data[4]
 	color = item_data[5]
+	
 	label.text = str(price)
 	lure.hide()
 

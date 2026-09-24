@@ -34,7 +34,6 @@ offset_top = 25.61299
 offset_right = 45.250744
 offset_bottom = 48.61299
 scale = Vector2(0.7149533, 0.7352413)
-text = "25"
 label_settings = SubResource("LabelSettings_jol8u")
 horizontal_alignment = 1
 vertical_alignment = 1
