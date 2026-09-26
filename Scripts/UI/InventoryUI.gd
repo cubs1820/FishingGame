@@ -1,5 +1,11 @@
 extends Control
-@onready var lures: GridContainer = $TabContainer/Lures
+
+#@onready var lures: HBoxContainer = $TabContainer/Control/Lures
+@onready var lures: HBoxContainer = $Control/Lures
+
+
+
+
 
 
 
@@ -12,9 +18,13 @@ func _ready() -> void:
 			"White":
 				texrect.texture = AllItems.all_items["Lure"]["Rooster Tail"]["Color"]["White"]
 				lures.add_child(texrect)
+				
 			"Green":
 				texrect.texture = AllItems.all_items["Lure"]["Rooster Tail"]["Color"]["Green"]
 				lures.add_child(texrect)
+		texrect.custom_minimum_size = Vector2(50,150)
+		#add for loop section that puts the first 6 lures in the top box then the following 6 in the bottom box
+		#texrect.custom_maximum_size = Vector2(100,150)
 
 
 
