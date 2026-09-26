@@ -1,9 +1,7 @@
 [gd_scene format=3 uid="uid://ddxkfisqnp6mi"]
 
 [ext_resource type="Script" uid="uid://c7p786lgn83wq" path="res://Scripts/UI/InventoryUI.gd" id="1_osrsm"]
-[ext_resource type="Texture2D" uid="uid://dg1b6e6mx4l5d" path="res://Assets/Sprites/Buttons/temp_tab_icon.png" id="2_ic2qw"]
 [ext_resource type="Theme" uid="uid://cvaqf8gshy32h" path="res://Assets/Themes/TackleboxTheme.res" id="2_osrsm"]
-[ext_resource type="Texture2D" uid="uid://qtgw8ss0rhft" path="res://Scenes/UI/TackleboxInterior.png" id="4_ic2qw"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_11mti"]
 
@@ -21,21 +19,7 @@ corner_radius_top_right = 15
 corner_radius_bottom_right = 15
 corner_radius_bottom_left = 15
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ycgdj"]
-texture = ExtResource("4_ic2qw")
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_vrs3o"]
-content_margin_left = 10.0
-texture = ExtResource("2_ic2qw")
-region_rect = Rect2(0, 0, 20, 12.998651)
-modulate_color = Color(0.73, 0.73, 0.73, 1)
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_8hmf1"]
-texture = ExtResource("2_ic2qw")
-expand_margin_left = 13.0
-expand_margin_right = 10.0
-expand_margin_bottom = 6.0
-region_rect = Rect2(0, 0, 20, 12.998651)
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_qeuat"]
 
 [node name="Inventory" type="CanvasLayer" unique_id=335124990]
 
@@ -78,45 +62,129 @@ custom_minimum_size = Vector2(640, 360)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_8hmf1")
 
-[node name="TabContainer" type="TabContainer" parent="Control" unique_id=403716801]
+[node name="TabContainer" type="TabContainer" parent="Control" unique_id=2035846426]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -290.0
-offset_top = -155.56027
-offset_right = 290.0
-offset_bottom = 155.56027
+offset_left = -294.94824
+offset_top = -161.04192
+offset_right = 350.05176
+offset_bottom = 189.95807
 grow_horizontal = 2
 grow_vertical = 2
+scale = Vector2(0.9093973, 0.47509158)
 theme = ExtResource("2_osrsm")
-theme_override_constants/tab_separation = 9
-theme_override_constants/outline_size = 6
-theme_override_styles/panel = SubResource("StyleBoxTexture_ycgdj")
-theme_override_styles/tab_unselected = SubResource("StyleBoxTexture_vrs3o")
-theme_override_styles/tab_selected = SubResource("StyleBoxTexture_8hmf1")
-tabs_position = 1
+theme_override_colors/font_selected_color = Color(0.24649334, 0.38, 0.121599995, 1)
+theme_override_constants/side_margin = 17
+theme_override_constants/tab_separation = 18
+theme_override_constants/outline_size = 3
+theme_override_styles/panel = SubResource("StyleBoxEmpty_qeuat")
+current_tab = 1
 
-[node name="Control" type="Control" parent="Control" unique_id=477788156]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 41.978607
-offset_top = 41.978603
-offset_right = 41.978638
-offset_bottom = 10.978607
-grow_horizontal = 2
-grow_vertical = 2
-scale = Vector2(0.86142683, 0.86142683)
+[node name="Bait" type="Control" parent="Control/TabContainer" unique_id=1338256762]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 0
 
-[node name="Lures" type="HBoxContainer" parent="Control/Control" unique_id=1863871854]
+[node name="Panel" type="Panel" parent="Control/TabContainer/Bait" unique_id=652287666]
 layout_mode = 0
-offset_left = 7.9161572
-offset_top = 12.7993555
-offset_right = 7.9161572
-offset_bottom = 12.7993555
-theme_override_constants/separation = 30
-alignment = 1
+offset_left = -5.0
+offset_top = -5.502
+offset_right = 35.0
+offset_bottom = 34.498
+scale = Vector2(2.508, 8.02691)
+
+[node name="Panel2" type="Panel" parent="Control/TabContainer/Bait" unique_id=1566017601]
+layout_mode = 0
+offset_left = 105.0
+offset_top = -4.716
+offset_right = 145.0
+offset_bottom = 35.284
+scale = Vector2(2.508, 8.02691)
+
+[node name="Panel3" type="Panel" parent="Control/TabContainer/Bait" unique_id=558990433]
+layout_mode = 0
+offset_left = 215.0
+offset_top = -3.93
+offset_right = 255.0
+offset_bottom = 36.07
+scale = Vector2(2.508, 8.02691)
+
+[node name="Panel4" type="Panel" parent="Control/TabContainer/Bait" unique_id=704845583]
+layout_mode = 0
+offset_left = 325.0
+offset_top = -3.93
+offset_right = 365.0
+offset_bottom = 36.07
+scale = Vector2(2.508, 8.02691)
+
+[node name="Panel5" type="Panel" parent="Control/TabContainer/Bait" unique_id=772949812]
+layout_mode = 0
+offset_left = 435.0
+offset_top = -3.93
+offset_right = 475.0
+offset_bottom = 36.07
+scale = Vector2(2.508, 8.02691)
+
+[node name="Panel6" type="Panel" parent="Control/TabContainer/Bait" unique_id=152708920]
+layout_mode = 0
+offset_left = 545.0
+offset_top = -3.93
+offset_right = 585.0
+offset_bottom = 36.07
+scale = Vector2(2.508, 8.02691)
+
+[node name="Lures" type="Control" parent="Control/TabContainer" unique_id=477788156]
+layout_mode = 2
+metadata/_tab_index = 1
+
+[node name="Panel" type="Panel" parent="Control/TabContainer/Lures" unique_id=262988348]
+layout_mode = 0
+offset_left = -5.0
+offset_top = -5.502
+offset_right = 35.0
+offset_bottom = 34.498
+scale = Vector2(2.508, 8.02691)
+
+[node name="Panel2" type="Panel" parent="Control/TabContainer/Lures" unique_id=640740370]
+layout_mode = 0
+offset_left = 105.0
+offset_top = -4.716
+offset_right = 145.0
+offset_bottom = 35.284
+scale = Vector2(2.508, 8.02691)
+
+[node name="Panel3" type="Panel" parent="Control/TabContainer/Lures" unique_id=221793481]
+layout_mode = 0
+offset_left = 215.0
+offset_top = -3.93
+offset_right = 255.0
+offset_bottom = 36.07
+scale = Vector2(2.508, 8.02691)
+
+[node name="Panel4" type="Panel" parent="Control/TabContainer/Lures" unique_id=1633463449]
+layout_mode = 0
+offset_left = 325.0
+offset_top = -3.93
+offset_right = 365.0
+offset_bottom = 36.07
+scale = Vector2(2.508, 8.02691)
+
+[node name="Panel5" type="Panel" parent="Control/TabContainer/Lures" unique_id=2041398413]
+layout_mode = 0
+offset_left = 435.0
+offset_top = -3.93
+offset_right = 475.0
+offset_bottom = 36.07
+scale = Vector2(2.508, 8.02691)
+
+[node name="Panel6" type="Panel" parent="Control/TabContainer/Lures" unique_id=1406304019]
+layout_mode = 0
+offset_left = 545.0
+offset_top = -3.93
+offset_right = 585.0
+offset_bottom = 36.07
+scale = Vector2(2.508, 8.02691)
