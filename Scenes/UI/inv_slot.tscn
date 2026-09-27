@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://dk1vy42kkbeeb"]
+
+[ext_resource type="Script" uid="uid://bnc0wc0bguvc0" path="res://Scripts/UI/inv_slot.gd" id="1_cqlbc"]
+
+[node name="Panel" type="Panel" unique_id=55529450]
+custom_minimum_size = Vector2(90, 155)
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_cqlbc")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=954180899]
+position = Vector2(63, 105)
+scale = Vector2(5.4412165, 5.4412165)

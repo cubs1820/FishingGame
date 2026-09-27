@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://c7p786lgn83wq" path="res://Scripts/UI/InventoryUI.gd" id="1_osrsm"]
 [ext_resource type="Theme" uid="uid://cvaqf8gshy32h" path="res://Assets/Themes/TackleboxTheme.res" id="2_osrsm"]
+[ext_resource type="Script" uid="uid://bw4ebq10cf64i" path="res://Scripts/UI/Inv_Grid_populate.gd" id="3_osrsm"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_11mti"]
 
@@ -75,116 +76,19 @@ offset_right = 350.05176
 offset_bottom = 189.95807
 grow_horizontal = 2
 grow_vertical = 2
-scale = Vector2(0.9093973, 0.47509158)
+scale = Vector2(0.9183741, 0.90809906)
 theme = ExtResource("2_osrsm")
 theme_override_colors/font_selected_color = Color(0.24649334, 0.38, 0.121599995, 1)
 theme_override_constants/side_margin = 17
 theme_override_constants/tab_separation = 18
 theme_override_constants/outline_size = 3
 theme_override_styles/panel = SubResource("StyleBoxEmpty_qeuat")
-current_tab = 1
 
-[node name="Bait" type="Control" parent="Control/TabContainer" unique_id=1338256762]
-visible = false
-layout_mode = 2
-metadata/_tab_index = 0
-
-[node name="Panel" type="Panel" parent="Control/TabContainer/Bait" unique_id=652287666]
+[node name="GridContainer" type="GridContainer" parent="Control" unique_id=1334755457]
 layout_mode = 0
-offset_left = -5.0
-offset_top = -5.502
-offset_right = 35.0
-offset_bottom = 34.498
-scale = Vector2(2.508, 8.02691)
-
-[node name="Panel2" type="Panel" parent="Control/TabContainer/Bait" unique_id=1566017601]
-layout_mode = 0
-offset_left = 105.0
-offset_top = -4.716
-offset_right = 145.0
-offset_bottom = 35.284
-scale = Vector2(2.508, 8.02691)
-
-[node name="Panel3" type="Panel" parent="Control/TabContainer/Bait" unique_id=558990433]
-layout_mode = 0
-offset_left = 215.0
-offset_top = -3.93
-offset_right = 255.0
-offset_bottom = 36.07
-scale = Vector2(2.508, 8.02691)
-
-[node name="Panel4" type="Panel" parent="Control/TabContainer/Bait" unique_id=704845583]
-layout_mode = 0
-offset_left = 325.0
-offset_top = -3.93
-offset_right = 365.0
-offset_bottom = 36.07
-scale = Vector2(2.508, 8.02691)
-
-[node name="Panel5" type="Panel" parent="Control/TabContainer/Bait" unique_id=772949812]
-layout_mode = 0
-offset_left = 435.0
-offset_top = -3.93
-offset_right = 475.0
-offset_bottom = 36.07
-scale = Vector2(2.508, 8.02691)
-
-[node name="Panel6" type="Panel" parent="Control/TabContainer/Bait" unique_id=152708920]
-layout_mode = 0
-offset_left = 545.0
-offset_top = -3.93
-offset_right = 585.0
-offset_bottom = 36.07
-scale = Vector2(2.508, 8.02691)
-
-[node name="Lures" type="Control" parent="Control/TabContainer" unique_id=477788156]
-layout_mode = 2
-metadata/_tab_index = 1
-
-[node name="Panel" type="Panel" parent="Control/TabContainer/Lures" unique_id=262988348]
-layout_mode = 0
-offset_left = -5.0
-offset_top = -5.502
-offset_right = 35.0
-offset_bottom = 34.498
-scale = Vector2(2.508, 8.02691)
-
-[node name="Panel2" type="Panel" parent="Control/TabContainer/Lures" unique_id=640740370]
-layout_mode = 0
-offset_left = 105.0
-offset_top = -4.716
-offset_right = 145.0
-offset_bottom = 35.284
-scale = Vector2(2.508, 8.02691)
-
-[node name="Panel3" type="Panel" parent="Control/TabContainer/Lures" unique_id=221793481]
-layout_mode = 0
-offset_left = 215.0
-offset_top = -3.93
-offset_right = 255.0
-offset_bottom = 36.07
-scale = Vector2(2.508, 8.02691)
-
-[node name="Panel4" type="Panel" parent="Control/TabContainer/Lures" unique_id=1633463449]
-layout_mode = 0
-offset_left = 325.0
-offset_top = -3.93
-offset_right = 365.0
-offset_bottom = 36.07
-scale = Vector2(2.508, 8.02691)
-
-[node name="Panel5" type="Panel" parent="Control/TabContainer/Lures" unique_id=2041398413]
-layout_mode = 0
-offset_left = 435.0
-offset_top = -3.93
-offset_right = 475.0
-offset_bottom = 36.07
-scale = Vector2(2.508, 8.02691)
-
-[node name="Panel6" type="Panel" parent="Control/TabContainer/Lures" unique_id=1406304019]
-layout_mode = 0
-offset_left = 545.0
-offset_top = -3.93
-offset_right = 585.0
-offset_bottom = 36.07
-scale = Vector2(2.508, 8.02691)
+offset_left = 39.270313
+offset_top = 41.978607
+offset_right = 79.27031
+offset_bottom = 81.97861
+columns = 6
+script = ExtResource("3_osrsm")

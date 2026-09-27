@@ -11,7 +11,7 @@ var fish_inventory : Array = []
 var worms : int = 0
 var grubs : int = 0
 var bait_inventory : Array[int] = [worms, grubs]
-var color : Array = ["White", "Green", "Green", "Green", "Green", "Green", "Green", "Green"]
+var color : Array = ["White", "Green", "Green", "Green", "Green", "Green"]
 var rooster_tails : Array[Array] = [color]
 var lure_inventory: Array[Array] = [rooster_tails]
 

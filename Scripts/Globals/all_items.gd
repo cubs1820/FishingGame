@@ -3,13 +3,16 @@ extends Node
 var all_items = {
 	"Bait": {
 		"Can of Worms": {
+			"Description": "Freshly gathered this morning",
 			"Cost": 5,
 			"Scene": load("res://Scenes/TackleShop/worm_can.tscn"),
-			"Texture": load("res://Assets/Sprites/Environment/TackleShop/Lures and Bait/WormCan.png")
+			"Texture": load("res://Assets/Sprites/Environment/TackleShop/Lures and Bait/WormCan.png"),
+			"Uses": 3
 		}
 	},
 	"Lure": {
 		"Rooster Tail": {
+			"Description": "Good for almost any small fish",
 			"Cost": 25,
 			"Scene": load("res://Scenes/TackleShop/lure2.tscn"),
 			"Color": {
@@ -39,7 +42,8 @@ func get_item_data(cat : String, it : String) -> Array:
 	var price = dict_entry["Cost"]
 	var scene = dict_entry["Scene"]
 	var texture = dict_entry["Texture"]
-	var item_data : Array = [category, item, price, scene, texture]
+	var uses = dict_entry["Uses"]
+	var item_data : Array = [category, item, price, scene, texture, uses]
 	return item_data
 
 #  Array organzied as [Category, Item, Price, Scene, Texture, Color]
