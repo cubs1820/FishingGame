@@ -19,13 +19,12 @@ var scene
 var texture
 
 func _ready() -> void:
-	item_data = AllItems.get_lure_data("Lure", "White Rooster Tail")
+	item_data = AllItems.get_lure_data("Lure", "Green Rooster Tail")
 	category = item_data[0]
 	item = item_data[1]
 	price = item_data[2]
 	scene = item_data[3]
 	texture = item_data[4]
-	color = item_data[5]
 	
 	label.text = str(price)
 	lure.hide()
