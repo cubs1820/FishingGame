@@ -53,6 +53,7 @@ func _input(event: InputEvent) -> void:
 			PlayerStats.cash_money -= price
 			#if category == "Bait":
 			PlayerStats.lure_inventory[0][0].append(color)
+			
 			print(PlayerStats.master_inventory)
 			self.queue_free()
 		elif event.pressed && hovering:

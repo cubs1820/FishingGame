@@ -16,3 +16,7 @@ var rooster_tails : Array[Array] = [color]
 var lure_inventory: Array[Array] = [rooster_tails]
 
 var master_inventory : Array[Array] = [lure_inventory, bait_inventory, fish_inventory]
+
+var dict_inventory = {
+	
+}

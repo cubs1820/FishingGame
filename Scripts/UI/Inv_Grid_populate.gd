@@ -17,7 +17,7 @@ func _ready() -> void:
 
 func fill_inventory():
 	for i in PlayerStats.lure_inventory.size():
-		get_child(i).item_name = PlayerStats.color[i]
+		get_child(i).
 
 func _process(delta: float) -> void:
 	pass
