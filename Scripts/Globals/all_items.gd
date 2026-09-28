@@ -2,24 +2,31 @@ extends Node
 
 var all_items = {
 	"Bait": {
-		"Can of Worms": {
-			"Description": "Freshly gathered this morning",
+		0: {
+			"Uses": 3,
 			"Cost": 5,
+			"Amount": 1,
+			"Type": "Bait",
+			"Name": "Can of Worms",
+			"Description": "Freshly gathered this morning",
 			"Scene": load("res://Scenes/TackleShop/worm_can.tscn"),
 			"Texture": load("res://Assets/Sprites/Environment/TackleShop/Lures and Bait/WormCan.png"),
-			"Uses": 3
 		}
 	},
 	"Lure": {
-		"White Rooster Tail": {
-			"Description": "Good for almost any small fish",
+		0: {
 			"Cost": 25,
+			"Type": "Lure",
+			"Name": "White Rooster Tail",
+			"Description": "Good for almost any small fish",
 			"Scene": load("res://Scenes/TackleShop/lure2.tscn"),
 			"Texture": load("res://Assets/Sprites/Environment/TackleShop/Lures and Bait/RoosterTail_WhiteV2.png")
 			},
-		"Green Rooster Tail": {
-			"Description": "Good for almost any small fish",
+		1: {
 			"Cost": 25,
+			"Type": "Lure",
+			"Name": "Green Rooster Tail",
+			"Description": "Good for almost any small fish",
 			"Scene": load("res://Scenes/TackleShop/lure2.tscn"),
 			"Texture": load("res://Assets/Sprites/Environment/TackleShop/Lures and Bait/RoosterTail_Green.png")
 		}
@@ -39,24 +46,24 @@ var all_items = {
 	},
 }
 
-func get_item_data(cat : String, it : String) -> Array:
+func get_item_data(cat : String, ind : String) -> Array:
 	var category = cat
-	var item = it
-	var dict_entry = all_items[category][item]
+	var index = ind
+	var dict_entry = all_items[category][index]
 	var price = dict_entry["Cost"]
 	var scene = dict_entry["Scene"]
 	var texture = dict_entry["Texture"]
 	var uses = dict_entry["Uses"]
-	var item_data : Array = [category, item, price, scene, texture, uses]
+	var item_data : Array = [category, index, price, scene, texture, uses]
 	return item_data
 
 #  Array organzied as [Category, Item, Price, Scene, Texture, Color]
-func get_lure_data(cat : String, it : String) -> Array:
+func get_lure_data(cat : String, ind : String) -> Array:
 	var category = cat
-	var item = it
-	var dict_entry = all_items[category][item]
+	var index = ind
+	var dict_entry = all_items[category][ind]
 	var price = dict_entry["Cost"]
 	var texture = dict_entry["Texture"]
 	var scene = dict_entry["Scene"]
-	var lure_data : Array = [category, item, price, scene, texture]
+	var lure_data : Array = [category, index, price, scene, texture]
 	return lure_data

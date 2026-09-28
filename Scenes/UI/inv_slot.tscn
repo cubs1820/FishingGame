@@ -9,5 +9,5 @@ offset_bottom = 40.0
 script = ExtResource("1_cqlbc")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=954180899]
-position = Vector2(63, 105)
-scale = Vector2(5.4412165, 5.4412165)
+position = Vector2(30.999996, 78)
+scale = Vector2(3.815508, 3.815508)

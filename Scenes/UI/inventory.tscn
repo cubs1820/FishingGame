@@ -2,7 +2,8 @@
 
 [ext_resource type="Script" uid="uid://c7p786lgn83wq" path="res://Scripts/UI/InventoryUI.gd" id="1_osrsm"]
 [ext_resource type="Theme" uid="uid://cvaqf8gshy32h" path="res://Assets/Themes/TackleboxTheme.res" id="2_osrsm"]
-[ext_resource type="Script" uid="uid://bw4ebq10cf64i" path="res://Scripts/UI/Inv_Grid_populate.gd" id="3_osrsm"]
+[ext_resource type="Script" uid="uid://bw4ebq10cf64i" path="res://Scripts/UI/Lure_Grid.gd" id="3_osrsm"]
+[ext_resource type="Script" uid="uid://3smbjm5cggvb" path="res://Scripts/UI/Bait_Grid.gd" id="4_ic2qw"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_11mti"]
 
@@ -65,15 +66,13 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_8hmf1")
 
 [node name="TabContainer" type="TabContainer" parent="Control" unique_id=2035846426]
 layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -294.94824
-offset_top = -161.04192
-offset_right = 350.05176
-offset_bottom = 189.95807
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 59.582535
+offset_top = 18.281006
+offset_right = 59.58252
+offset_bottom = 18.281006
 grow_horizontal = 2
 grow_vertical = 2
 scale = Vector2(0.9183741, 0.90809906)
@@ -83,12 +82,19 @@ theme_override_constants/side_margin = 17
 theme_override_constants/tab_separation = 18
 theme_override_constants/outline_size = 3
 theme_override_styles/panel = SubResource("StyleBoxEmpty_qeuat")
+current_tab = 0
 
-[node name="GridContainer" type="GridContainer" parent="Control" unique_id=1334755457]
-layout_mode = 0
-offset_left = 39.270313
-offset_top = 41.978607
-offset_right = 79.27031
-offset_bottom = 81.97861
+[node name="Lures" type="GridContainer" parent="Control/TabContainer" unique_id=1334755457]
+layout_mode = 2
 columns = 6
 script = ExtResource("3_osrsm")
+metadata/_tab_index = 0
+
+[node name="Bait" type="GridContainer" parent="Control/TabContainer" unique_id=895863440]
+visible = false
+layout_mode = 2
+columns = 6
+script = ExtResource("4_ic2qw")
+metadata/_tab_index = 1
+
+[connection signal="tab_changed" from="Control/TabContainer" to="Control/TabContainer/Lures" method="_on_tab_container_tab_changed"]
