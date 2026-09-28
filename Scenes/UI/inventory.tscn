@@ -23,6 +23,27 @@ corner_radius_bottom_left = 15
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_qeuat"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2e846"]
+bg_color = Color(0.68399996, 0.7334, 0.76, 0.8039216)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ic2qw"]
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+expand_margin_left = 4.0
+expand_margin_right = 4.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yyv02"]
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
 [node name="Inventory" type="CanvasLayer" unique_id=335124990]
 
 [node name="Control" type="Control" parent="." unique_id=407086378]
@@ -96,5 +117,34 @@ layout_mode = 2
 columns = 6
 script = ExtResource("4_ic2qw")
 metadata/_tab_index = 1
+
+[node name="Panel" type="Panel" parent="Control" unique_id=1523000112]
+layout_mode = 0
+offset_left = 28.437115
+offset_top = 193.64325
+offset_right = 607.33563
+offset_bottom = 335.82886
+theme_override_styles/panel = SubResource("StyleBoxFlat_2e846")
+
+[node name="Item Name" type="Label" parent="Control/Panel" unique_id=1411595909]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 15.0
+offset_right = 145.93582
+offset_bottom = 43.437103
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_ic2qw")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Description" type="Label" parent="Control/Panel" unique_id=35277046]
+layout_mode = 0
+offset_left = 2.0312228
+offset_top = 49.426434
+offset_right = 269.47556
+offset_bottom = 117.133865
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_yyv02")
+horizontal_alignment = 1
 
 [connection signal="tab_changed" from="Control/TabContainer" to="Control/TabContainer/Lures" method="_on_tab_container_tab_changed"]

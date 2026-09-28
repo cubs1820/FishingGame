@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://o1d8g1nhsgbw"]
+
+[ext_resource type="Script" uid="uid://bxx6k8fx5nug8" path="res://Scripts/UI/bait_inv_slot.gd" id="1_bh1f5"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_e1fkg"]
+bg_color = Color(0.7647059, 0.7764706, 0.8509804, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[node name="Panel" type="Panel" unique_id=55529450]
+custom_minimum_size = Vector2(90, 155)
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_bh1f5")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=954180899]
+position = Vector2(44, 78)
+scale = Vector2(3.815508, 3.815508)
+offset = Vector2(-3.4071493, 0)
+
+[node name="Count" type="Label" parent="." unique_id=1330403767]
+layout_mode = 0
+offset_left = 62.0
+offset_top = 128.0
+offset_right = 89.0
+offset_bottom = 155.0
+theme_override_styles/normal = SubResource("StyleBoxFlat_e1fkg")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]

@@ -31,4 +31,3 @@ func _process(delta: float) -> void:
 func _on_animation_player_animation_started(anim_name: StringName) -> void:
 	if anim_name == "TransIn":
 		Global.shopping = true
-		
