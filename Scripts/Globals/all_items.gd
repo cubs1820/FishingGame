@@ -8,7 +8,7 @@ var all_items = {
 			"Amount": 1,
 			"Type": "Bait",
 			"Name": "Can of Worms",
-			"Description": "Freshly gathered this morning",
+			"Description": "Gathered this morning, 3 per can",
 			"Scene": load("res://Scenes/TackleShop/worm_can.tscn"),
 			"Texture": load("res://Assets/Sprites/Environment/TackleShop/Lures and Bait/WormCan.png"),
 		}
@@ -46,7 +46,7 @@ var all_items = {
 	},
 }
 
-func get_item_data(cat : String, ind : String) -> Array:
+func get_item_data(cat : String, ind : int) -> Array:
 	var category = cat
 	var index = ind
 	var dict_entry = all_items[category][index]
@@ -58,7 +58,7 @@ func get_item_data(cat : String, ind : String) -> Array:
 	return item_data
 
 #  Array organzied as [Category, Item, Price, Scene, Texture, Color]
-func get_lure_data(cat : String, ind : String) -> Array:
+func get_lure_data(cat : String, ind : int) -> Array:
 	var category = cat
 	var index = ind
 	var dict_entry = all_items[category][ind]

@@ -9,7 +9,7 @@
 [ext_resource type="Script" uid="uid://bev3j0uqjep4g" path="res://Scripts/TackleShop/ShopExitButton.gd" id="6_qsiub"]
 
 [sub_resource type="Animation" id="Animation_b4npy"]
-length = 0.001
+length = 0.46666667
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -82,7 +82,7 @@ transform = Transform2D(1, 0, 0, 1, 0, -600)
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=322023215]
 libraries/ = SubResource("AnimationLibrary_u7m80")
 
-[node name="TestShop" type="Control" parent="." unique_id=1217088692 node_paths=PackedStringArray("lure_container", "bait_container")]
+[node name="Control" type="Control" parent="." unique_id=1217088692 node_paths=PackedStringArray("lure_container", "bait_container")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -95,7 +95,7 @@ lure2 = ExtResource("2_b4npy")
 lure_container = NodePath("Control/HBoxContainer")
 bait_container = NodePath("Control2/HBoxContainer")
 
-[node name="PanelContainer" type="PanelContainer" parent="TestShop" unique_id=1223099016]
+[node name="PanelContainer" type="PanelContainer" parent="Control" unique_id=1223099016]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -110,11 +110,11 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxEmpty_vrs3o")
 
-[node name="BoxOutline" type="Panel" parent="TestShop/PanelContainer" unique_id=770371900]
+[node name="BoxOutline" type="Panel" parent="Control/PanelContainer" unique_id=770371900]
 layout_mode = 2
 theme = ExtResource("3_hknlx")
 
-[node name="MarginContainer2" type="MarginContainer" parent="TestShop" unique_id=628510023]
+[node name="MarginContainer2" type="MarginContainer" parent="Control" unique_id=628510023]
 layout_mode = 0
 offset_left = 236.98022
 offset_top = 128.0
@@ -125,22 +125,22 @@ theme_override_constants/margin_top = 15
 theme_override_constants/margin_right = 15
 theme_override_constants/margin_bottom = 15
 
-[node name="Dark Brown Outline" type="PanelContainer" parent="TestShop/MarginContainer2" unique_id=1590647963]
+[node name="Dark Brown Outline" type="PanelContainer" parent="Control/MarginContainer2" unique_id=1590647963]
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_8hmf1")
 
-[node name="MarginContainer" type="MarginContainer" parent="TestShop/MarginContainer2" unique_id=11308060]
+[node name="MarginContainer" type="MarginContainer" parent="Control/MarginContainer2" unique_id=11308060]
 layout_mode = 2
 theme_override_constants/margin_left = 12
 theme_override_constants/margin_top = 12
 theme_override_constants/margin_right = 12
 theme_override_constants/margin_bottom = 12
 
-[node name="ShopPanel" type="Panel" parent="TestShop/MarginContainer2/MarginContainer" unique_id=1307669951]
+[node name="ShopPanel" type="Panel" parent="Control/MarginContainer2/MarginContainer" unique_id=1307669951]
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxTexture_e1fkg")
 
-[node name="Control" type="Control" parent="TestShop" unique_id=693691713]
+[node name="Control" type="Control" parent="Control" unique_id=693691713]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -154,7 +154,7 @@ offset_bottom = 20.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Label" type="Label" parent="TestShop/Control" unique_id=1235131577]
+[node name="Label" type="Label" parent="Control/Control" unique_id=1235131577]
 layout_mode = 1
 offset_left = -217.0
 offset_top = -82.0
@@ -163,7 +163,7 @@ offset_bottom = -51.291656
 text = "Lures"
 label_settings = SubResource("LabelSettings_e1fkg")
 
-[node name="HBoxContainer" type="HBoxContainer" parent="TestShop/Control" unique_id=38876754]
+[node name="HBoxContainer" type="HBoxContainer" parent="Control/Control" unique_id=38876754]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -179,7 +179,7 @@ grow_vertical = 2
 scale = Vector2(1.84, 1.84)
 alignment = 1
 
-[node name="Control2" type="Control" parent="TestShop" unique_id=926249685]
+[node name="Control2" type="Control" parent="Control" unique_id=926249685]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -193,7 +193,7 @@ offset_bottom = 20.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Label" type="Label" parent="TestShop/Control2" unique_id=1843156017]
+[node name="Label" type="Label" parent="Control/Control2" unique_id=1843156017]
 layout_mode = 1
 offset_left = -217.0
 offset_top = 52.0
@@ -202,7 +202,7 @@ offset_bottom = 82.70834
 text = "Bait"
 label_settings = SubResource("LabelSettings_e1fkg")
 
-[node name="HBoxContainer" type="HBoxContainer" parent="TestShop/Control2" unique_id=1406031158]
+[node name="HBoxContainer" type="HBoxContainer" parent="Control/Control2" unique_id=1406031158]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -218,7 +218,19 @@ grow_vertical = 2
 scale = Vector2(1.84, 1.84)
 alignment = 1
 
-[node name="Button" type="Button" parent="TestShop" unique_id=945605023]
+[node name="Control3" type="Control" parent="Control" unique_id=1786666080]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Label" type="Label" parent="Control/Control3" unique_id=1128223191]
+layout_mode = 0
+offset_left = 857.0
+offset_top = 519.0
+offset_right = 934.0
+offset_bottom = 542.0
+
+[node name="Button" type="Button" parent="Control" unique_id=945605023]
 layout_mode = 0
 offset_left = 1049.0
 offset_top = 94.0
@@ -229,17 +241,5 @@ icon = ExtResource("5_u7m80")
 icon_alignment = 1
 script = ExtResource("6_qsiub")
 
-[node name="Control3" type="Control" parent="TestShop" unique_id=1786666080]
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
-
-[node name="Label" type="Label" parent="TestShop/Control3" unique_id=1128223191]
-layout_mode = 0
-offset_left = 857.0
-offset_top = 519.0
-offset_right = 934.0
-offset_bottom = 542.0
-
-[connection signal="animation_finished" from="AnimationPlayer" to="TestShop/Button" method="_on_animation_player_animation_finished"]
-[connection signal="animation_started" from="AnimationPlayer" to="TestShop" method="_on_animation_player_animation_started"]
+[connection signal="animation_finished" from="AnimationPlayer" to="Control/Button" method="_on_animation_player_animation_finished"]
+[connection signal="animation_started" from="AnimationPlayer" to="Control" method="_on_animation_player_animation_started"]

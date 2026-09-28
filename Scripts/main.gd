@@ -56,6 +56,7 @@ var fish_line : Line2D
 var shop_interior_scene = preload("res://Scenes/TackleShop/testui.tscn")
 var shop_id
 var player_in_range_of_shop : bool = true
+var inventory_scene = preload("res://Scenes/UI/inventory.tscn")
 
 func _ready() -> void:
 	shop_button.hide()
@@ -69,12 +70,16 @@ func _ready() -> void:
 
 
 func _process(_delta):
-	if Input.is_action_just_pressed("Interact") && player_in_range_of_shop == true:
+	if Input.is_action_just_pressed("Interact") && player_in_range_of_shop == true && shop_id != null:
 		@warning_ignore("standalone_expression")
 		Global.shopping == true
 		var instantiate_shop = shop_interior_scene.instantiate()
 		shop_id.add_child(instantiate_shop)
-		
+	elif Input.is_action_just_pressed("Interact"):
+		pass
+	if Input.is_action_just_pressed("Open Inventory"):
+		var instantiate_inventory = inventory_scene.instantiate()
+		add_child(instantiate_inventory)
 	#if Global.shopping == true:
 		#get_tree().paused = true
 

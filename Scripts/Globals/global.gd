@@ -1,6 +1,6 @@
 extends Node
 
-var GRAVITY : float = 0.99
+var GRAVITY : float = 0.95
 
 var tilesize : int = 16
 

@@ -37,25 +37,6 @@ var dict_inventory = {
 		},
 	},
 	"Bait": {
-		0: {
-		"Uses": 3,
-		"Cost": 5,
-		"Amount": 1,
-		"Type": "Bait",
-		"Name": "Can of Worms",
-		"Description": "Freshly gathered this morning",
-		"Scene": load("res://Scenes/TackleShop/worm_can.tscn"),
-		"Texture": load("res://Assets/Sprites/Environment/TackleShop/Lures and Bait/WormCan.png")
-		},
-		1: {
-		"Uses": 3,
-		"Cost": 5,
-		"Amount": 1,
-		"Type": "Bait",
-		"Name": "Can of Worms",
-		"Description": "Freshly gathered this morning",
-		"Scene": load("res://Scenes/TackleShop/worm_can.tscn"),
-		"Texture": load("res://Assets/Sprites/Environment/TackleShop/Lures and Bait/WormCan.png")
+			
 		}
-	}
 }

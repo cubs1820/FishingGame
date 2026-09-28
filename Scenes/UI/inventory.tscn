@@ -4,6 +4,62 @@
 [ext_resource type="Theme" uid="uid://cvaqf8gshy32h" path="res://Assets/Themes/TackleboxTheme.res" id="2_osrsm"]
 [ext_resource type="Script" uid="uid://bw4ebq10cf64i" path="res://Scripts/UI/Lure_Grid.gd" id="3_osrsm"]
 [ext_resource type="Script" uid="uid://3smbjm5cggvb" path="res://Scripts/UI/Bait_Grid.gd" id="4_ic2qw"]
+[ext_resource type="Script" uid="uid://un68bkr2q3q5" path="res://Scripts/UI/item_des_panel.gd" id="5_yyv02"]
+[ext_resource type="Texture2D" uid="uid://5jken66nj46s" path="res://Assets/Sprites/Environment/TackleShop/ExitButton.png" id="6_14o23"]
+[ext_resource type="Script" uid="uid://bev3j0uqjep4g" path="res://Scripts/TackleShop/ShopExitButton.gd" id="7_d513x"]
+
+[sub_resource type="Animation" id="Animation_b4npy"]
+length = 0.46666667
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:offset")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, -600)]
+}
+
+[sub_resource type="Animation" id="Animation_hknlx"]
+resource_name = "TransIn"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:offset")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.53333336),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, -600), Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_xelk7"]
+resource_name = "TransOut"
+length = 0.46666667
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:offset")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.44),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, 600)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_2lqwa"]
+_data = {
+&"RESET": SubResource("Animation_b4npy"),
+&"TransIn": SubResource("Animation_hknlx"),
+&"TransOut": SubResource("Animation_xelk7")
+}
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_11mti"]
 
@@ -45,6 +101,11 @@ corner_radius_bottom_right = 10
 corner_radius_bottom_left = 10
 
 [node name="Inventory" type="CanvasLayer" unique_id=335124990]
+offset = Vector2(0, -600)
+transform = Transform2D(1, 0, 0, 1, 0, -600)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=80878242]
+libraries/ = SubResource("AnimationLibrary_2lqwa")
 
 [node name="Control" type="Control" parent="." unique_id=407086378]
 layout_mode = 3
@@ -125,13 +186,14 @@ offset_top = 193.64325
 offset_right = 607.33563
 offset_bottom = 335.82886
 theme_override_styles/panel = SubResource("StyleBoxFlat_2e846")
+script = ExtResource("5_yyv02")
 
 [node name="Item Name" type="Label" parent="Control/Panel" unique_id=1411595909]
 layout_mode = 0
-offset_left = 20.0
-offset_top = 15.0
-offset_right = 145.93582
-offset_bottom = 43.437103
+offset_left = 40.624466
+offset_top = 25.051746
+offset_right = 166.56027
+offset_bottom = 53.48885
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_styles/normal = SubResource("StyleBoxFlat_ic2qw")
 horizontal_alignment = 1
@@ -139,12 +201,24 @@ vertical_alignment = 1
 
 [node name="Description" type="Label" parent="Control/Panel" unique_id=35277046]
 layout_mode = 0
-offset_left = 2.0312228
-offset_top = 49.426434
-offset_right = 269.47556
-offset_bottom = 117.133865
+offset_left = 20.31223
+offset_top = 56.874252
+offset_right = 287.75656
+offset_bottom = 124.58168
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_styles/normal = SubResource("StyleBoxFlat_yyv02")
 horizontal_alignment = 1
 
+[node name="Button" type="Button" parent="Control" unique_id=1719938836]
+layout_mode = 0
+offset_left = 579.57556
+offset_top = 10.833187
+offset_right = 602.57556
+offset_bottom = 31.833187
+scale = Vector2(1.8843029, 2.2961605)
+icon = ExtResource("6_14o23")
+icon_alignment = 1
+script = ExtResource("7_d513x")
+
+[connection signal="animation_finished" from="AnimationPlayer" to="Control/Button" method="_on_animation_player_animation_finished"]
 [connection signal="tab_changed" from="Control/TabContainer" to="Control/TabContainer/Lures" method="_on_tab_container_tab_changed"]

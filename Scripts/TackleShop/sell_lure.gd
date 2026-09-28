@@ -19,7 +19,7 @@ var scene
 var texture
 
 func _ready() -> void:
-	item_data = AllItems.get_lure_data("Lure", "Green Rooster Tail")
+	item_data = AllItems.get_lure_data("Lure", 1)
 	category = item_data[0]
 	item = item_data[1]
 	price = item_data[2]
@@ -53,7 +53,7 @@ func _input(event: InputEvent) -> void:
 			#if category == "Bait":
 			PlayerStats.lure_inventory[0][0].append(color)
 			
-			print(PlayerStats.master_inventory)
+			#print(PlayerStats.master_inventory)
 			self.queue_free()
 		elif event.pressed && hovering:
 			var tween = get_tree().create_tween()

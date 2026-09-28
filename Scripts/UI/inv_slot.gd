@@ -19,15 +19,26 @@ func _process(delta: float) -> void:
 	
 	if has_item == false:
 		get_node("Sprite2D").hide()
+		get_node("Glow").hide()
 	
 	if item_hovered == true:
 		get_node("Sprite2D").scale = Vector2(sprite_scale.x * 1.2, sprite_scale.y * 1.2)
 	if item_hovered == false:
 		get_node("Sprite2D").scale = Vector2(sprite_scale.x * 1.0, sprite_scale.y * 1.0)
+	
+	if has_item == true && item_hovered == true:
+		get_node("Glow").show()
+	
+	if has_item == true && item_hovered == false:
+		get_node("Glow").hide()
 
 func _on_mouse_entered() -> void:
 	item_hovered = true
+	InventoryGlobal.item_info.emit(item_name)
+	InventoryGlobal.item_description.emit(item_description)
 
 
 func _on_mouse_exited() -> void:
 	item_hovered = false
+	InventoryGlobal.item_info.emit("")
+	InventoryGlobal.item_description.emit("")

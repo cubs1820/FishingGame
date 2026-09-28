@@ -10,7 +10,6 @@ func _ready() -> void:
 	for i in num_slots:
 		var item = inv_slot.instantiate()
 		add_child(item)
-	
 	fill_inventory()
 
 func fill_inventory():

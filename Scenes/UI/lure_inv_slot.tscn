@@ -2,11 +2,29 @@
 
 [ext_resource type="Script" uid="uid://bnc0wc0bguvc0" path="res://Scripts/UI/inv_slot.gd" id="1_f0d6n"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_f0d6n"]
+bg_color = Color(0.85882354, 0.85882354, 0.85882354, 0.48235294)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
 [node name="Panel" type="Panel" unique_id=55529450]
 custom_minimum_size = Vector2(90, 155)
 offset_right = 40.0
 offset_bottom = 40.0
 script = ExtResource("1_f0d6n")
+
+[node name="Glow" type="Panel" parent="." unique_id=198563925]
+layout_mode = 0
+offset_left = 27.0
+offset_top = 58.0
+offset_right = 67.0
+offset_bottom = 98.0
+scale = Vector2(1.5099899, 3.29548)
+pivot_offset = Vector2(19.998184, 19.93304)
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_f0d6n")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=954180899]
 position = Vector2(30.999996, 78)
