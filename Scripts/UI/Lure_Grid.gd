@@ -19,7 +19,13 @@ func fill_inventory():
 		get_child(i).item_cost = 0
 		get_child(i).has_item = false
 	
-	if not PlayerStats.dict_inventory["Lure"].is_empty():
+	if PlayerStats.dict_inventory["Lure"].is_empty():
+		for i in num_slots:
+			get_child(i).item_name = ""
+			get_child(i).item_description = ""
+			get_child(i).item_cost = 0
+			get_child(i).has_item = false
+	else:
 		for i in PlayerStats.dict_inventory["Lure"]:
 			get_child(i).item_name = PlayerStats.dict_inventory["Lure"][i]["Name"]
 			get_child(i).item_description = PlayerStats.dict_inventory["Lure"][i]["Description"]

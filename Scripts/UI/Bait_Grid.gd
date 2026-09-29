@@ -19,15 +19,22 @@ func fill_inventory():
 		get_child(i).item_cost = 0
 		get_child(i).item_count = 0
 		get_child(i).has_item = false
-	
-	for i in PlayerStats.dict_inventory["Bait"]:
-		get_child(i).item_name = PlayerStats.dict_inventory["Bait"][i]["Name"]
-		get_child(i).item_description = PlayerStats.dict_inventory["Bait"][i]["Description"]
-		get_child(i).item_cost = PlayerStats.dict_inventory["Bait"][i]["Cost"]
-		get_child(i).get_node("Sprite2D").texture = PlayerStats.dict_inventory["Bait"][i]["Texture"]
-		get_child(i).get_node("Sprite2D").offset = Vector2(0, 0)
-		get_child(i).item_count = PlayerStats.dict_inventory["Bait"][i]["Amount"]
-		get_child(i).has_item = true
+	if PlayerStats.dict_inventory["Bait"].is_empty():
+		for i in num_slots:
+			get_child(i).item_name = ""
+			get_child(i).item_description = ""
+			get_child(i).item_cost = 0
+			get_child(i).item_count = 0
+			get_child(i).has_item = false
+	else:
+		for i in PlayerStats.dict_inventory["Bait"]:
+			get_child(i).item_name = PlayerStats.dict_inventory["Bait"][i]["Name"]
+			get_child(i).item_description = PlayerStats.dict_inventory["Bait"][i]["Description"]
+			get_child(i).item_cost = PlayerStats.dict_inventory["Bait"][i]["Cost"]
+			get_child(i).get_node("Sprite2D").texture = PlayerStats.dict_inventory["Bait"][i]["Texture"]
+			get_child(i).get_node("Sprite2D").offset = Vector2(0, 0)
+			get_child(i).item_count = PlayerStats.dict_inventory["Bait"][i]["Amount"]
+			get_child(i).has_item = true
 		
 		#item_name.text = get_child(i).item_name
 		#description.text = get_child(i).item_description

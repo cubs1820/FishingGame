@@ -166,17 +166,17 @@ theme_override_constants/outline_size = 3
 theme_override_styles/panel = SubResource("StyleBoxEmpty_qeuat")
 current_tab = 0
 
-[node name="Lures" type="GridContainer" parent="Control/TabContainer" unique_id=1334755457]
-layout_mode = 2
-columns = 6
-script = ExtResource("3_osrsm")
-metadata/_tab_index = 0
-
 [node name="Bait" type="GridContainer" parent="Control/TabContainer" unique_id=895863440]
-visible = false
 layout_mode = 2
 columns = 6
 script = ExtResource("4_ic2qw")
+metadata/_tab_index = 0
+
+[node name="Lures" type="GridContainer" parent="Control/TabContainer" unique_id=1334755457]
+visible = false
+layout_mode = 2
+columns = 6
+script = ExtResource("3_osrsm")
 metadata/_tab_index = 1
 
 [node name="Panel" type="Panel" parent="Control" unique_id=1523000112]

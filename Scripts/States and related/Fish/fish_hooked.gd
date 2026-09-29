@@ -51,11 +51,7 @@ func handle_input(_event : InputEvent):
 
 func reinstantiate_minigame(_game_result):
 	
-	pass#if game_result == "Tie":
-		#main.remove_child(topdeck)
-		#topdeck.queue_free()
-		
-		#main.add_child(topdeck)
+	pass
 
 func on_fish_caught(value) -> void:
 	#print(value)

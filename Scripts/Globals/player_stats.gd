@@ -19,15 +19,24 @@ var master_inventory : Array[Array] = [lure_inventory, bait_inventory, fish_inve
 
 var dict_inventory = {
 	"Lure": {
-		0: {
-		
-		},
-		1: {
-		
-		},
+		#0: {
+		#
+		#},
+		#1: {
+		#
+		#},
 	},
 	"Bait": {
-			
+			0: {
+				"Uses": 3,
+				"Cost": 5,
+				"Amount": 1,
+				"Type": "Bait",
+				"Name": "Can of Worms",
+				"Description": "Gathered this morning, 3 per can",
+				"Scene": load("res://Scenes/TackleShop/worm_can.tscn"),
+				"Texture": load("res://Assets/Sprites/Environment/TackleShop/Lures and Bait/WormCan.png"),
+			},
 		}
 }
 
