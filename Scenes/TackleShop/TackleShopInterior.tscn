@@ -2,8 +2,8 @@
 
 [ext_resource type="Script" uid="uid://duf81hvagktu2" path="res://Scripts/TackleShop/tackle_shop_interior.gd" id="1_l8ngy"]
 [ext_resource type="Texture2D" uid="uid://dcs1r52a4ucox" path="res://Assets/Sprites/Environment/TackleShop/TackleShopInterior.png" id="1_sjmnu"]
-[ext_resource type="PackedScene" uid="uid://bcho7gdq7mv6w" path="res://Scenes/TackleShop/lure.tscn" id="2_l8ngy"]
-[ext_resource type="PackedScene" uid="uid://cshj6ck0umhn5" path="res://Scenes/TackleShop/lure2.tscn" id="3_3pney"]
+[ext_resource type="PackedScene" path="res://Scenes/TackleShop/lure.tscn" id="2_l8ngy"]
+[ext_resource type="PackedScene" uid="uid://cshj6ck0umhn5" path="res://Scenes/TackleShop/WhiteRooster.tscn" id="3_3pney"]
 
 [node name="TackleShop" type="Control" unique_id=1479120423 node_paths=PackedStringArray("Hbox_container")]
 layout_mode = 3

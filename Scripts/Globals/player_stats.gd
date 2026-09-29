@@ -20,23 +20,27 @@ var master_inventory : Array[Array] = [lure_inventory, bait_inventory, fish_inve
 var dict_inventory = {
 	"Lure": {
 		0: {
-		"Cost": 25,
-		"Type": "Lure",
-		"Name": "White Rooster Tail",
-		"Description": "Good for almost any small fish",
-		"Scene": load("res://Scenes/TackleShop/lure2.tscn"),
-		"Texture": load("res://Assets/Sprites/Environment/TackleShop/Lures and Bait/RoosterTail_WhiteV2.png")
+		
 		},
 		1: {
-		"Cost": 25,
-		"Type": "Lure",
-		"Name": "White Rooster Tail",
-		"Description": "Good for almost any small fish",
-		"Scene": load("res://Scenes/TackleShop/lure2.tscn"),
-		"Texture": load("res://Assets/Sprites/Environment/TackleShop/Lures and Bait/RoosterTail_WhiteV2.png")
+		
 		},
 	},
 	"Bait": {
 			
 		}
 }
+
+#"Cost": 25,
+		#"Type": "Lure",
+		#"Name": "White Rooster Tail",
+		#"Description": "Good for almost any small fish",
+		#"Scene": load("res://Scenes/TackleShop/lure2.tscn"),
+		#"Texture": load("res://Assets/Sprites/Environment/TackleShop/Lures and Bait/RoosterTail_WhiteV2.png")
+		
+		#"Cost": 25,
+		#"Type": "Lure",
+		#"Name": "Green Rooster Tail",
+		#"Description": "Good for almost any small fish",
+		#"Scene": load("res://Scenes/TackleShop/lure2.tscn"),
+		#"Texture": load("res://Assets/Sprites/Environment/TackleShop/Lures and Bait/RoosterTail_Green.png")

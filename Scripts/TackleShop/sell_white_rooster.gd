@@ -1,7 +1,5 @@
 extends Control
 
-class_name sell_lure
-
 @export var lure : TextureRect
 @onready var label: Label = $TextureRect/Label
 
@@ -19,7 +17,7 @@ var scene
 var texture
 
 func _ready() -> void:
-	item_data = AllItems.get_lure_data("Lure", 1)
+	item_data = AllItems.get_lure_data("Lure", 0)
 	category = item_data[0]
 	item = item_data[1]
 	price = item_data[2]
@@ -41,28 +39,32 @@ func _process(_delta):
 
 func is_mouse_over_lure() -> bool:
 	var mouse_pos = get_global_mouse_position()
-	#var sprite_rect = Rect2(lure.global_position, lure.texture.get_size())
 	var sprite_rect: Rect2 = lure.get_global_transform() * lure.get_rect()
 	
 	return sprite_rect.has_point(mouse_pos)
 
 func _input(event: InputEvent) -> void:
 	if event is InputEventMouseButton && event.button_index == MOUSE_BUTTON_LEFT:
-		if event.pressed && hovering && flush(PlayerStats.cash_money):
-			PlayerStats.cash_money -= price
-			#if category == "Bait":
-			PlayerStats.lure_inventory[0][0].append(color)
+		if event.pressed && hovering && flush(PlayerStats.cash_money) && ShopGlobal.white_rooster == false:
+			if PlayerStats.dict_inventory[category][0].is_empty():
+					PlayerStats.cash_money -= price
+					PlayerStats.dict_inventory[category][0] = AllItems.all_items["Lure"][0]
+					self.queue_free()
+			else:
+				print("You already own this")
+				shake()
 			
-			#print(PlayerStats.master_inventory)
-			self.queue_free()
 		elif event.pressed && hovering:
-			var tween = get_tree().create_tween()
-			tween.tween_property(lure,"rotation_degrees", -15, 0.1)
-			tween.tween_property(lure,"rotation_degrees", 30, 0.1)
-			tween.tween_property(lure,"rotation_degrees", -30, 0.1)
-			tween.tween_property(lure,"rotation_degrees", 15, 0.1)
-			tween.tween_property(lure,"rotation_degrees", -1, 0.1)
+			shake()
 
 func flush(player_cash : int) -> bool:
 	if player_cash >= price: return true
 	else: return false
+
+func shake() -> void:
+	var tween = get_tree().create_tween()
+	tween.tween_property(lure,"rotation_degrees", -15, 0.1)
+	tween.tween_property(lure,"rotation_degrees", 30, 0.1)
+	tween.tween_property(lure,"rotation_degrees", -30, 0.1)
+	tween.tween_property(lure,"rotation_degrees", 15, 0.1)
+	tween.tween_property(lure,"rotation_degrees", -1, 0.1)

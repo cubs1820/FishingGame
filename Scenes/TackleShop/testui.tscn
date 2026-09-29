@@ -1,8 +1,6 @@
 [gd_scene format=3 uid="uid://2yabj3cg3jjk"]
 
 [ext_resource type="Script" uid="uid://duf81hvagktu2" path="res://Scripts/TackleShop/tackle_shop_interior.gd" id="1_rugda"]
-[ext_resource type="PackedScene" uid="uid://cshj6ck0umhn5" path="res://Scenes/TackleShop/lure2.tscn" id="2_b4npy"]
-[ext_resource type="PackedScene" uid="uid://drgbx8hpingpj" path="res://Scenes/TackleShop/worm_can.tscn" id="2_hknlx"]
 [ext_resource type="Theme" uid="uid://ddb2sunsxx6wp" path="res://Assets/Themes/new_theme.tres" id="3_hknlx"]
 [ext_resource type="Texture2D" uid="uid://te6d8jiwif3y" path="res://Assets/Sprites/Environment/TackleShop/test_shop.png" id="4_xelk7"]
 [ext_resource type="Texture2D" uid="uid://5jken66nj46s" path="res://Assets/Sprites/Environment/TackleShop/ExitButton.png" id="5_u7m80"]
@@ -90,8 +88,6 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_rugda")
-bait = ExtResource("2_hknlx")
-lure2 = ExtResource("2_b4npy")
 lure_container = NodePath("Control/HBoxContainer")
 bait_container = NodePath("Control2/HBoxContainer")
 

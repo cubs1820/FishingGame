@@ -9,21 +9,24 @@ extends Control
 
 var max_items_per_row : int = 3
 
-var this_shop_lure_inventory : Array = [0,0,0]
+var this_shop_lure_inventory : Array = [1,1,1]
 var this_shop_bait_inventory : Array = [1, 1, 1]
 
 
 func _ready() -> void:
 	animation_player.play("TransIn")
 	
-	for y in range(max_items_per_row): #0
-		for i in range(ShopGlobal.shop_items.size() - 1):
-			if this_shop_lure_inventory[y] == 0:
-				var lure_scene = ShopGlobal.shop_items[this_shop_lure_inventory[y]]["Scene"]
+	for y in range(max_items_per_row): 
+		match this_shop_lure_inventory[y]:
+			0:
+				var lure_scene = ShopGlobal.shop_items[0][0]["Scene"]
 				lure_container.add_child(lure_scene.instantiate())
-			if this_shop_bait_inventory[y] == 1:
-				var bait_scene = ShopGlobal.shop_items[this_shop_bait_inventory[y]]["Scene"]
-				bait_container.add_child(bait_scene.instantiate())
+			1:
+				var lure_scene = ShopGlobal.shop_items[0][1]["Scene"]
+				lure_container.add_child(lure_scene.instantiate())
+		if this_shop_bait_inventory[y] == 1:
+			var bait_scene = ShopGlobal.shop_items[this_shop_bait_inventory[y]]["Scene"]
+			bait_container.add_child(bait_scene.instantiate())
 
 func _process(delta: float) -> void:
 	player_money.text = "Bazingas: " + str(PlayerStats.cash_money)

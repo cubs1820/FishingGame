@@ -1,12 +1,26 @@
 extends Node
 
+var white_rooster : bool = false
+var green_rooster : bool = false
 
 var shop_items = {
 	0: {
-		"Name": "White Rooster tail",
-		"Type": "Lure",
-		"Scene": load("res://Scenes/TackleShop/lure2.tscn"),
-		"Cost": 25,
+		0: {
+			"Cost": 25,
+			"Type": "Lure",
+			"Name": "White Rooster Tail",
+			"Description": "Good for almost any small fish",
+			"Scene": load("res://Scenes/TackleShop/WhiteRooster.tscn"),
+			"Texture": load("res://Assets/Sprites/Environment/TackleShop/Lures and Bait/RoosterTail_WhiteV2.png")
+		},
+		1: {
+			"Cost": 25,
+			"Type": "Lure",
+			"Name": "Green Rooster Tail",
+			"Description": "Good for almost any small fish",
+			"Scene": load("res://Scenes/TackleShop/GreenRooster.tscn"),
+			"Texture": load("res://Assets/Sprites/Environment/TackleShop/Lures and Bait/RoosterTail_Green.png")
+		}
 	},
 	1: {
 		"Name": "Can of Worms",
