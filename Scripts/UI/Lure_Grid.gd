@@ -34,12 +34,3 @@ func fill_inventory():
 
 func _process(delta: float) -> void:
 	pass
-
-#for i in PlayerStats.dict_inventory["Lure"].size():
-				#if empty_slots.has(key):
-					#get_child(i).item_name = PlayerStats.dict_inventory["Lure"][key]["Name"]
-					#get_child(i).item_description = PlayerStats.dict_inventory["Lure"][key]["Description"]
-					#get_child(i).item_cost = PlayerStats.dict_inventory["Lure"][key]["Cost"]
-					#get_child(i).get_node("Sprite2D").texture = PlayerStats.dict_inventory["Lure"][key]["Texture"]
-					#get_child(i).has_item = true
-					#get_child(i).slot_filled = true

@@ -49,17 +49,3 @@ var dict_inventory = {
 			},
 		}
 }
-
-#"Cost": 25,
-		#"Type": "Lure",
-		#"Name": "White Rooster Tail",
-		#"Description": "Good for almost any small fish",
-		#"Scene": load("res://Scenes/TackleShop/WhiteRooster.tscn"),
-		#"Texture": load("res://Assets/Sprites/Environment/TackleShop/Lures and Bait/RoosterTail_WhiteV2.png")
-		
-		#"Cost": 25,
-		#"Type": "Lure",
-		#"Name": "Green Rooster Tail",
-		#"Description": "Good for almost any small fish",
-		#"Scene": load("res://Scenes/TackleShop/GreenRooster.tscn"),
-		#"Texture": load("res://Assets/Sprites/Environment/TackleShop/Lures and Bait/RoosterTail_Green.png")
