@@ -7,6 +7,7 @@ var item_cost = 0
 var has_item = false
 var item_hovered = false
 var sprite_scale : Vector2 
+var slot_filled : bool = false
 
 func _ready() -> void:
 	sprite_scale = get_node("Sprite2D").scale

@@ -19,18 +19,22 @@ var master_inventory : Array[Array] = [lure_inventory, bait_inventory, fish_inve
 
 var dict_inventory = {
 	"Lure": {
-		"White Rooster Tail": {
-			
-		},
-		"Green Rooster Tail": {
-		"Cost": 25,
-		"Type": "Lure",
-		"Name": "Green Rooster Tail",
-		"Description": "Good for almost any small fish",
-		"Scene": load("res://Scenes/TackleShop/GreenRooster.tscn"),
-		"Texture": load("res://Assets/Sprites/Environment/TackleShop/Lures and Bait/RoosterTail_Green.png")
-
-		},
+		#"White Rooster Tail": {
+			#"Cost": 25,
+			#"Type": "Lure",
+			#"Name": "White Rooster Tail",
+			#"Description": "Good for almost any small fish",
+			#"Scene": load("res://Scenes/TackleShop/WhiteRooster.tscn"),
+			#"Texture": load("res://Assets/Sprites/Environment/TackleShop/Lures and Bait/RoosterTail_WhiteV2.png")
+		#},
+		#"Green Rooster Tail": {
+			#"Cost": 25,
+			#"Type": "Lure",
+			#"Name": "Green Rooster Tail",
+			#"Description": "Good for almost any small fish",
+			#"Scene": load("res://Scenes/TackleShop/GreenRooster.tscn"),
+			#"Texture": load("res://Assets/Sprites/Environment/TackleShop/Lures and Bait/RoosterTail_Green.png")
+		#},
 	},
 	"Bait": {
 			"Can of Worms": {
