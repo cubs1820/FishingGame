@@ -9,7 +9,7 @@ extends Control
 
 var max_items_per_row : int = 3
 
-var this_shop_lure_inventory : Array = [1,1,1]
+var this_shop_lure_inventory : Array = [1,0,1]
 var this_shop_bait_inventory : Array = [1, 1, 1]
 
 

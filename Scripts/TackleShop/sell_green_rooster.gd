@@ -48,9 +48,10 @@ func is_mouse_over_lure() -> bool:
 func _input(event: InputEvent) -> void:
 	if event is InputEventMouseButton && event.button_index == MOUSE_BUTTON_LEFT:
 		if event.pressed && hovering && flush(PlayerStats.cash_money) && ShopGlobal.white_rooster == false:
-			if PlayerStats.dict_inventory[category][0].is_empty():
+			if PlayerStats.dict_inventory[category]["Green Rooster Tail"].is_empty():
 					PlayerStats.cash_money -= price
-					PlayerStats.dict_inventory[category][0] = AllItems.all_items["Lure"][0]
+					PlayerStats.dict_inventory[category]["Green Rooster Tail"] = AllItems.all_items["Lure"][1]
+					print(PlayerStats.dict_inventory[category]["Green Rooster Tail"])
 					self.queue_free()
 			else:
 				print("You already own this")

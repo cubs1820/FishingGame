@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://hb2448u68q78"]
 
-[ext_resource type="Script" uid="uid://b5x6ovfw56jtv" path="res://Scripts/TackleShop/sell_white_rooster.gd" id="1_d1goa"]
+[ext_resource type="Script" uid="uid://cr47bcpdto56f" path="res://Scripts/TackleShop/sell_green_rooster.gd" id="1_d1goa"]
 [ext_resource type="Texture2D" uid="uid://bkfkfb4syxx4e" path="res://Assets/Sprites/Environment/TackleShop/Lures and Bait/RoosterTail_Green.png" id="2_d1goa"]
 [ext_resource type="Texture2D" uid="uid://bnj7tjusnsp4r" path="res://Assets/Sprites/Environment/TackleShop/FishCoin.png" id="3_3vxs6"]
 

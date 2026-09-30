@@ -19,15 +19,21 @@ var master_inventory : Array[Array] = [lure_inventory, bait_inventory, fish_inve
 
 var dict_inventory = {
 	"Lure": {
-		#0: {
-		#
-		#},
-		#1: {
-		#
-		#},
+		"White Rooster Tail": {
+			
+		},
+		"Green Rooster Tail": {
+		"Cost": 25,
+		"Type": "Lure",
+		"Name": "Green Rooster Tail",
+		"Description": "Good for almost any small fish",
+		"Scene": load("res://Scenes/TackleShop/GreenRooster.tscn"),
+		"Texture": load("res://Assets/Sprites/Environment/TackleShop/Lures and Bait/RoosterTail_Green.png")
+
+		},
 	},
 	"Bait": {
-			0: {
+			"Can of Worms": {
 				"Uses": 3,
 				"Cost": 5,
 				"Amount": 1,
@@ -44,12 +50,12 @@ var dict_inventory = {
 		#"Type": "Lure",
 		#"Name": "White Rooster Tail",
 		#"Description": "Good for almost any small fish",
-		#"Scene": load("res://Scenes/TackleShop/lure2.tscn"),
+		#"Scene": load("res://Scenes/TackleShop/WhiteRooster.tscn"),
 		#"Texture": load("res://Assets/Sprites/Environment/TackleShop/Lures and Bait/RoosterTail_WhiteV2.png")
 		
 		#"Cost": 25,
 		#"Type": "Lure",
 		#"Name": "Green Rooster Tail",
 		#"Description": "Good for almost any small fish",
-		#"Scene": load("res://Scenes/TackleShop/lure2.tscn"),
+		#"Scene": load("res://Scenes/TackleShop/GreenRooster.tscn"),
 		#"Texture": load("res://Assets/Sprites/Environment/TackleShop/Lures and Bait/RoosterTail_Green.png")
