@@ -1,12 +1,8 @@
 [gd_scene format=3 uid="uid://clwkoiqsjaqu6"]
 
 [ext_resource type="Script" uid="uid://mo2fapoqwj0m" path="res://Scripts/Fish Stuff/Size Curves/Fish_Size_Curves.gd" id="1_2rlkm"]
-
-[sub_resource type="Curve" id="Curve_s1cip"]
-_limits = [0.0, 24.0, 0.0, 31.0]
-_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(15.638392, 8.629215), 0.0, 0.0, 0, 0, Vector2(31, 24), 0.0, 0.0, 0, 0]
-point_count = 3
+[ext_resource type="Curve" uid="uid://bjpf5nmffouvp" path="res://Scripts/Fish Stuff/Size Curves/SouthernPuffer.tres" id="2_0gbd5"]
 
 [node name="Curve" type="Node2D" unique_id=607148600]
 script = ExtResource("1_2rlkm")
-curve = SubResource("Curve_s1cip")
+curve = ExtResource("2_0gbd5")
