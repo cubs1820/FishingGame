@@ -15,8 +15,6 @@ var fish_caught : bool = false
 
 func send_fish_data(_size):
 	var data = randomize_length_weight(size)
-	#print("emitting fish info")
-	#FishSignals.fish_info.emit(data)
 	return data
 
 func randomize_length_weight(_size) -> Array:
@@ -55,3 +53,9 @@ func randomize_length_weight(_size) -> Array:
 	fish_sizes.append(snappedf(length, .01))
 	fish_sizes.append(category)
 	return fish_sizes
+
+var fish_list : Dictionary = {
+	"Bluefin Trevally": {
+		
+	}
+}

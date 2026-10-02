@@ -1,0 +1,67 @@
+[gd_scene format=3 uid="uid://b7fg84x3bleq6"]
+
+[ext_resource type="Script" uid="uid://ewfa6c81baah" path="res://Scripts/Fish Stuff/small_medium_fish.gd" id="1_0jgm4"]
+[ext_resource type="Texture2D" uid="uid://dc408o7ohnruo" path="res://Assets/Sprites/Fish/Exclamation mark.png" id="2_7e70o"]
+[ext_resource type="Script" uid="uid://dpqq6bfiuio4v" path="res://Scripts/States and related/Fish/FishStateMachine.gd" id="3_sqcyi"]
+[ext_resource type="Script" uid="uid://d04xen3gs2rqw" path="res://Scripts/States and related/Fish/FishIdle.gd" id="4_j71b8"]
+[ext_resource type="Script" uid="uid://d02vawrfqkwhb" path="res://Scripts/States and related/Fish/FishFollow.gd" id="5_phn1f"]
+[ext_resource type="Script" uid="uid://bw3xelabdjbls" path="res://Scripts/States and related/Fish/fish_hesitate.gd" id="6_ihaij"]
+[ext_resource type="Script" uid="uid://bhgekgrwkg7k8" path="res://Scripts/States and related/Fish/fish_hooked.gd" id="7_clbc5"]
+[ext_resource type="Script" uid="uid://dhrf7fkmcqhim" path="res://Scripts/States and related/Fish/fish_reeling_in.gd" id="8_sqn3l"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_6yguy"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_xwij2"]
+radius = 34.0147
+
+[node name="Small_Medium Fish" type="CharacterBody2D" unique_id=516525818]
+script = ExtResource("1_0jgm4")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1287280453]
+z_index = 1
+
+[node name="Exclamation" type="Sprite2D" parent="." unique_id=754449042]
+visible = false
+position = Vector2(0, -23)
+texture = ExtResource("2_7e70o")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=448866322]
+shape = SubResource("CircleShape2D_6yguy")
+
+[node name="Follow Zone" type="Area2D" parent="." unique_id=1827972140]
+collision_layer = 4
+collision_mask = 8
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Follow Zone" unique_id=1167355512]
+shape = SubResource("CircleShape2D_xwij2")
+
+[node name="FishStateMachine" type="Node" parent="." unique_id=1722061938 node_paths=PackedStringArray("initial_state")]
+script = ExtResource("3_sqcyi")
+initial_state = NodePath("FishIdle")
+metadata/_custom_type_script = "uid://dpqq6bfiuio4v"
+
+[node name="FishIdle" type="Node" parent="FishStateMachine" unique_id=1511624777]
+script = ExtResource("4_j71b8")
+metadata/_custom_type_script = "uid://d04xen3gs2rqw"
+
+[node name="FishFollow" type="Node" parent="FishStateMachine" unique_id=1858327724]
+script = ExtResource("5_phn1f")
+metadata/_custom_type_script = "uid://d02vawrfqkwhb"
+
+[node name="FishHesitate" type="Node" parent="FishStateMachine" unique_id=1826209912]
+script = ExtResource("6_ihaij")
+metadata/_custom_type_script = "uid://bw3xelabdjbls"
+
+[node name="FishHooked" type="Node" parent="FishStateMachine" unique_id=1809269485]
+script = ExtResource("7_clbc5")
+metadata/_custom_type_script = "uid://bhgekgrwkg7k8"
+
+[node name="FishReelingIn" type="Node" parent="FishStateMachine" unique_id=1374681155]
+script = ExtResource("8_sqn3l")
+metadata/_custom_type_script = "uid://dhrf7fkmcqhim"
+
+[connection signal="body_entered" from="Follow Zone" to="FishStateMachine/FishIdle" method="_on_follow_zone_body_entered"]
+[connection signal="body_entered" from="Follow Zone" to="FishStateMachine/FishFollow" method="_on_follow_zone_body_entered"]
+[connection signal="body_entered" from="Follow Zone" to="FishStateMachine/FishHesitate" method="_on_follow_zone_body_entered"]
+[connection signal="body_exited" from="Follow Zone" to="FishStateMachine/FishFollow" method="_on_follow_zone_body_exited"]
+[connection signal="body_exited" from="Follow Zone" to="FishStateMachine/FishHesitate" method="_on_follow_zone_body_exited"]
