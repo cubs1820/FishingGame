@@ -8,11 +8,11 @@ func _ready() -> void:
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	pass
 
-func get_item_name(name):
-	get_node("Item Name").text = name
+func get_item_name(_name):
+	get_node("Item Name").text = _name
 
 func get_item_des(des):
 	get_node("Description").text = des

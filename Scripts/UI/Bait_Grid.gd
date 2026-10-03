@@ -47,7 +47,3 @@ func fill_inventory():
 		
 		#item_name.text = get_child(i).item_name
 		#description.text = get_child(i).item_description
-
-
-func _process(delta: float) -> void:
-	pass

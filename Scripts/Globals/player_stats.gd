@@ -47,5 +47,12 @@ var dict_inventory = {
 				"Scene": load("res://Scenes/TackleShop/worm_can.tscn"),
 				"Texture": load("res://Assets/Sprites/Environment/TackleShop/Lures and Bait/WormCan.png"),
 			},
-		}
+		},
+	"Fish": {
+		0: {
+			"Species": "blah",
+			"Length": 1,
+			"Weight": 1,
+		},
+	}
 }

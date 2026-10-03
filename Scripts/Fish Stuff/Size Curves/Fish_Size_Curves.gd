@@ -1,7 +1,6 @@
-@tool
-extends Node2D
+extends Resource
 
-@export var curve : Curve
+static var curve : Curve
 
 
 # Called when the node enters the scene tree for the first time.
@@ -13,6 +12,11 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	pass
 
-func get_weight(length : float) -> float:
-	var curve_sample = curve.sample(length)
-	return curve_sample
+static func get_weight() -> Array:
+	var rand_length : float = snappedf(randf_range(curve.min_domain, curve.max_domain), 0.01)
+	var weight_based_on_length = snappedf(curve.sample(rand_length), 0.01)
+	var size : Array = [rand_length, weight_based_on_length]
+	return size
+
+static func set_curve(path) -> void:
+	curve = path

@@ -28,7 +28,7 @@ func _ready() -> void:
 			var bait_scene = ShopGlobal.shop_items[this_shop_bait_inventory[y]]["Scene"]
 			bait_container.add_child(bait_scene.instantiate())
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	player_money.text = "Bazingas: " + str(PlayerStats.cash_money)
 
 func _on_animation_player_animation_started(anim_name: StringName) -> void:

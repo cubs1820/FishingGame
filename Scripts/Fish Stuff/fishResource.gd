@@ -11,6 +11,7 @@ class_name FishResource
 @export_enum("BlackJack", "Texas Hold'em", "Slots", "Platformer", "War") var minigame : int = 4
 
 var fish_caught : bool = false
+var fish_type_array : Array = ["Bluefin Trevally", "Schoolmaster Snapper", "Lionfish"]
 
 
 func send_fish_data(_size):
@@ -55,7 +56,19 @@ func randomize_length_weight(_size) -> Array:
 	return fish_sizes
 
 var fish_list : Dictionary = {
-	"Bluefin Trevally": {
-		
+	"BluefinTrevally": {
+		"Texture": load("res://Assets/Sprites/Fish/test_fish1.png")
+	},
+	"SchoolmasterSnapper": {
+		"Texture": load("res://Assets/Sprites/Fish/test_fish2.png")
+	},
+	"Lionfish": {
+		"Texture": load("res://Assets/Sprites/Fish/test_fish3.png")
 	}
 }
+
+func pick_fish() -> String:
+	var dict_size : int = fish_list.size()
+	var random_key = fish_list.keys()[randi() % dict_size]
+	#var random_fish = fish_list[random_key]
+	return random_key

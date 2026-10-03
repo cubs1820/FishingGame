@@ -30,7 +30,3 @@ func fill_inventory():
 		get_child(i).has_item = true
 		get_child(i).slot_filled = true
 		i += 1
-
-
-func _process(delta: float) -> void:
-	pass

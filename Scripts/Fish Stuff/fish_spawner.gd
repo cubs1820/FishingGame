@@ -19,7 +19,7 @@ var fish_count : int
 func spawn_fish() -> void:
 	var spawned : bool = false
 	while not spawned:
-		fish = Global.temp_fish.instantiate()
+		fish = Global.rand_fish_test.instantiate()
 		fish.global_position = random_pos_in_shape(collision_shape_2d.shape)
 		var cell = tile_map_layer.local_to_map(fish.global_position)
 		var cell_data = tile_map_layer.get_cell_tile_data(cell)

@@ -14,7 +14,7 @@ func _ready() -> void:
 
 
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	if has_item == true:
 		get_node("Sprite2D").show()
 	

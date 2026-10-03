@@ -24,6 +24,8 @@ var state_machine = preload("res://Scenes/state_machine.tscn").instantiate()
 
 var temp_fish = preload("res://Scenes/Fish Scenes/fish.tscn")
 
+var rand_fish_test = preload("res://Scenes/Fish Scenes/small_medium_fish.tscn")
+
 var bobber_followable :  bool = true
 
 var all_water_tiles : Array = []
