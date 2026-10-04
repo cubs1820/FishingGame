@@ -43,6 +43,7 @@
 [ext_resource type="Texture2D" uid="uid://cfgyt5r4ftukv" path="res://Assets/Sprites/Progress Bars/Bubbles/Casting_bar_bubble_frames10.png" id="24_kqrg6"]
 [ext_resource type="PackedScene" uid="uid://ddllm45axuc3y" path="res://Scenes/Fish Scenes/fish_spawner.tscn" id="25_v2nl5"]
 [ext_resource type="PackedScene" uid="uid://8bsidxhjex5y" path="res://Scenes/TackleShop/shop_button.tscn" id="27_54nrm"]
+[ext_resource type="Script" uid="uid://1tko8ki8meih" path="res://Scripts/UI/minimap.gd" id="45_kqrg6"]
 [ext_resource type="PackedScene" uid="uid://tlibwop6fm6n" path="res://Scenes/TackleShop/shop_spawner.tscn" id="52_54nrm"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_cvnsp"]
@@ -296,6 +297,7 @@ metadata/_custom_type_script = "uid://defh5v31crehn"
 
 [node name="MoveState" type="Node" parent="Player/StateMachine" unique_id=83090813]
 script = ExtResource("5_kltya")
+max_speed = 800.0
 metadata/_custom_type_script = "uid://corg45eo7fw3"
 
 [node name="CastState" type="Node" parent="Player/StateMachine" unique_id=719756922]
@@ -322,7 +324,8 @@ script = ExtResource("24_jut3y")
 shape = SubResource("RectangleShape2D_v2nl5")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1593159247 groups=["Camera"]]
-zoom = Vector2(2.3, 2.3)
+zoom = Vector2(0.2, 0.2)
+limit_enabled = false
 limit_left = -18
 limit_top = 100
 limit_right = 10222
@@ -354,7 +357,8 @@ tile_set = SubResource("TileSet_hptm8")
 
 [node name="Left Edge" type="StaticBody2D" parent="." unique_id=657390062]
 visible = false
-collision_layer = 3
+collision_layer = 2
+collision_mask = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Left Edge" unique_id=250398043]
 position = Vector2(66.375, 2876.5)
@@ -363,7 +367,8 @@ shape = SubResource("RectangleShape2D_s8vy0")
 [node name="Top Edge" type="StaticBody2D" parent="." unique_id=861764881]
 visible = false
 position = Vector2(10240, 2)
-collision_layer = 3
+collision_layer = 2
+collision_mask = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Top Edge" unique_id=131254477]
 position = Vector2(-5120, 17)
@@ -372,7 +377,8 @@ shape = SubResource("RectangleShape2D_jut3y")
 [node name="Bot Edge" type="StaticBody2D" parent="." unique_id=307263099]
 visible = false
 position = Vector2(10243, 5761)
-collision_layer = 3
+collision_layer = 2
+collision_mask = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Bot Edge" unique_id=1107690471]
 position = Vector2(-5107.75, -165.75)
@@ -381,7 +387,8 @@ shape = SubResource("RectangleShape2D_jut3y")
 [node name="Right Edge" type="StaticBody2D" parent="." unique_id=2063758672]
 visible = false
 position = Vector2(10240, 2)
-collision_layer = 3
+collision_layer = 2
+collision_mask = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Right Edge" unique_id=502795724]
 position = Vector2(-147.25, 2882.25)
@@ -399,6 +406,26 @@ collision_mask = 0
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Player Spawn Area" unique_id=1467192813]
 position = Vector2(5079, 2805)
 shape = SubResource("RectangleShape2D_nwwfm")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1320198121]
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="CanvasLayer" unique_id=188410797]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -338.0
+offset_bottom = 338.0
+grow_horizontal = 0
+stretch = true
+
+[node name="SubViewport" type="SubViewport" parent="CanvasLayer/SubViewportContainer" unique_id=1163299167 node_paths=PackedStringArray("camera_node", "player_node")]
+size = Vector2i(338, 338)
+script = ExtResource("45_kqrg6")
+camera_node = NodePath("Camera2D")
+player_node = NodePath("../../../Player")
+
+[node name="Camera2D" type="Camera2D" parent="CanvasLayer/SubViewportContainer/SubViewport" unique_id=1946236787]
+zoom = Vector2(0.5, 0.5)
 
 [connection signal="body_entered" from="Player/StopReelZone" to="Player/StateMachine/ReelState" method="_on_stop_reel_zone_body_entered"]
 [connection signal="body_exited" from="Player/Fish Spawn Box" to="Player/Fish Spawn Box" method="_on_body_exited"]

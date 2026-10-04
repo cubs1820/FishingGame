@@ -15,11 +15,15 @@ class_name Main
 
 @onready var cast_bar: TextureProgressBar = $Camera2D/CastBar
 
-@export var mapw : int = 640
-@export var maph : int = 360
+@export var mapw : int = 600
+@export var maph : int = 600
+var mapw_20 = mapw + 20
+var maph_20 = maph + 20
 var _map_size
 
 var noise_map
+var outer_edge_map
+var outer_edge_layer = {}
 var altitude_noise_layer = {}
 
 @export var shop_button : Control
@@ -60,7 +64,9 @@ var inventory_scene = preload("res://Scenes/UI/inventory.tscn")
 
 func _ready() -> void:
 	shop_button.hide()
+	outer_edge_layer = generate_noisemap2()
 	altitude_noise_layer = generate_noisemap(seedd, freq, octave, lacunarity)
+	create_map_border(mapw_20, maph_20)
 	generate_biomes(mapw, maph)
 	coord_search()
 	get_spawn()
@@ -85,49 +91,69 @@ func _process(_delta):
 
 func generate_noisemap(noise_seed, frequency, oct, lac):
 	noise_map = FastNoiseLite.new()
+	outer_edge_map = FastNoiseLite.new()
 	noise_map.noise_type = FastNoiseLite.TYPE_PERLIN
 	noise_map.seed = noise_seed
 	noise_map.frequency = frequency
 	noise_map.fractal_octaves = oct
 	noise_map.fractal_lacunarity = lac
 	#noise_map.fractal_gain = g
-	
 	var grid = {}
 	for x in mapw:
 		for y in maph:
-			var val = abs(noise_map.get_noise_2d(x, y) * 2 - 1)
-			var trunc_val = snappedf(val, 0.01)
-			grid[Vector2(x, y)] = trunc_val
-	
+			if y > 20 && x > 20:
+				var val = abs(noise_map.get_noise_2d(x, y) * 2 - 1)
+				var trunc_val = snappedf(val, 0.01)
+				grid[Vector2(x, y)] = trunc_val
 	
 	return grid
+
+func generate_noisemap2():
+	outer_edge_map = FastNoiseLite.new()
+	var grid2 = {}
+	for x in mapw_20:
+		for y in maph_20:
+			var val = abs(outer_edge_map.get_noise_2d(x, y) * 2 - 1)
+			var trunc_val = snappedf(val, 0.01)
+			grid2[Vector2(x, y)] = trunc_val
+	#print(grid2)
+	return grid2
 
 func generate_biomes(width, height):
 	for x in width:
 		for y in height:
 			var pos = Vector2(x, y)
-			var alt = altitude_noise_layer[pos]
-			
-			if alt < 0.9: # Deep 
-				tile_map.set_cell(pos, 4, Vector2(0, 0), 0)
-				d_water.append(Vector2(x, y))
-				all_water.append(Vector2(x, y))
-			elif alt >= 0.9 && alt < 1.1: # Medium Depth
-				tile_map.set_cell(pos, 4, Vector2(0, 1), 0)
-				m_water.append(Vector2(x, y))
-				all_water.append(Vector2(x, y))
-			elif alt >= 1.1 && alt < 1.22: # Shallow 
-				tile_map.set_cell(pos, 4, Vector2(0, 2), 0)
-				s_water.append(Vector2(x, y))
-				all_water.append(Vector2(x, y))
-			elif alt >= 1.22 && alt < 1.25: # Sand
-				tile_map.set_cell(pos, 1, Vector2(0, 0), 0)
-				sand.append(Vector2(x, y))
-			else: # Land
-				tile_map.set_cell(pos, 3, Vector2(0,0), 0)
-				land.append(Vector2(x, y))
+			if x > 20 && y > 20:
+				var alt = altitude_noise_layer[pos]
+				if alt < 0.9: # Deep 
+					tile_map.set_cell(pos, 4, Vector2(0, 0), 0)
+					d_water.append(Vector2(x, y))
+					all_water.append(Vector2(x, y))
+				elif alt >= 0.9 && alt < 1.1: # Medium Depth
+					tile_map.set_cell(pos, 4, Vector2(0, 1), 0)
+					m_water.append(Vector2(x, y))
+					all_water.append(Vector2(x, y))
+				elif alt >= 1.1 && alt < 1.22: # Shallow 
+					tile_map.set_cell(pos, 4, Vector2(0, 2), 0)
+					s_water.append(Vector2(x, y))
+					all_water.append(Vector2(x, y))
+				elif alt >= 1.22 && alt < 1.25: # Sand
+					tile_map.set_cell(pos, 1, Vector2(0, 0), 0)
+					sand.append(Vector2(x, y))
+				else: # Land
+					tile_map.set_cell(pos, 3, Vector2(0,0), 0)
+					land.append(Vector2(x, y))
 	_map_size = tile_map.get_used_rect()
 	SignalBus.sand_tiles.emit(sand)
+
+func create_map_border(w, h):
+	for x in w:
+		for y in h:
+			var pos = Vector2(x,y)
+			var alt2 = outer_edge_layer[pos]
+			# Figure out how to make the border go land > sand with randomness
+			if alt2 > 1:
+				tile_map.set_cell(pos, 3, Vector2(0,0), 0)
 
 func get_spawn() -> void:
 	var attempts : int = 0
