@@ -54,7 +54,7 @@ func reinstantiate_minigame(_game_result):
 	pass
 
 func on_fish_caught(value) -> void:
-	#print(value)
 	if value == true:
+		PlayerStats.num_fish_caught += 1
 		fish_state_machine.change_state("FishReelingIn")
 # When fish types are more fleshed out check the lure type in hesitation phase

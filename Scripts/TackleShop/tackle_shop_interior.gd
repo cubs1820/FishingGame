@@ -16,6 +16,12 @@ var this_shop_bait_inventory : Array = [1, 1, 1]
 func _ready() -> void:
 	animation_player.play("TransIn")
 	
+	for i in this_shop_lure_inventory.size(): # put this somewhere else when making shops have unique inventories
+		var rando : int = randi_range(0, 1)
+		if rando == 0:
+			this_shop_lure_inventory[i] = rando
+		if rando == 1:
+			this_shop_lure_inventory[i] = rando
 	for y in range(max_items_per_row): 
 		match this_shop_lure_inventory[y]:
 			0:

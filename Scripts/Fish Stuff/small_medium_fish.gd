@@ -33,8 +33,6 @@ func _physics_process(_delta: float) -> void:
 func send_fish_info(caught):
 	if caught == true && num == 0:
 		num += 1
-		#data = resource.send_fish_data(resource.size)
-		#FishSignals.fish_info.emit(data)
 		var dict_size = PlayerStats.dict_inventory["Fish"].size()
 		var new_entry : Dictionary = {}
 		PlayerStats.dict_inventory["Fish"][dict_size] = new_entry
