@@ -29,7 +29,6 @@ func spawn_fish() -> void:
 			spawned = true
 		else:
 			pass
-			#print("Trying new fish spawn location")
 
 func random_pos_in_shape(shape : Shape2D):
 	var rect_extents : Vector2 = shape.size / 2

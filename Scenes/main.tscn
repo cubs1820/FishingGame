@@ -43,7 +43,7 @@
 [ext_resource type="Texture2D" uid="uid://cfgyt5r4ftukv" path="res://Assets/Sprites/Progress Bars/Bubbles/Casting_bar_bubble_frames10.png" id="24_kqrg6"]
 [ext_resource type="PackedScene" uid="uid://ddllm45axuc3y" path="res://Scenes/Fish Scenes/fish_spawner.tscn" id="25_v2nl5"]
 [ext_resource type="PackedScene" uid="uid://8bsidxhjex5y" path="res://Scenes/TackleShop/shop_button.tscn" id="27_54nrm"]
-[ext_resource type="Script" uid="uid://1tko8ki8meih" path="res://Scripts/UI/minimap.gd" id="45_kqrg6"]
+[ext_resource type="Script" uid="uid://cs2csxw170htc" path="res://Scenes/player_spawn_area.gd" id="45_kqrg6"]
 [ext_resource type="PackedScene" uid="uid://tlibwop6fm6n" path="res://Scenes/TackleShop/shop_spawner.tscn" id="52_54nrm"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_cvnsp"]
@@ -142,14 +142,7 @@ sources/1 = SubResource("TileSetAtlasSource_6bp64")
 sources/3 = SubResource("TileSetAtlasSource_344ge")
 sources/4 = SubResource("TileSetAtlasSource_ynf5e")
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_s8vy0"]
-size = Vector2(433.25, 5781.5)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_jut3y"]
-size = Vector2(10285.5, 358.5)
-
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_nwwfm"]
-size = Vector2(9586, 5210)
 
 [node name="main" type="Node2D" unique_id=1449984821 node_paths=PackedStringArray("shop_button") groups=["Main"]]
 script = ExtResource("1_jjvhh")
@@ -324,7 +317,7 @@ script = ExtResource("24_jut3y")
 shape = SubResource("RectangleShape2D_v2nl5")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1593159247 groups=["Camera"]]
-zoom = Vector2(0.2, 0.2)
+zoom = Vector2(0.1, 0.1)
 limit_enabled = false
 limit_left = -18
 limit_top = 100
@@ -355,77 +348,17 @@ texture_progress = SubResource("AnimatedTexture_nwwfm")
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=858113104]
 tile_set = SubResource("TileSet_hptm8")
 
-[node name="Left Edge" type="StaticBody2D" parent="." unique_id=657390062]
-visible = false
-collision_layer = 2
-collision_mask = 0
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Left Edge" unique_id=250398043]
-position = Vector2(66.375, 2876.5)
-shape = SubResource("RectangleShape2D_s8vy0")
-
-[node name="Top Edge" type="StaticBody2D" parent="." unique_id=861764881]
-visible = false
-position = Vector2(10240, 2)
-collision_layer = 2
-collision_mask = 0
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Top Edge" unique_id=131254477]
-position = Vector2(-5120, 17)
-shape = SubResource("RectangleShape2D_jut3y")
-
-[node name="Bot Edge" type="StaticBody2D" parent="." unique_id=307263099]
-visible = false
-position = Vector2(10243, 5761)
-collision_layer = 2
-collision_mask = 0
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Bot Edge" unique_id=1107690471]
-position = Vector2(-5107.75, -165.75)
-shape = SubResource("RectangleShape2D_jut3y")
-
-[node name="Right Edge" type="StaticBody2D" parent="." unique_id=2063758672]
-visible = false
-position = Vector2(10240, 2)
-collision_layer = 2
-collision_mask = 0
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Right Edge" unique_id=502795724]
-position = Vector2(-147.25, 2882.25)
-shape = SubResource("RectangleShape2D_s8vy0")
-
 [node name="FishSpawner" parent="." unique_id=235517949 instance=ExtResource("25_v2nl5")]
 
 [node name="ShopSpawner" parent="." unique_id=563906231 instance=ExtResource("52_54nrm")]
 
 [node name="Player Spawn Area" type="Area2D" parent="." unique_id=1956767762]
-visible = false
 collision_layer = 0
 collision_mask = 0
+script = ExtResource("45_kqrg6")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Player Spawn Area" unique_id=1467192813]
-position = Vector2(5079, 2805)
 shape = SubResource("RectangleShape2D_nwwfm")
-
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1320198121]
-
-[node name="SubViewportContainer" type="SubViewportContainer" parent="CanvasLayer" unique_id=188410797]
-anchors_preset = 1
-anchor_left = 1.0
-anchor_right = 1.0
-offset_left = -338.0
-offset_bottom = 338.0
-grow_horizontal = 0
-stretch = true
-
-[node name="SubViewport" type="SubViewport" parent="CanvasLayer/SubViewportContainer" unique_id=1163299167 node_paths=PackedStringArray("camera_node", "player_node")]
-size = Vector2i(338, 338)
-script = ExtResource("45_kqrg6")
-camera_node = NodePath("Camera2D")
-player_node = NodePath("../../../Player")
-
-[node name="Camera2D" type="Camera2D" parent="CanvasLayer/SubViewportContainer/SubViewport" unique_id=1946236787]
-zoom = Vector2(0.5, 0.5)
 
 [connection signal="body_entered" from="Player/StopReelZone" to="Player/StateMachine/ReelState" method="_on_stop_reel_zone_body_entered"]
 [connection signal="body_exited" from="Player/Fish Spawn Box" to="Player/Fish Spawn Box" method="_on_body_exited"]

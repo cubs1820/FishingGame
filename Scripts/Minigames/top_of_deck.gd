@@ -49,10 +49,6 @@ func draw_cards():
 	player_card_text.text = player_card
 	opp_card_text.text = opp_card
 
-#func game_ready(value: bool) -> void:
-	#ready_to_be_played = value
-	#print(ready_to_be_played)
-
 
 func flip_cards() -> void:
 	ready_to_be_played = false

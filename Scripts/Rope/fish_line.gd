@@ -72,13 +72,6 @@ func _process(delta : float) -> void:
 	
 	if has_landed == true:
 		bobber.freeze = true
-	
-	#update_constraint()  #can call again to tighten rope
-	
-	#parent = self.get_parent()
-	#print(parent)
-	
-	
 	# send points to line2d for drawing
 	line2d.points = pos
 

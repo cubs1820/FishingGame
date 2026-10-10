@@ -19,7 +19,6 @@ func _ready() -> void:
 	var curve_file = "res://Scripts/Fish Stuff/Size Curves/"
 	curve_file += fish_name
 	curve_file += ".tres"
-	print(curve_file)
 	curve_resource.set_curve(load(curve_file))
 	fish_size = curve_resource.get_weight() # pos 0 is length, 1 is weight
 	

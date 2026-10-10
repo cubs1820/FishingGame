@@ -1,8 +1,12 @@
 extends Node
 
-var GRAVITY : float = 0.95
-
 var tilesize : int = 16
+
+var mapw : int = 600
+
+var maph : int = 600
+
+var GRAVITY : float = 0.95
 
 var casting_grav : float = 0.95
 
