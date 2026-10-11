@@ -85,7 +85,6 @@ func _process(_delta):
 func generate_noisemap(noise_seed, frequency, oct, lac):
 	noise_map = FastNoiseLite.new()
 	noise_map.noise_type = FastNoiseLite.TYPE_PERLIN
-	noise_map.fractal_type = FastNoiseLite.FRACTAL_RIDGED
 	noise_map.seed = noise_seed
 	noise_map.frequency = frequency
 	noise_map.fractal_octaves = oct
@@ -97,7 +96,6 @@ func generate_noisemap(noise_seed, frequency, oct, lac):
 			var val = abs(noise_map.get_noise_2d(x, y) * 2 - 1)
 			var trunc_val = snappedf(val, 0.01)
 			grid[Vector2(x, y)] = trunc_val
-	
 	return grid
 
 func generate_biomes(width, height):
