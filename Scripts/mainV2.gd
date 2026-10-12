@@ -3,6 +3,7 @@ class_name Main
 
 @onready var player: CharacterBody2D = $Player
 @onready var tile_map: TileMapLayer = $TileMapLayer
+@onready var camera: Camera2D = $Camera2D
 @onready var pole: CharacterBody2D = $Player/Pole
 @onready var rod_tip: Node2D = $"Player/Pole/PoleSprite/Rod Tip"
 @onready var state_machine: StateMachine = $Player/StateMachine
@@ -12,6 +13,8 @@ class_name Main
 @export var maph : int = 1000
 @export var shop_button : Control
 var player_spawn : Vector2i
+
+var map_overview : Sprite2D
 
 # Map gen and spawn arrays
 var water_spawns : Array = []
@@ -25,22 +28,16 @@ var sand : Array = []
 
 var shop
 
-var zoomed_in : bool = true
-
 var mouse_pos : Vector2 = DisplayServer.mouse_get_position()
 var cast_state : bool
-
-# Draw Fishing Line vars
-var fish_line : Line2D
-@onready var camera: Camera2D = $Camera2D
 
 var shop_interior_scene = preload("res://Scenes/TackleShop/testui.tscn")
 var shop_id
 var player_in_range_of_shop : bool = true
 var inventory_scene = preload("res://Scenes/UI/inventory.tscn")
+var zoomed_in : bool = true
 
 #New map vars
-
 @export var center_mix := 0.7
 @export var edge_mix := 0.95
 @export var island_radius := 0.6   # radius of the circular gradient (1.0 = middle of map edge)
@@ -63,6 +60,7 @@ func _ready() -> void:
 	map_array = generate_elevation()
 	#generate_biomes(width, height)
 	generate_biomes(mapw, maph)
+	create_map()
 	coord_search()
 	get_spawn()
 	SignalBus.main_ready.emit(player_spawn)
@@ -70,20 +68,23 @@ func _ready() -> void:
 	SignalBus.pass_shop_identity.connect(get_shop_id)
 
 func _process(_delta):
-	if Input.is_action_just_pressed("Interact") && player_in_range_of_shop == true && shop_id != null:
+	if Input.is_action_just_pressed("Interact") && player_in_range_of_shop == true && shop_id != null && Global.shopping == false:
 		@warning_ignore("standalone_expression")
-		Global.shopping = true
 		var instantiate_shop = shop_interior_scene.instantiate()
 		shop_id.add_child(instantiate_shop)
+		Global.shopping = true
 	elif Input.is_action_just_pressed("Interact"):
 		pass
-	if Input.is_action_just_pressed("Open Inventory"):
+	if Input.is_action_just_pressed("Open Inventory") && Global.inventory_open == false:
 		var instantiate_inventory = inventory_scene.instantiate()
 		add_child(instantiate_inventory)
-	if Input.is_action_just_pressed("Zoom") && camera.zoom == Vector2(0.1, 0.1):
-		camera.zoom = Vector2(2.3, 2.3)
-	elif Input.is_action_just_pressed("Zoom") && camera.zoom == Vector2(2.3, 2.3):
-		camera.zoom = Vector2(0.1, 0.1)
+		Global.inventory_open = true
+	if Input.is_action_just_pressed("Zoom"):
+		set_zoom_level(2.3 if camera.zoom.x < 1.0 else 0.1)
+	#if Input.is_action_just_pressed("Zoom") && camera.zoom == Vector2(0.1, 0.1):
+		#camera.zoom = Vector2(2.3, 2.3)
+	#elif Input.is_action_just_pressed("Zoom") && camera.zoom == Vector2(2.3, 2.3):
+		#camera.zoom = Vector2(0.1, 0.1)
 
 #func generate_elevation() -> Array:
 	#noise.noise_type = FastNoiseLite.TYPE_PERLIN
@@ -164,6 +165,31 @@ func generate_biomes(w, h):
 						all_water.append(Vector2(x, y))
 	SignalBus.sand_tiles.emit(sand)
 
+func create_map() -> void:
+	var img = Image.create(mapw, maph, false, Image.FORMAT_RGB8)
+	for y in maph:
+		for x in mapw:
+			var map_data = map_array[x][y]
+			var color : Color
+			if map_data >= land_level:
+				color = Color8(34, 139, 34)
+			elif map_data > sand_level:
+				color = Color8(238, 214, 175)
+			elif map_data >= m_water_level:
+				color = Color8(100, 170, 230)    # shallow
+			elif map_data >= d_water_level:
+				color = Color8(65, 105, 225)     # medium
+			else:
+				color = Color8(25, 50, 140)      # deep
+			img.set_pixel(x, y, color)
+	
+	map_overview = Sprite2D.new()
+	map_overview.texture = ImageTexture.create_from_image(img)
+	map_overview.centered = false
+	map_overview.scale = Vector2(Global.tilesize, Global.tilesize)
+	map_overview.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	map_overview.visible = false
+	add_child(map_overview)
 
 func get_spawn() -> void:
 	var attempts : int = 0
@@ -248,10 +274,15 @@ func water_depth(e: float) -> String:
 	else:
 		return "Error in water depth func"
 
-
 func circle_mask(nx: float, ny: float) -> float:
 	# +1 at the center, 0 at island_radius, flattened beyond it (article's gradient)
 	var g := 1.0 - sqrt(nx * nx + ny * ny) / island_radius
 	if g < 0.0:
 		g /= 20.0
 	return g
+
+func set_zoom_level(z: float) -> void:
+	camera.zoom = Vector2(z, z)
+	var zoomed_out := z < 0.5          # tune this threshold
+	tile_map.visible = not zoomed_out
+	map_overview.visible = zoomed_out

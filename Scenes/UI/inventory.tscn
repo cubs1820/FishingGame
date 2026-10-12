@@ -6,7 +6,7 @@
 [ext_resource type="Script" uid="uid://3smbjm5cggvb" path="res://Scripts/UI/Bait_Grid.gd" id="4_ic2qw"]
 [ext_resource type="Script" uid="uid://un68bkr2q3q5" path="res://Scripts/UI/item_des_panel.gd" id="5_yyv02"]
 [ext_resource type="Texture2D" uid="uid://5jken66nj46s" path="res://Assets/Sprites/Environment/TackleShop/ExitButton.png" id="6_14o23"]
-[ext_resource type="Script" uid="uid://bev3j0uqjep4g" path="res://Scripts/TackleShop/ShopExitButton.gd" id="7_d513x"]
+[ext_resource type="Script" uid="uid://crmjq7523t3ni" path="res://Scripts/UI/inventory_exit_button.gd" id="7_14o23"]
 
 [sub_resource type="Animation" id="Animation_b4npy"]
 length = 0.46666667
@@ -218,7 +218,7 @@ offset_bottom = 31.833187
 scale = Vector2(1.8843029, 2.2961605)
 icon = ExtResource("6_14o23")
 icon_alignment = 1
-script = ExtResource("7_d513x")
+script = ExtResource("7_14o23")
 
 [connection signal="animation_finished" from="AnimationPlayer" to="Control/Button" method="_on_animation_player_animation_finished"]
 [connection signal="tab_changed" from="Control/TabContainer" to="Control/TabContainer/Lures" method="_on_tab_container_tab_changed"]
