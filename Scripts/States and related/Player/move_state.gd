@@ -2,7 +2,7 @@ extends State
 
 class_name MoveState
 
-@export var max_speed : float = 300
+@export var max_speed : float = 500
 var current_speed : float = 0
 var accel : float = 50
 var decel : float = 5

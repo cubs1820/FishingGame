@@ -8,8 +8,8 @@ class_name Main
 @onready var state_machine: StateMachine = $Player/StateMachine
 @onready var player_spawn_area: CollisionShape2D = $"Player Spawn Area/CollisionShape2D"
 @onready var cast_bar: TextureProgressBar = $Camera2D/CastBar
-@export var mapw : int = 800
-@export var maph : int = 800
+@export var mapw : int = 1000
+@export var maph : int = 1000
 @export var shop_button : Control
 var player_spawn : Vector2i
 
@@ -25,6 +25,8 @@ var sand : Array = []
 
 var shop
 
+var zoomed_in : bool = true
+
 var mouse_pos : Vector2 = DisplayServer.mouse_get_position()
 var cast_state : bool
 
@@ -39,13 +41,14 @@ var inventory_scene = preload("res://Scenes/UI/inventory.tscn")
 
 #New map vars
 
-@export var width := 800
-@export var height := 800
-@export var center_mix := .7
-@export var edge_mix := .9
+@export var center_mix := 0.7
+@export var edge_mix := 0.95
+@export var island_radius := 0.6   # radius of the circular gradient (1.0 = middle of map edge)
+@export var blend_start := 0.5     # inside this radius: 100% circular-gradient center
+@export var blend_end := 0.85 
 @export var d_water_level := 0.80
 @export var m_water_level := 0.88
-@export var sand_level := 0.92
+@export var sand_level := 0.93
 @export var land_level : float = 0.95
 var map_array 
 
@@ -58,7 +61,7 @@ func _ready() -> void:
 	Global.maph = maph
 	shop_button.hide()
 	map_array = generate_elevation()
-	generate_biomes(width, height)
+	#generate_biomes(width, height)
 	generate_biomes(mapw, maph)
 	coord_search()
 	get_spawn()
@@ -69,7 +72,7 @@ func _ready() -> void:
 func _process(_delta):
 	if Input.is_action_just_pressed("Interact") && player_in_range_of_shop == true && shop_id != null:
 		@warning_ignore("standalone_expression")
-		Global.shopping == true
+		Global.shopping = true
 		var instantiate_shop = shop_interior_scene.instantiate()
 		shop_id.add_child(instantiate_shop)
 	elif Input.is_action_just_pressed("Interact"):
@@ -77,33 +80,62 @@ func _process(_delta):
 	if Input.is_action_just_pressed("Open Inventory"):
 		var instantiate_inventory = inventory_scene.instantiate()
 		add_child(instantiate_inventory)
+	if Input.is_action_just_pressed("Zoom") && camera.zoom == Vector2(0.1, 0.1):
+		camera.zoom = Vector2(2.3, 2.3)
+	elif Input.is_action_just_pressed("Zoom") && camera.zoom == Vector2(2.3, 2.3):
+		camera.zoom = Vector2(0.1, 0.1)
+
+#func generate_elevation() -> Array:
+	#noise.noise_type = FastNoiseLite.TYPE_PERLIN
+	#noise.seed = randi()
+	#noise.fractal_type = FastNoiseLite.FRACTAL_PING_PONG
+	#noise.frequency = 0.01
+	#
+	#var map := []
+	#for y in maph:
+		#var row := []
+		#for x in mapw:
+			##var pos = Vector2(x, y)
+			#var e := (noise.get_noise_2d(x, y) + 1.0)# * .5
+			#
+			#var nx := 2.0 * x / mapw - 1.0
+			#var ny := 2.0 * y / maph - 1.0
+			#if x > 200 && x < 800 && y > 200 && y < 800:
+				#var d := euclidean_squared(nx, ny)
+				#e = lerp(e, 1.0 - d, center_mix)
+				#row.append(e)
+			#else:
+				#var d = hyperbolic_falloff(nx, ny, 0)
+				#e = lerp(e, 1.0 - d, edge_mix)
+				#row.append(e)
+		#map.append(row)
+	#return map
 
 func generate_elevation() -> Array:
 	noise.noise_type = FastNoiseLite.TYPE_PERLIN
 	noise.seed = randi()
 	noise.fractal_type = FastNoiseLite.FRACTAL_PING_PONG
-	noise.frequency = 0.03
+	noise.frequency = 0.01
 
 	var map := []
-	for y in height:
+	for y in maph:
 		var row := []
-		for x in width:
-			#var pos = Vector2(x, y)
-			var e := (noise.get_noise_2d(x, y) + 1.0)# * .5
-			
-			var nx := 2.0 * x / width - 1.0
-			var ny := 2.0 * y / height - 1.0
-			if x > 150 && x < 650 && y > 150 && y < 650:
-				var d := euclidean_squared(nx, ny)
-				e = lerp(e, 1.0 - d, center_mix)
-				row.append(e)
-			else:
-				var d = hyperbolic_falloff(nx, ny, 0)
-				e = lerp(e, 1.0 - d, edge_mix)
-				row.append(e)
+		for x in mapw:
+			var base := noise.get_noise_2d(x, y) + 1.0
+			var nx := 2.0 * x / mapw - 1.0
+			var ny := 2.0 * y / maph - 1.0
+
+			# Edge treatment: same as your original else-branch
+			var e_edge := lerpf(base, 1.0 - hyperbolic_falloff(nx, ny, 0.0), edge_mix)
+			# Center treatment: circular gradient
+			var e_center := lerpf(base, 1.0 - euclidean_squared(nx, ny), center_mix)
+
+			# Smooth hand-off by distance from the middle
+			var r := sqrt(nx * nx + ny * ny)
+			var w := 1.0 - smoothstep(blend_start, blend_end, r)
+			row.append(lerpf(e_edge, e_center, w))
 		map.append(row)
 	return map
-
 
 func generate_biomes(w, h):
 	for x in w:
@@ -184,7 +216,7 @@ func show_shop_text(value : bool) -> void:
 		shop_button.show()
 	else:
 		shop_button.hide()
-	
+
 func square_bump(nx: float, ny: float) -> float:
 	return 1.0 - (1.0 - nx * nx) * (1.0 - ny * ny)
 
@@ -215,3 +247,11 @@ func water_depth(e: float) -> String:
 		return "Shallow"
 	else:
 		return "Error in water depth func"
+
+
+func circle_mask(nx: float, ny: float) -> float:
+	# +1 at the center, 0 at island_radius, flattened beyond it (article's gradient)
+	var g := 1.0 - sqrt(nx * nx + ny * ny) / island_radius
+	if g < 0.0:
+		g /= 20.0
+	return g

@@ -1,5 +1,5 @@
 extends Node2D
-class_name Main
+#class_name Main
 
 @onready var player: CharacterBody2D = $Player
 @onready var tile_map: TileMapLayer = $TileMapLayer
