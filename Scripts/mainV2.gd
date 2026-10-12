@@ -283,6 +283,6 @@ func circle_mask(nx: float, ny: float) -> float:
 
 func set_zoom_level(z: float) -> void:
 	camera.zoom = Vector2(z, z)
-	var zoomed_out := z < 0.5          # tune this threshold
+	var zoomed_out := z < 0.5          # Change to be a ui canvas layer 
 	tile_map.visible = not zoomed_out
 	map_overview.visible = zoomed_out
