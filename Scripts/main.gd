@@ -183,3 +183,23 @@ func show_shop_text(value : bool) -> void:
 	else:
 		shop_button.hide()
 	
+func square_bump(nx: float, ny: float) -> float:
+	return 1.0 - (1.0 - nx * nx) * (1.0 - ny * ny)
+
+func euclidean_squared(nx: float, ny: float) -> float:
+	return min(1.0, (nx * nx + ny * ny) / sqrt(2.0))
+
+func superellipse_falloff(x: float, y: float) -> float:
+	return 1.0 - sqrt(pow(x, 4.0) + pow(y, 4.0))
+
+func hyperbolic_falloff(x: float, y: float, c: float) -> float:
+	var numerator := sqrt(x * x + y * y + c * c) - c
+	var denominator := sqrt(1.0 + c * c) - c
+	return 1.0 - numerator / denominator
+
+#func is_land(e: float) -> bool:
+	#return e >= water_level
+#
+#func is_sand(e: float) -> bool:
+	##if e > water_level && e < sand_level:
+	#return e > water_level && e <= land_level
