@@ -11,6 +11,28 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
+[node name="Label" type="Label" parent="." unique_id=988087041]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.045
+anchor_top = 0.071
+anchor_right = 0.16100001
+anchor_bottom = 0.126
+offset_left = 0.3999977
+offset_top = -0.12000275
+offset_right = -0.25393677
+offset_bottom = 0.27999878
+text = "Noise Type"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1935708325]
+visible = false
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Button" type="Button" parent="HBoxContainer" unique_id=1718760195]
+layout_mode = 2
+
 [node name="PanelContainer" type="PanelContainer" parent="." unique_id=407899355]
 layout_mode = 1
 anchors_preset = 15
