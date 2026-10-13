@@ -51,8 +51,6 @@ var map_array
 
 var noise := FastNoiseLite.new()
 
-var w_level : String
-
 func _ready() -> void:
 	Global.mapw = mapw
 	Global.maph = maph
@@ -81,10 +79,6 @@ func _process(_delta):
 		Global.inventory_open = true
 	if Input.is_action_just_pressed("Zoom"):
 		set_zoom_level(2.3 if camera.zoom.x < 1.0 else 0.1)
-	#if Input.is_action_just_pressed("Zoom") && camera.zoom == Vector2(0.1, 0.1):
-		#camera.zoom = Vector2(2.3, 2.3)
-	#elif Input.is_action_just_pressed("Zoom") && camera.zoom == Vector2(2.3, 2.3):
-		#camera.zoom = Vector2(0.1, 0.1)
 
 #func generate_elevation() -> Array:
 	#noise.noise_type = FastNoiseLite.TYPE_PERLIN
@@ -275,7 +269,7 @@ func water_depth(e: float) -> String:
 		return "Error in water depth func"
 
 func circle_mask(nx: float, ny: float) -> float:
-	# +1 at the center, 0 at island_radius, flattened beyond it (article's gradient)
+	# +1 at the center, 0 at island_radius, flattened beyond it
 	var g := 1.0 - sqrt(nx * nx + ny * ny) / island_radius
 	if g < 0.0:
 		g /= 20.0

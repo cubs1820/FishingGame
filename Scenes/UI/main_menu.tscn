@@ -1,0 +1,68 @@
+[gd_scene format=3 uid="uid://euwvipbbk406"]
+
+[ext_resource type="Texture2D" uid="uid://dgrljrylojs0q" path="res://Assets/UI/temp_menu.png" id="1_5wsvm"]
+[ext_resource type="Script" uid="uid://ttbcprhof4ig" path="res://Scripts/UI/main_menu.gd" id="1_i2xx2"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_8hmf1"]
+texture = ExtResource("1_5wsvm")
+
+[node name="Main Menu" type="Control" unique_id=1229890622]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_i2xx2")
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=108120661]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="Panel" parent="PanelContainer" unique_id=1999792612]
+custom_minimum_size = Vector2(640, 360)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_8hmf1")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1531310035]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 238.0
+offset_top = -228.0
+offset_right = 390.0
+offset_bottom = -127.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Play" type="Button" parent="VBoxContainer" unique_id=631376910]
+custom_minimum_size = Vector2(300, 50)
+layout_mode = 2
+text = "PLAY"
+
+[node name="Generate World" type="Button" parent="VBoxContainer" unique_id=549894795]
+custom_minimum_size = Vector2(300, 50)
+layout_mode = 2
+text = "GENERATE WORLD"
+
+[node name="Settings" type="Button" parent="VBoxContainer" unique_id=177512281]
+custom_minimum_size = Vector2(300, 50)
+layout_mode = 2
+text = "SETTINGS"
+
+[node name="Quit" type="Button" parent="VBoxContainer" unique_id=1592461272]
+custom_minimum_size = Vector2(300, 50)
+layout_mode = 2
+text = "QUIT"
+
+[connection signal="pressed" from="VBoxContainer/Play" to="." method="_on_play_pressed"]
+[connection signal="pressed" from="VBoxContainer/Generate World" to="." method="_on_generate_world_pressed"]
+[connection signal="pressed" from="VBoxContainer/Settings" to="." method="_on_settings_pressed"]
+[connection signal="pressed" from="VBoxContainer/Quit" to="." method="_on_quit_pressed"]
