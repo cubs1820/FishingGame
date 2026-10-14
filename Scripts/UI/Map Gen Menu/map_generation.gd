@@ -39,10 +39,10 @@ func _ready() -> void:
 	MapGenG.noise_type.connect(get_noise_signal)
 	MapGenG.fractal_type.connect(get_fractal)
 	MapGenG.arch_function.connect(get_archipelago_func)
-	
+
 
 func _process(_delta: float) -> void:
-	#print(arch_func_string)
+	print(arch_func_string)
 	pass
 
 func generate_elevation() -> Array:
@@ -59,7 +59,7 @@ func generate_elevation() -> Array:
 			
 			# Edge treatment: same as your original else-branch
 			var e_edge := lerpf(base, 1.0 - hyperbolic_falloff(nx, ny, 0.0), edge_mix)
-			var a_f = set_archipelago_func(arch_func_string, nx, ny, 0)
+			set_archipelago_func(arch_func_string, nx, ny, 0)
 			# Center treatment: circular gradient
 			var e_center := lerpf(base, 1.0 - arch_func, center_mix)
 			
@@ -171,12 +171,13 @@ func set_archipelago_func(string, x1, y1, c):
 		"square":
 			arch_func = square_bump(x1, y1)
 		"euclid":
-			arch_func = euclidean_squared(x1, y1)
+			arch_func = 1 - euclidean_squared(x1, y1)
 		"super":
 			arch_func = superellipse_falloff(x1, y1)
 		"hyper":
 			arch_func = hyperbolic_falloff(x1, y1, c)
-	#print(arch_func)
+		"circle":
+			arch_func = circle_mask(x1, y1)
 
 func _on_generate_pressed() -> void:
 	set_noise(noise_name)

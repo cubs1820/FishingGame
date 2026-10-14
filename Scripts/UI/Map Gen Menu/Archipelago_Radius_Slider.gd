@@ -14,5 +14,5 @@ func _process(delta: float) -> void:
 
 
 
-func _on_value_changed(value: float) -> void:
-	label.text = str(value)
+func _on_value_changed(val: float) -> void:
+	label.text = str(val)
