@@ -1,7 +1,44 @@
 [gd_scene format=3 uid="uid://dh2d3svl6uoon"]
 
+[ext_resource type="Texture2D" uid="uid://bwba1wj3wrqlp" path="res://Assets/UI/label_outline.png" id="1_82ktc"]
+[ext_resource type="Script" uid="uid://bc2f37t8eks3t" path="res://Scripts/UI/Map Gen Menu/noise_container.gd" id="1_ig8uw"]
+[ext_resource type="Script" uid="uid://d0k6oyv2y7xkq" path="res://Scripts/UI/Map Gen Menu/map_generation.gd" id="1_nie2e"]
+[ext_resource type="Texture2D" uid="uid://b01s2uf547xl8" path="res://Assets/UI/label_outline_selected.png" id="2_qqwv5"]
+[ext_resource type="Texture2D" uid="uid://d2prsgqnkx1k5" path="res://Assets/UI/label_outline_hovered.png" id="3_bkmpw"]
+[ext_resource type="Script" uid="uid://cado50emh6g60" path="res://Scripts/UI/Map Gen Menu/Archipelago_Radius_Slider.gd" id="4_cm1rl"]
+[ext_resource type="Script" uid="uid://xk8t7rdik3wr" path="res://Scripts/UI/Map Gen Menu/fractal_container.gd" id="5_w7jna"]
+[ext_resource type="Script" uid="uid://cvbt1h6ulo6lj" path="res://Scripts/UI/Map Gen Menu/archipelago_function.gd" id="6_nie2e"]
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8hmf1"]
 bg_color = Color(0.12941177, 0.30980393, 0.17254902, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_qqwv5"]
+texture = ExtResource("1_82ktc")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_bkmpw"]
+texture = ExtResource("2_qqwv5")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_q3b1s"]
+texture = ExtResource("3_bkmpw")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_cm1rl"]
+texture = ExtResource("2_qqwv5")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ig8uw"]
+texture = ExtResource("3_bkmpw")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_w7jna"]
+content_margin_left = 7.0
+content_margin_right = 7.0
+texture = ExtResource("1_82ktc")
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_g1det"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_e1fkg"]
+bg_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2e846"]
+bg_color = Color(0.23921569, 0.23921569, 0.23921569, 1)
 
 [node name="Map Generation" type="Control" unique_id=1583293512]
 layout_mode = 3
@@ -10,28 +47,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-
-[node name="Label" type="Label" parent="." unique_id=988087041]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.045
-anchor_top = 0.071
-anchor_right = 0.16100001
-anchor_bottom = 0.126
-offset_left = 0.3999977
-offset_top = -0.12000275
-offset_right = -0.25393677
-offset_bottom = 0.27999878
-text = "Noise Type"
-
-[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1935708325]
-visible = false
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
-
-[node name="Button" type="Button" parent="HBoxContainer" unique_id=1718760195]
-layout_mode = 2
+script = ExtResource("1_nie2e")
 
 [node name="PanelContainer" type="PanelContainer" parent="." unique_id=407899355]
 layout_mode = 1
@@ -45,3 +61,313 @@ grow_vertical = 2
 custom_minimum_size = Vector2(640, 340)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_8hmf1")
+
+[node name="Noise container" type="HBoxContainer" parent="." unique_id=1935708325]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.066
+anchor_top = 0.128
+anchor_right = 0.91700006
+anchor_bottom = 0.18300001
+offset_left = 4.5200043
+offset_top = -0.16000366
+offset_right = 0.23999023
+offset_bottom = 0.23999023
+theme_override_constants/separation = 30
+script = ExtResource("1_ig8uw")
+
+[node name="Perlin" type="Button" parent="Noise container" unique_id=1718760195]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxTexture_qqwv5")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_bkmpw")
+theme_override_styles/hover = SubResource("StyleBoxTexture_q3b1s")
+toggle_mode = true
+button_pressed = true
+text = "Perlin"
+
+[node name="Simplex" type="Button" parent="Noise container" unique_id=597851430]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxTexture_qqwv5")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_cm1rl")
+theme_override_styles/hover = SubResource("StyleBoxTexture_ig8uw")
+toggle_mode = true
+text = "Simplex"
+
+[node name="Simplex Smooth" type="Button" parent="Noise container" unique_id=136743298]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxTexture_qqwv5")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_cm1rl")
+theme_override_styles/hover = SubResource("StyleBoxTexture_ig8uw")
+toggle_mode = true
+text = "Simplex Smooth"
+
+[node name="Cellular" type="Button" parent="Noise container" unique_id=1946433542]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxTexture_qqwv5")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_cm1rl")
+theme_override_styles/hover = SubResource("StyleBoxTexture_ig8uw")
+toggle_mode = true
+text = "Cellular"
+
+[node name="Value" type="Button" parent="Noise container" unique_id=520162991]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxTexture_qqwv5")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_cm1rl")
+theme_override_styles/hover = SubResource("StyleBoxTexture_ig8uw")
+toggle_mode = true
+text = "Value"
+
+[node name="Value Cubic" type="Button" parent="Noise container" unique_id=841548966]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxTexture_qqwv5")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_cm1rl")
+theme_override_styles/hover = SubResource("StyleBoxTexture_ig8uw")
+toggle_mode = true
+text = "Value Cubic"
+
+[node name="Noise Type Label" type="Label" parent="." unique_id=988087041]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.045
+anchor_top = 0.071
+anchor_right = 0.16100001
+anchor_bottom = 0.126
+offset_left = 0.3999977
+offset_top = -0.12000275
+offset_right = -0.25393677
+offset_bottom = 0.27999878
+text = "Noise Type"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Fractal Container" type="HBoxContainer" parent="." unique_id=345659583]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.066
+anchor_top = 0.128
+anchor_right = 0.91700006
+anchor_bottom = 0.18300001
+offset_left = 4.5200043
+offset_top = 98.84
+offset_right = 0.23999023
+offset_bottom = 99.23999
+theme_override_constants/separation = 30
+script = ExtResource("5_w7jna")
+
+[node name="None" type="Button" parent="Fractal Container" unique_id=80231267]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxTexture_qqwv5")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_bkmpw")
+theme_override_styles/hover = SubResource("StyleBoxTexture_q3b1s")
+toggle_mode = true
+text = "None"
+
+[node name="FBM" type="Button" parent="Fractal Container" unique_id=1149408708]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxTexture_qqwv5")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_cm1rl")
+theme_override_styles/hover = SubResource("StyleBoxTexture_ig8uw")
+toggle_mode = true
+text = "FBM"
+
+[node name="Ridged" type="Button" parent="Fractal Container" unique_id=1498452556]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxTexture_qqwv5")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_cm1rl")
+theme_override_styles/hover = SubResource("StyleBoxTexture_ig8uw")
+toggle_mode = true
+text = "Ridged"
+
+[node name="Ping-Pong" type="Button" parent="Fractal Container" unique_id=615480835]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxTexture_qqwv5")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_cm1rl")
+theme_override_styles/hover = SubResource("StyleBoxTexture_ig8uw")
+toggle_mode = true
+text = "Ping-Pong"
+
+[node name="Fractal Label" type="Label" parent="." unique_id=155852984]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.045
+anchor_top = 0.071
+anchor_right = 0.16100001
+anchor_bottom = 0.126
+offset_left = 0.3999977
+offset_top = 98.88
+offset_right = -0.25393677
+offset_bottom = 99.28
+text = "Fractal Type"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Archipelago function" type="HBoxContainer" parent="." unique_id=909097269]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.066
+anchor_top = 0.128
+anchor_right = 0.91700006
+anchor_bottom = 0.18300001
+offset_left = 4.5200043
+offset_top = 200.84
+offset_right = 0.23999023
+offset_bottom = 201.23999
+theme_override_constants/separation = 30
+script = ExtResource("6_nie2e")
+
+[node name="Square Bump" type="Button" parent="Archipelago function" unique_id=1671253000]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxTexture_qqwv5")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_bkmpw")
+theme_override_styles/hover = SubResource("StyleBoxTexture_q3b1s")
+toggle_mode = true
+text = "Square Bump"
+
+[node name="Euclidian Squared" type="Button" parent="Archipelago function" unique_id=46151477]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxTexture_qqwv5")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_cm1rl")
+theme_override_styles/hover = SubResource("StyleBoxTexture_ig8uw")
+toggle_mode = true
+text = "Euclidian Squared"
+
+[node name="Super Ellipse Falloff" type="Button" parent="Archipelago function" unique_id=104478814]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxTexture_w7jna")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_cm1rl")
+theme_override_styles/hover = SubResource("StyleBoxTexture_ig8uw")
+toggle_mode = true
+text = "Super Ellipse Falloff"
+
+[node name="Hyperbolic Falloff" type="Button" parent="Archipelago function" unique_id=897412799]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxTexture_qqwv5")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_cm1rl")
+theme_override_styles/hover = SubResource("StyleBoxTexture_ig8uw")
+toggle_mode = true
+text = "Hyperbolic Falloff"
+
+[node name="Archipelago Function" type="Label" parent="." unique_id=18318553]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.045
+anchor_top = 0.071
+anchor_right = 0.16100001
+anchor_bottom = 0.126
+offset_left = 8.399998
+offset_top = 200.88
+offset_right = 65.91998
+offset_bottom = 201.28
+text = "Archipelago Function"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Archipelago Radius" type="Label" parent="." unique_id=1379650585]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.045
+anchor_top = 0.467
+anchor_right = 0.224
+anchor_bottom = 0.55
+offset_left = -2.6000023
+offset_top = -0.23999023
+offset_right = -0.37597656
+offset_bottom = -0.2666626
+text = "Archipelago Radius"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HSlider" type="HSlider" parent="." unique_id=1100609450]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.076000005
+anchor_top = 0.546
+anchor_right = 0.31100002
+anchor_bottom = 0.586
+offset_left = -0.2800064
+offset_top = -0.11999512
+offset_right = -0.20501709
+offset_bottom = 0.07998657
+max_value = 1.0
+step = 0.1
+value = 0.6
+script = ExtResource("4_cm1rl")
+
+[node name="Label" type="Label" parent="HSlider" unique_id=1368457983]
+layout_mode = 0
+offset_left = 139.0
+offset_top = 27.0
+offset_right = 179.0
+offset_bottom = 50.0
+text = "0.0"
+
+[node name="Map Preview Outline" type="PanelContainer" parent="." unique_id=1819996859]
+layout_mode = 0
+offset_left = 864.0
+offset_top = 309.0
+offset_right = 1231.0
+offset_bottom = 676.0
+theme_override_styles/panel = SubResource("StyleBoxEmpty_g1det")
+
+[node name="Panel" type="Panel" parent="Map Preview Outline" unique_id=841678223]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_e1fkg")
+
+[node name="MarginContainer" type="MarginContainer" parent="Map Preview Outline" unique_id=440888163]
+custom_maximum_size = Vector2(367, 367)
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="Panel" type="Panel" parent="Map Preview Outline/MarginContainer" unique_id=1397226966]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_2e846")
+
+[node name="TextureRect" type="TextureRect" parent="Map Preview Outline/MarginContainer" unique_id=1503605071]
+custom_maximum_size = Vector2(347, 347)
+layout_mode = 2
+
+[node name="Generate" type="Button" parent="." unique_id=1514882199]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 0
+offset_left = 193.56522
+offset_top = 638.0
+offset_right = 664.0
+offset_bottom = 681.0
+theme_override_styles/normal = SubResource("StyleBoxTexture_qqwv5")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_bkmpw")
+theme_override_styles/hover = SubResource("StyleBoxTexture_q3b1s")
+text = "Generate Map"
+
+[connection signal="pressed" from="Noise container/Perlin" to="Noise container" method="_on_perlin_pressed"]
+[connection signal="pressed" from="Noise container/Simplex" to="Noise container" method="_on_simplex_pressed"]
+[connection signal="pressed" from="Noise container/Simplex Smooth" to="Noise container" method="_on_simplex_smooth_pressed"]
+[connection signal="pressed" from="Noise container/Cellular" to="Noise container" method="_on_cellular_pressed"]
+[connection signal="pressed" from="Noise container/Value" to="Noise container" method="_on_value_pressed"]
+[connection signal="pressed" from="Noise container/Value Cubic" to="Noise container" method="_on_value_cubic_pressed"]
+[connection signal="pressed" from="Fractal Container/None" to="Fractal Container" method="_on_none_pressed"]
+[connection signal="pressed" from="Fractal Container/FBM" to="Fractal Container" method="_on_fbm_pressed"]
+[connection signal="pressed" from="Fractal Container/Ridged" to="Fractal Container" method="_on_ridged_pressed"]
+[connection signal="pressed" from="Fractal Container/Ping-Pong" to="Fractal Container" method="_on_ping_pong_pressed"]
+[connection signal="pressed" from="Archipelago function/Square Bump" to="Archipelago function" method="_on_square_bump_pressed"]
+[connection signal="pressed" from="Archipelago function/Euclidian Squared" to="Archipelago function" method="_on_euclidian_squared_pressed"]
+[connection signal="pressed" from="Archipelago function/Super Ellipse Falloff" to="Archipelago function" method="_on_super_ellipse_falloff_pressed"]
+[connection signal="pressed" from="Archipelago function/Hyperbolic Falloff" to="Archipelago function" method="_on_hyperbolic_falloff_pressed"]
+[connection signal="value_changed" from="HSlider" to="HSlider" method="_on_value_changed"]
+[connection signal="pressed" from="Generate" to="." method="_on_generate_pressed"]
