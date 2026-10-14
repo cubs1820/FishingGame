@@ -17,6 +17,11 @@ var map_array
 var noise := FastNoiseLite.new()
 var mapw : int = 1000
 var maph : int = 1000
+var noise_name
+var fractal_type
+var arch_func_string
+var arch_func
+
 
 # Map gen and spawn arrays
 var water_spawns : Array = []
@@ -31,16 +36,19 @@ var sand : Array = []
 func _ready() -> void:
 	Global.mapw = mapw
 	Global.maph = maph
+	MapGenG.noise_type.connect(get_noise_signal)
+	MapGenG.fractal_type.connect(get_fractal)
+	MapGenG.arch_function.connect(get_archipelago_func)
+	
 
 func _process(_delta: float) -> void:
+	#print(arch_func_string)
 	pass
 
 func generate_elevation() -> Array:
-	noise.noise_type = FastNoiseLite.TYPE_PERLIN
-	noise.seed = randi()
-	noise.fractal_type = FastNoiseLite.FRACTAL_PING_PONG
-	noise.frequency = 0.01
-
+	noise.seed = randi() # add seed text box to set seed or have it be random
+	noise.frequency = 0.01 # add slider, also add slider for hyperbolic falloff if it is selected to set var c
+	
 	var map := []
 	for y in maph:
 		var row := []
@@ -48,12 +56,13 @@ func generate_elevation() -> Array:
 			var base := noise.get_noise_2d(x, y) + 1.0
 			var nx := 2.0 * x / mapw - 1.0
 			var ny := 2.0 * y / maph - 1.0
-
+			
 			# Edge treatment: same as your original else-branch
 			var e_edge := lerpf(base, 1.0 - hyperbolic_falloff(nx, ny, 0.0), edge_mix)
+			var a_f = set_archipelago_func(arch_func_string, nx, ny, 0)
 			# Center treatment: circular gradient
-			var e_center := lerpf(base, 1.0 - euclidean_squared(nx, ny), center_mix)
-
+			var e_center := lerpf(base, 1.0 - arch_func, center_mix)
+			
 			# Smooth hand-off by distance from the middle
 			var r := sqrt(nx * nx + ny * ny)
 			var w := 1.0 - smoothstep(blend_start, blend_end, r)
@@ -82,7 +91,6 @@ func create_map() -> void:
 	
 	var image_texture = ImageTexture.create_from_image(img)
 	texture_rect.texture = image_texture
-
 
 func square_bump(nx: float, ny: float) -> float:
 	return 1.0 - (1.0 - nx * nx) * (1.0 - ny * ny)
@@ -122,7 +130,56 @@ func circle_mask(nx: float, ny: float) -> float:
 		g /= 20.0
 	return g
 
+func get_noise_signal(type):
+	noise_name = type
+
+func get_fractal(type):
+	fractal_type = type
+
+func get_archipelago_func(type):
+	arch_func_string = type
+	#print(arch_func_string)
+
+func set_noise(type):
+	match type:
+		"perlin":
+			noise.noise_type = FastNoiseLite.TYPE_PERLIN
+		"simplex":
+			noise.noise_type = FastNoiseLite.TYPE_SIMPLEX
+		"simplex smooth":
+			noise.noise_type = FastNoiseLite.TYPE_SIMPLEX_SMOOTH
+		"cellular":
+			noise.noise_type = FastNoiseLite.TYPE_CELLULAR
+		"value":
+			noise.noise_type = FastNoiseLite.TYPE_VALUE
+		"value cubic":
+			noise.noise_type = FastNoiseLite.TYPE_VALUE_CUBIC
+
+func set_fractal(type):
+	match type:
+		"none":
+			noise.fractal_type = FastNoiseLite.FRACTAL_NONE
+		"fbm":
+			noise.fractal_type = FastNoiseLite.FRACTAL_FBM
+		"ridged":
+			noise.fractal_type = FastNoiseLite.FRACTAL_RIDGED
+		"ping-pong":
+			noise.fractal_type = FastNoiseLite.FRACTAL_PING_PONG
+
+func set_archipelago_func(string, x1, y1, c):
+	match string:
+		"square":
+			arch_func = square_bump(x1, y1)
+		"euclid":
+			arch_func = euclidean_squared(x1, y1)
+		"super":
+			arch_func = superellipse_falloff(x1, y1)
+		"hyper":
+			arch_func = hyperbolic_falloff(x1, y1, c)
+	#print(arch_func)
 
 func _on_generate_pressed() -> void:
+	set_noise(noise_name)
+	set_fractal(fractal_type)
 	map_array = generate_elevation()
 	create_map()

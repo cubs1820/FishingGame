@@ -5,34 +5,33 @@ extends HBoxContainer
 @onready var super_ellipse_falloff: Button = $"Super Ellipse Falloff"
 @onready var hyperbolic_falloff: Button = $"Hyperbolic Falloff"
 
-# Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	euclidian_squared.button_pressed = true
+	MapGenG.arch_function.emit("euclid")
 
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
 	pass
 
-
 func _on_square_bump_pressed() -> void:
+	MapGenG.arch_function.emit("square")
 	euclidian_squared.button_pressed = false
 	super_ellipse_falloff.button_pressed = false
 	hyperbolic_falloff.button_pressed = false
 
-
 func _on_euclidian_squared_pressed() -> void:
+	MapGenG.arch_function.emit("euclid")
 	square_bump.button_pressed = false
 	super_ellipse_falloff.button_pressed = false
 	hyperbolic_falloff.button_pressed = false
 
-
 func _on_super_ellipse_falloff_pressed() -> void:
+	MapGenG.arch_function.emit("super")
 	euclidian_squared.button_pressed = false
 	square_bump.button_pressed = false
 	hyperbolic_falloff.button_pressed = false
 
 func _on_hyperbolic_falloff_pressed() -> void:
+	MapGenG.arch_function.emit("hyper")
 	euclidian_squared.button_pressed = false
 	super_ellipse_falloff.button_pressed = false
 	square_bump.button_pressed = false

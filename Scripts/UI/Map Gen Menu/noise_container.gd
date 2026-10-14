@@ -8,18 +8,16 @@ extends HBoxContainer
 @onready var value: Button = $Value
 @onready var value_cubic: Button = $"Value Cubic"
 
-# Called when the node enters the scene tree for the first time.
+
 func _ready() -> void:
 	perlin.button_pressed = true
+	MapGenG.noise_type.emit("perlin")
 
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
 	pass
 
-
-
 func _on_perlin_pressed() -> void:
+	MapGenG.noise_type.emit("perlin")
 	simplex.button_pressed = false
 	simplex_smooth.button_pressed = false
 	cellular.button_pressed = false
@@ -27,6 +25,7 @@ func _on_perlin_pressed() -> void:
 	value_cubic.button_pressed = false
 
 func _on_simplex_pressed() -> void:
+	MapGenG.noise_type.emit("simplex")
 	perlin.button_pressed = false
 	simplex_smooth.button_pressed = false
 	cellular.button_pressed = false
@@ -34,6 +33,7 @@ func _on_simplex_pressed() -> void:
 	value_cubic.button_pressed = false
 
 func _on_simplex_smooth_pressed() -> void:
+	MapGenG.noise_type.emit("simplex smooth")
 	perlin.button_pressed = false
 	simplex.button_pressed = false
 	cellular.button_pressed = false
@@ -41,6 +41,7 @@ func _on_simplex_smooth_pressed() -> void:
 	value_cubic.button_pressed = false
 
 func _on_cellular_pressed() -> void:
+	MapGenG.noise_type.emit("cellular")
 	perlin.button_pressed = false
 	simplex.button_pressed = false
 	simplex_smooth.button_pressed = false
@@ -48,6 +49,7 @@ func _on_cellular_pressed() -> void:
 	value_cubic.button_pressed = false
 
 func _on_value_pressed() -> void:
+	MapGenG.noise_type.emit("value")
 	perlin.button_pressed = false
 	simplex.button_pressed = false
 	simplex_smooth.button_pressed = false
@@ -55,6 +57,7 @@ func _on_value_pressed() -> void:
 	value_cubic.button_pressed = false
 
 func _on_value_cubic_pressed() -> void:
+	MapGenG.noise_type.emit("value cubic")
 	perlin.button_pressed = false
 	simplex.button_pressed = false
 	simplex_smooth.button_pressed = false
