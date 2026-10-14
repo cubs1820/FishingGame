@@ -4,15 +4,16 @@ extends Control
 
 
 # Map generation vars
-@export var center_mix := 0.7
-@export var edge_mix := 0.95
-@export var island_radius := 0.6   # radius of the circular gradient (1.0 = middle of map edge)
-@export var blend_start := 0.5     # inside this radius: 100% circular-gradient center
-@export var blend_end := 0.85 
-@export var d_water_level := 0.80
-@export var m_water_level := 0.88
-@export var sand_level := 0.93
-@export var land_level : float = 0.95
+#var center_mix = 0.7 # changes radius of archipelago 0 is larger, 1 smaller
+#var edge_mix = 0.8 # changes border land variation, 0 more variation, 1 more standard
+#var island_radius = 0.6   # radius of the circular gradient (1.0 = middle of map edge) 0.6
+#var blend_start = 0.5   # inside this radius: 100% circular-gradient center 0.5
+#var blend_end = 0.85 # 0.85 
+#var d_water_level = 0.80 # 0.8
+#var m_water_level = 0.88 # 0.88
+#var sand_level = 0.93 # 0.93
+#var land_level : float = 0.95 # 0.95
+
 var map_array 
 var noise := FastNoiseLite.new()
 var mapw : int = 1000
@@ -42,13 +43,14 @@ func _ready() -> void:
 
 
 func _process(_delta: float) -> void:
-	print(arch_func_string)
+	#print(arch_func_string)
 	pass
 
 func generate_elevation() -> Array:
 	noise.seed = randi() # add seed text box to set seed or have it be random
 	noise.frequency = 0.01 # add slider, also add slider for hyperbolic falloff if it is selected to set var c
-	
+	if arch_func_string == null:
+		arch_func_string = "euclid"
 	var map := []
 	for y in maph:
 		var row := []
@@ -58,14 +60,18 @@ func generate_elevation() -> Array:
 			var ny := 2.0 * y / maph - 1.0
 			
 			# Edge treatment: same as your original else-branch
-			var e_edge := lerpf(base, 1.0 - hyperbolic_falloff(nx, ny, 0.0), edge_mix)
+			var e_edge := lerpf(base, 1.0 - hyperbolic_falloff(nx, ny, 0.0), MapGenG.edge_mix)
 			set_archipelago_func(arch_func_string, nx, ny, 0)
 			# Center treatment: circular gradient
-			var e_center := lerpf(base, 1.0 - arch_func, center_mix)
+			var e_center
+			if arch_func_string == "circle":
+				e_center = lerpf(base, arch_func, MapGenG.center_mix)
+			else:
+				e_center = lerpf(base, 1.0 - arch_func, MapGenG.center_mix)
 			
 			# Smooth hand-off by distance from the middle
 			var r := sqrt(nx * nx + ny * ny)
-			var w := 1.0 - smoothstep(blend_start, blend_end, r)
+			var w := 1.0 - smoothstep(MapGenG.blend_start, MapGenG.blend_end, r)
 			row.append(lerpf(e_edge, e_center, w))
 		map.append(row)
 	return map
@@ -77,13 +83,13 @@ func create_map() -> void:
 		for x in mapw:
 			var map_data = map_array[x][y]
 			var color : Color
-			if map_data >= land_level:
+			if map_data >= MapGenG.land_level:
 				color = Color8(34, 139, 34)
-			elif map_data > sand_level:
+			elif map_data > MapGenG.sand_level:
 				color = Color8(238, 214, 175)
-			elif map_data >= m_water_level:
+			elif map_data >= MapGenG.m_water_level:
 				color = Color8(100, 170, 230)    # shallow
-			elif map_data >= d_water_level:
+			elif map_data >= MapGenG.d_water_level:
 				color = Color8(65, 105, 225)     # medium
 			else:
 				color = Color8(25, 50, 140)      # deep
@@ -106,26 +112,10 @@ func hyperbolic_falloff(x: float, y: float, c: float) -> float:
 	var denominator := sqrt(1.0 + c * c) - c
 	return 1.0 - numerator / denominator
 
-func is_land(e: float) -> bool:
-	return e >= land_level
-
-func is_sand(e: float) -> bool:
-	#if e > water_level && e < sand_level:
-	return e > sand_level && e <= land_level
-
-func water_depth(e: float) -> String:
-	if e < d_water_level:
-		return "Deep"
-	elif e >= d_water_level && e < m_water_level:
-		return "Medium"
-	elif e < sand_level:
-		return "Shallow"
-	else:
-		return "Error in water depth func"
 
 func circle_mask(nx: float, ny: float) -> float:
 	# +1 at the center, 0 at island_radius, flattened beyond it
-	var g := 1.0 - sqrt(nx * nx + ny * ny) / island_radius
+	var g = 1.0 - sqrt(nx * nx + ny * ny) / MapGenG.island_radius
 	if g < 0.0:
 		g /= 20.0
 	return g
@@ -171,7 +161,7 @@ func set_archipelago_func(string, x1, y1, c):
 		"square":
 			arch_func = square_bump(x1, y1)
 		"euclid":
-			arch_func = 1 - euclidean_squared(x1, y1)
+			arch_func = euclidean_squared(x1, y1)
 		"super":
 			arch_func = superellipse_falloff(x1, y1)
 		"hyper":

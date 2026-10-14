@@ -16,7 +16,7 @@ func _on_play_pressed() -> void:
 
 
 func _on_generate_world_pressed() -> void:
-	pass # Replace with function body.
+	get_tree().change_scene_to_file("res://Scenes/UI/map_generation.tscn")
 
 
 func _on_settings_pressed() -> void:

@@ -5,7 +5,7 @@
 [ext_resource type="Script" uid="uid://bw4ebq10cf64i" path="res://Scripts/UI/Lure_Grid.gd" id="3_osrsm"]
 [ext_resource type="Script" uid="uid://3smbjm5cggvb" path="res://Scripts/UI/Bait_Grid.gd" id="4_ic2qw"]
 [ext_resource type="Script" uid="uid://un68bkr2q3q5" path="res://Scripts/UI/item_des_panel.gd" id="5_yyv02"]
-[ext_resource type="Texture2D" uid="uid://5jken66nj46s" path="res://Assets/Sprites/Environment/TackleShop/ExitButton.png" id="6_14o23"]
+[ext_resource type="Texture2D" uid="uid://5jken66nj46s" path="res://Assets/Sprites/Buttons/ExitButton.png" id="6_14o23"]
 [ext_resource type="Script" uid="uid://crmjq7523t3ni" path="res://Scripts/UI/inventory_exit_button.gd" id="7_14o23"]
 
 [sub_resource type="Animation" id="Animation_b4npy"]

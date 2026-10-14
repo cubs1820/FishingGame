@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://duf81hvagktu2" path="res://Scripts/TackleShop/tackle_shop_interior.gd" id="1_rugda"]
 [ext_resource type="Theme" uid="uid://ddb2sunsxx6wp" path="res://Assets/Themes/new_theme.tres" id="3_hknlx"]
 [ext_resource type="Texture2D" uid="uid://te6d8jiwif3y" path="res://Assets/Sprites/Environment/TackleShop/test_shop.png" id="4_xelk7"]
-[ext_resource type="Texture2D" uid="uid://5jken66nj46s" path="res://Assets/Sprites/Environment/TackleShop/ExitButton.png" id="5_u7m80"]
+[ext_resource type="Texture2D" uid="uid://5jken66nj46s" path="res://Assets/Sprites/Buttons/ExitButton.png" id="5_u7m80"]
 [ext_resource type="Script" uid="uid://bev3j0uqjep4g" path="res://Scripts/TackleShop/ShopExitButton.gd" id="6_qsiub"]
 
 [sub_resource type="Animation" id="Animation_b4npy"]

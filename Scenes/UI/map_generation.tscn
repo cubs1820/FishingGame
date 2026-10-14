@@ -5,9 +5,18 @@
 [ext_resource type="Script" uid="uid://d0k6oyv2y7xkq" path="res://Scripts/UI/Map Gen Menu/map_generation.gd" id="1_nie2e"]
 [ext_resource type="Texture2D" uid="uid://b01s2uf547xl8" path="res://Assets/UI/label_outline_selected.png" id="2_qqwv5"]
 [ext_resource type="Texture2D" uid="uid://d2prsgqnkx1k5" path="res://Assets/UI/label_outline_hovered.png" id="3_bkmpw"]
-[ext_resource type="Script" uid="uid://cado50emh6g60" path="res://Scripts/UI/Map Gen Menu/Archipelago_Radius_Slider.gd" id="4_cm1rl"]
+[ext_resource type="Script" uid="uid://cado50emh6g60" path="res://Scripts/UI/Map Gen Menu/Deep water slider.gd" id="4_cm1rl"]
 [ext_resource type="Script" uid="uid://xk8t7rdik3wr" path="res://Scripts/UI/Map Gen Menu/fractal_container.gd" id="5_w7jna"]
 [ext_resource type="Script" uid="uid://cvbt1h6ulo6lj" path="res://Scripts/UI/Map Gen Menu/archipelago_function.gd" id="6_nie2e"]
+[ext_resource type="Script" uid="uid://d4eimr0cmu1vc" path="res://Scripts/UI/Map Gen Menu/medium_water_slider.gd" id="9_sxf2t"]
+[ext_resource type="Script" uid="uid://xqab8pbcvrl3" path="res://Scripts/UI/Map Gen Menu/sand_level_slider.gd" id="10_ytaa8"]
+[ext_resource type="Script" uid="uid://druwvbdwknw38" path="res://Scripts/UI/Map Gen Menu/land_level_slider.gd" id="11_uyshx"]
+[ext_resource type="Script" uid="uid://8wk8hdaj5wvb" path="res://Scripts/UI/Map Gen Menu/center_gradient_slider.gd" id="12_wf6du"]
+[ext_resource type="Script" uid="uid://dxuvei1lb60xt" path="res://Scripts/UI/Map Gen Menu/gradient_extent_slider.gd" id="13_qc3j5"]
+[ext_resource type="Script" uid="uid://demhwp4rylima" path="res://Scripts/UI/Map Gen Menu/center.gd" id="14_2quqm"]
+[ext_resource type="Script" uid="uid://bfyoen2u0of70" path="res://Scripts/UI/Map Gen Menu/land_border_variation.gd" id="15_45f6k"]
+[ext_resource type="Texture2D" uid="uid://5jken66nj46s" path="res://Assets/Sprites/Buttons/ExitButton.png" id="16_2quqm"]
+[ext_resource type="Script" uid="uid://bbgvwy58h80jo" path="res://Scripts/UI/Map Gen Menu/MapGenExitButton.gd" id="17_45f6k"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8hmf1"]
 bg_color = Color(0.12941177, 0.30980393, 0.17254902, 1)
@@ -40,6 +49,9 @@ bg_color = Color(0, 0, 0, 1)
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2e846"]
 bg_color = Color(0.23921569, 0.23921569, 0.23921569, 1)
 
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_wf6du"]
+texture = ExtResource("16_2quqm")
+
 [node name="Map Generation" type="Control" unique_id=1583293512]
 layout_mode = 3
 anchors_preset = 15
@@ -69,10 +81,10 @@ anchor_left = 0.066
 anchor_top = 0.128
 anchor_right = 0.91700006
 anchor_bottom = 0.18300001
-offset_left = 4.5200043
-offset_top = -0.16000366
-offset_right = 0.23999023
-offset_bottom = 0.23999023
+offset_left = -44.479996
+offset_top = -37.160004
+offset_right = -48.76001
+offset_bottom = -36.76001
 theme_override_constants/separation = 30
 script = ExtResource("1_ig8uw")
 
@@ -138,10 +150,10 @@ anchor_left = 0.045
 anchor_top = 0.071
 anchor_right = 0.16100001
 anchor_bottom = 0.126
-offset_left = 0.3999977
-offset_top = -0.12000275
-offset_right = -0.25393677
-offset_bottom = 0.27999878
+offset_left = -14.600002
+offset_top = -37.120003
+offset_right = -15.253937
+offset_bottom = -36.72
 text = "Noise Type"
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -153,10 +165,10 @@ anchor_left = 0.066
 anchor_top = 0.128
 anchor_right = 0.91700006
 anchor_bottom = 0.18300001
-offset_left = 4.5200043
-offset_top = 98.84
-offset_right = 0.23999023
-offset_bottom = 99.23999
+offset_left = -44.479996
+offset_top = 61.839996
+offset_right = -48.76001
+offset_bottom = 62.23999
 theme_override_constants/separation = 30
 script = ExtResource("5_w7jna")
 
@@ -204,10 +216,10 @@ anchor_left = 0.045
 anchor_top = 0.071
 anchor_right = 0.16100001
 anchor_bottom = 0.126
-offset_left = 0.3999977
-offset_top = 98.88
-offset_right = -0.25393677
-offset_bottom = 99.28
+offset_left = -14.600002
+offset_top = 61.879997
+offset_right = -15.253937
+offset_bottom = 62.28
 text = "Fractal Type"
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -219,10 +231,10 @@ anchor_left = 0.066
 anchor_top = 0.128
 anchor_right = 0.91700006
 anchor_bottom = 0.18300001
-offset_left = 4.5200043
-offset_top = 200.84
-offset_right = 0.23999023
-offset_bottom = 201.23999
+offset_left = -44.479996
+offset_top = 163.84
+offset_right = -48.76001
+offset_bottom = 164.23999
 theme_override_constants/separation = 30
 script = ExtResource("6_nie2e")
 
@@ -263,6 +275,15 @@ theme_override_styles/hover = SubResource("StyleBoxTexture_ig8uw")
 toggle_mode = true
 text = "Hyperbolic Falloff"
 
+[node name="Circle Mask" type="Button" parent="Archipelago function" unique_id=542259540]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxTexture_qqwv5")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_cm1rl")
+theme_override_styles/hover = SubResource("StyleBoxTexture_ig8uw")
+toggle_mode = true
+text = "Circle Mask"
+
 [node name="Archipelago Function" type="Label" parent="." unique_id=18318553]
 layout_mode = 1
 anchors_preset = -1
@@ -270,52 +291,13 @@ anchor_left = 0.045
 anchor_top = 0.071
 anchor_right = 0.16100001
 anchor_bottom = 0.126
-offset_left = 8.399998
-offset_top = 200.88
-offset_right = 65.91998
-offset_bottom = 201.28
+offset_left = -14.600002
+offset_top = 163.88
+offset_right = 42.919983
+offset_bottom = 164.28
 text = "Archipelago Function"
 horizontal_alignment = 1
 vertical_alignment = 1
-
-[node name="Archipelago Radius" type="Label" parent="." unique_id=1379650585]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.045
-anchor_top = 0.467
-anchor_right = 0.224
-anchor_bottom = 0.55
-offset_left = -2.6000023
-offset_top = -0.23999023
-offset_right = -0.37597656
-offset_bottom = -0.2666626
-text = "Archipelago Radius"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="HSlider" type="HSlider" parent="." unique_id=1100609450]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.076000005
-anchor_top = 0.546
-anchor_right = 0.31100002
-anchor_bottom = 0.586
-offset_left = -0.2800064
-offset_top = -0.11999512
-offset_right = -0.20501709
-offset_bottom = 0.07998657
-max_value = 1.0
-step = 0.1
-value = 0.6
-script = ExtResource("4_cm1rl")
-
-[node name="Label" type="Label" parent="HSlider" unique_id=1368457983]
-layout_mode = 0
-offset_left = 139.0
-offset_top = 27.0
-offset_right = 179.0
-offset_bottom = 50.0
-text = "0.0"
 
 [node name="Map Preview Outline" type="PanelContainer" parent="." unique_id=1819996859]
 layout_mode = 0
@@ -348,14 +330,280 @@ layout_mode = 2
 [node name="Generate" type="Button" parent="." unique_id=1514882199]
 custom_minimum_size = Vector2(150, 0)
 layout_mode = 0
-offset_left = 193.56522
-offset_top = 638.0
-offset_right = 664.0
-offset_bottom = 681.0
+offset_left = 193.0
+offset_top = 636.0
+offset_right = 663.4348
+offset_bottom = 679.0
 theme_override_styles/normal = SubResource("StyleBoxTexture_qqwv5")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_bkmpw")
 theme_override_styles/hover = SubResource("StyleBoxTexture_q3b1s")
 text = "Generate Map"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1872468014]
+layout_mode = 0
+offset_left = 44.0
+offset_top = 355.0
+offset_right = 294.0
+offset_bottom = 578.0
+theme_override_constants/separation = 50
+
+[node name="Deep Water" type="HSlider" parent="VBoxContainer" unique_id=1100609450]
+layout_mode = 2
+max_value = 1.0
+step = 0.01
+value = 0.9
+script = ExtResource("4_cm1rl")
+
+[node name="Deep Water" type="Label" parent="VBoxContainer/Deep Water" unique_id=1379650585]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.044000003
+anchor_top = -2.187
+anchor_right = 0.63600004
+anchor_bottom = -1.4900001
+offset_left = 29.0
+offset_top = 10.992001
+offset_right = 28.999985
+offset_bottom = 22.173338
+text = "Deep Water Level"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Value Label" type="Label" parent="VBoxContainer/Deep Water" unique_id=1368457983]
+layout_mode = 0
+offset_left = 103.0
+offset_top = 15.0
+offset_right = 143.0
+offset_bottom = 38.0
+text = "0.0"
+
+[node name="Medium Water" type="HSlider" parent="VBoxContainer" unique_id=475129874]
+layout_mode = 2
+max_value = 1.0
+step = 0.01
+value = 0.8
+script = ExtResource("9_sxf2t")
+
+[node name="Medium Water" type="Label" parent="VBoxContainer/Medium Water" unique_id=970282618]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.044000003
+anchor_top = -2.187
+anchor_right = 0.63600004
+anchor_bottom = -1.4900001
+offset_left = 27.0
+offset_top = 11.992001
+offset_right = 38.999985
+offset_bottom = 23.173338
+text = "Medium Water Level"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Value Label" type="Label" parent="VBoxContainer/Medium Water" unique_id=678075585]
+layout_mode = 0
+offset_left = 103.0
+offset_top = 15.0
+offset_right = 143.0
+offset_bottom = 38.0
+text = "0.0"
+
+[node name="Sand" type="HSlider" parent="VBoxContainer" unique_id=1799696608]
+layout_mode = 2
+max_value = 1.0
+step = 0.01
+value = 0.93
+script = ExtResource("10_ytaa8")
+
+[node name="Sand" type="Label" parent="VBoxContainer/Sand" unique_id=1874843875]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.044000003
+anchor_top = -2.187
+anchor_right = 0.63600004
+anchor_bottom = -1.4900001
+offset_left = 29.0
+offset_top = 11.992001
+offset_right = 28.999985
+offset_bottom = 23.173338
+text = "Sand Level"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Value Label" type="Label" parent="VBoxContainer/Sand" unique_id=1150282526]
+layout_mode = 0
+offset_left = 103.0
+offset_top = 15.0
+offset_right = 143.0
+offset_bottom = 38.0
+text = "0.0"
+
+[node name="Land" type="HSlider" parent="VBoxContainer" unique_id=212389240]
+layout_mode = 2
+max_value = 1.0
+step = 0.01
+value = 0.95
+script = ExtResource("11_uyshx")
+
+[node name="Land" type="Label" parent="VBoxContainer/Land" unique_id=1784897437]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.044000003
+anchor_top = -2.187
+anchor_right = 0.63600004
+anchor_bottom = -1.4900001
+offset_left = 34.0
+offset_top = 11.992001
+offset_right = 33.999985
+offset_bottom = 23.173338
+text = "Land Level"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Value Label" type="Label" parent="VBoxContainer/Land" unique_id=56136052]
+layout_mode = 0
+offset_left = 103.0
+offset_top = 15.0
+offset_right = 143.0
+offset_bottom = 38.0
+text = "0.0"
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="." unique_id=77854030]
+layout_mode = 0
+offset_left = 543.0
+offset_top = 355.0
+offset_right = 793.0
+offset_bottom = 599.0
+theme_override_constants/separation = 50
+
+[node name="Center Gradient" type="HSlider" parent="VBoxContainer2" unique_id=1541286540]
+layout_mode = 2
+max_value = 1.0
+step = 0.01
+value = 0.5
+script = ExtResource("12_wf6du")
+
+[node name="Center Gradient" type="Label" parent="VBoxContainer2/Center Gradient" unique_id=1378964664]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.044000003
+anchor_top = -2.187
+anchor_right = 0.63600004
+anchor_bottom = -1.4900001
+offset_left = 37.0
+offset_top = 11.992001
+offset_right = 36.999985
+offset_bottom = 23.173338
+text = "Center Gradient"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Value Label" type="Label" parent="VBoxContainer2/Center Gradient" unique_id=1560686711]
+layout_mode = 0
+offset_left = 106.0
+offset_top = 15.0
+offset_right = 146.0
+offset_bottom = 38.0
+text = "0.0"
+
+[node name="Gradient Extent" type="HSlider" parent="VBoxContainer2" unique_id=150239217]
+layout_mode = 2
+max_value = 1.0
+step = 0.01
+value = 0.85
+script = ExtResource("13_qc3j5")
+
+[node name="Gradient Extent" type="Label" parent="VBoxContainer2/Gradient Extent" unique_id=484817949]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.044000003
+anchor_top = -2.187
+anchor_right = 0.63600004
+anchor_bottom = -1.4900001
+offset_left = 37.0
+offset_top = 11.992001
+offset_right = 36.999985
+offset_bottom = 23.173338
+text = "Gradient Extent"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Value Label" type="Label" parent="VBoxContainer2/Gradient Extent" unique_id=1707859826]
+layout_mode = 0
+offset_left = 106.0
+offset_top = 15.0
+offset_right = 146.0
+offset_bottom = 38.0
+text = "0.0"
+
+[node name="Archipelago Radius" type="HSlider" parent="VBoxContainer2" unique_id=1521582975]
+layout_mode = 2
+max_value = 1.0
+step = 0.01
+value = 0.7
+script = ExtResource("14_2quqm")
+
+[node name="Radius" type="Label" parent="VBoxContainer2/Archipelago Radius" unique_id=647705141]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.044000003
+anchor_top = -2.187
+anchor_right = 0.63600004
+anchor_bottom = -1.4900001
+offset_left = 31.0
+offset_top = 11.992001
+offset_right = 30.999985
+offset_bottom = 23.173338
+text = "Archipelago Radius"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Value Label" type="Label" parent="VBoxContainer2/Archipelago Radius" unique_id=1681129178]
+layout_mode = 0
+offset_left = 106.0
+offset_top = 15.0
+offset_right = 146.0
+offset_bottom = 38.0
+text = "0.0"
+
+[node name="Land Border Variation" type="HSlider" parent="VBoxContainer2" unique_id=902142168]
+layout_mode = 2
+max_value = 1.0
+step = 0.01
+value = 0.8
+script = ExtResource("15_45f6k")
+
+[node name="Land" type="Label" parent="VBoxContainer2/Land Border Variation" unique_id=2010951864]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.044000003
+anchor_top = -2.187
+anchor_right = 0.63600004
+anchor_bottom = -1.4900001
+offset_left = 23.0
+offset_top = 11.992001
+offset_right = 45.999985
+offset_bottom = 23.173338
+text = "Land Border Variation"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Value Label" type="Label" parent="VBoxContainer2/Land Border Variation" unique_id=1770314192]
+layout_mode = 0
+offset_left = 106.0
+offset_top = 15.0
+offset_right = 146.0
+offset_bottom = 38.0
+text = "0.0"
+
+[node name="Exit" type="Button" parent="." unique_id=1801240526]
+layout_mode = 0
+offset_left = 1225.0
+offset_top = 19.0
+offset_right = 1233.0
+offset_bottom = 27.0
+scale = Vector2(4.960533, 4.960533)
+theme_override_styles/normal = SubResource("StyleBoxTexture_wf6du")
+script = ExtResource("17_45f6k")
 
 [connection signal="pressed" from="Noise container/Perlin" to="Noise container" method="_on_perlin_pressed"]
 [connection signal="pressed" from="Noise container/Simplex" to="Noise container" method="_on_simplex_pressed"]
@@ -371,5 +619,14 @@ text = "Generate Map"
 [connection signal="pressed" from="Archipelago function/Euclidian Squared" to="Archipelago function" method="_on_euclidian_squared_pressed"]
 [connection signal="pressed" from="Archipelago function/Super Ellipse Falloff" to="Archipelago function" method="_on_super_ellipse_falloff_pressed"]
 [connection signal="pressed" from="Archipelago function/Hyperbolic Falloff" to="Archipelago function" method="_on_hyperbolic_falloff_pressed"]
-[connection signal="value_changed" from="HSlider" to="HSlider" method="_on_value_changed"]
+[connection signal="pressed" from="Archipelago function/Circle Mask" to="Archipelago function" method="_on_circle_mask_pressed"]
 [connection signal="pressed" from="Generate" to="." method="_on_generate_pressed"]
+[connection signal="value_changed" from="VBoxContainer/Deep Water" to="VBoxContainer/Deep Water" method="_on_value_changed"]
+[connection signal="value_changed" from="VBoxContainer/Medium Water" to="VBoxContainer/Medium Water" method="_on_value_changed"]
+[connection signal="value_changed" from="VBoxContainer/Sand" to="VBoxContainer/Sand" method="_on_value_changed"]
+[connection signal="value_changed" from="VBoxContainer/Land" to="VBoxContainer/Land" method="_on_value_changed"]
+[connection signal="value_changed" from="VBoxContainer2/Center Gradient" to="VBoxContainer2/Center Gradient" method="_on_value_changed"]
+[connection signal="value_changed" from="VBoxContainer2/Gradient Extent" to="VBoxContainer2/Gradient Extent" method="_on_value_changed"]
+[connection signal="value_changed" from="VBoxContainer2/Archipelago Radius" to="VBoxContainer2/Archipelago Radius" method="_on_value_changed"]
+[connection signal="value_changed" from="VBoxContainer2/Land Border Variation" to="VBoxContainer2/Land Border Variation" method="_on_value_changed"]
+[connection signal="pressed" from="Exit" to="Exit" method="_on_pressed"]
