@@ -329,15 +329,37 @@ layout_mode = 2
 
 [node name="Generate" type="Button" parent="." unique_id=1514882199]
 custom_minimum_size = Vector2(150, 0)
-layout_mode = 0
-offset_left = 193.0
-offset_top = 636.0
-offset_right = 663.4348
-offset_bottom = 679.0
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.15100001
+anchor_top = 0.851
+anchor_right = 0.518
+anchor_bottom = 0.9110001
+offset_left = -0.28001404
+offset_top = 0.27996826
+offset_right = 0.3947754
+offset_bottom = 0.079956055
 theme_override_styles/normal = SubResource("StyleBoxTexture_qqwv5")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_bkmpw")
 theme_override_styles/hover = SubResource("StyleBoxTexture_q3b1s")
 text = "Generate Map"
+
+[node name="Save Map" type="Button" parent="." unique_id=395246813]
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.15100001
+anchor_top = 0.919
+anchor_right = 0.518
+anchor_bottom = 0.97900003
+offset_left = 73.719986
+offset_top = 10.320007
+offset_right = -61.04004
+offset_bottom = -2.2593994
+theme_override_styles/normal = SubResource("StyleBoxTexture_qqwv5")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_bkmpw")
+theme_override_styles/hover = SubResource("StyleBoxTexture_q3b1s")
+text = "Save Map"
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1872468014]
 layout_mode = 0
@@ -351,7 +373,7 @@ theme_override_constants/separation = 50
 layout_mode = 2
 max_value = 1.0
 step = 0.01
-value = 0.9
+value = 0.8
 script = ExtResource("4_cm1rl")
 
 [node name="Deep Water" type="Label" parent="VBoxContainer/Deep Water" unique_id=1379650585]
