@@ -1,5 +1,8 @@
 extends Node
 
+var player_stats : Data
+var generated_maps : SavedMaps
+
 var tilesize : int = 16
 
 var mapw : int = 600

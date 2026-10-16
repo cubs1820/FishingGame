@@ -22,11 +22,11 @@ func fill_inventory():
 		get_child(i).has_item = false
 		get_child(i).slot_filled = false
 	var i = 0
-	for key in PlayerStats.dict_inventory["Lure"]:
-		get_child(i).item_name = PlayerStats.dict_inventory["Lure"][key]["Name"]
-		get_child(i).item_description = PlayerStats.dict_inventory["Lure"][key]["Description"]
-		get_child(i).item_cost = PlayerStats.dict_inventory["Lure"][key]["Cost"]
-		get_child(i).get_node("Sprite2D").texture = PlayerStats.dict_inventory["Lure"][key]["Texture"]
+	for key in Global.Data.dict_inventory["Lure"]:
+		get_child(i).item_name = Global.Data.dict_inventory["Lure"][key]["Name"]
+		get_child(i).item_description = Global.Data.dict_inventory["Lure"][key]["Description"]
+		get_child(i).item_cost = Global.Data.dict_inventory["Lure"][key]["Cost"]
+		get_child(i).get_node("Sprite2D").texture = Global.Data.dict_inventory["Lure"][key]["Texture"]
 		get_child(i).has_item = true
 		get_child(i).slot_filled = true
 		i += 1

@@ -643,6 +643,7 @@ script = ExtResource("17_45f6k")
 [connection signal="pressed" from="Archipelago function/Hyperbolic Falloff" to="Archipelago function" method="_on_hyperbolic_falloff_pressed"]
 [connection signal="pressed" from="Archipelago function/Circle Mask" to="Archipelago function" method="_on_circle_mask_pressed"]
 [connection signal="pressed" from="Generate" to="." method="_on_generate_pressed"]
+[connection signal="pressed" from="Save Map" to="." method="_on_save_map_pressed"]
 [connection signal="value_changed" from="VBoxContainer/Deep Water" to="VBoxContainer/Deep Water" method="_on_value_changed"]
 [connection signal="value_changed" from="VBoxContainer/Medium Water" to="VBoxContainer/Medium Water" method="_on_value_changed"]
 [connection signal="value_changed" from="VBoxContainer/Sand" to="VBoxContainer/Sand" method="_on_value_changed"]

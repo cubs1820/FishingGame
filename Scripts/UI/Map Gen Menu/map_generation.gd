@@ -41,11 +41,6 @@ func _ready() -> void:
 	MapGenG.fractal_type.connect(get_fractal)
 	MapGenG.arch_function.connect(get_archipelago_func)
 
-
-func _process(_delta: float) -> void:
-	#print(arch_func_string)
-	pass
-
 func generate_elevation() -> Array:
 	noise.seed = randi() # add seed text box to set seed or have it be random
 	noise.frequency = 0.01 # add slider, also add slider for hyperbolic falloff if it is selected to set var c
@@ -174,3 +169,11 @@ func _on_generate_pressed() -> void:
 	set_fractal(fractal_type)
 	map_array = generate_elevation()
 	create_map()
+
+
+func _on_save_map_pressed() -> void:
+	for i in Global.generated_maps.save_array_size:
+		if Global.generated_maps.num_save_slots[i].is_empty():
+			Global.generated_maps.num_save_slots[i] = map_array
+			print(Global.generated_maps.num_save_slots[i])
+			break

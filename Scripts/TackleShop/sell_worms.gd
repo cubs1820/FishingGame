@@ -44,16 +44,16 @@ func is_mouse_over_lure() -> bool:
 
 func _input(event: InputEvent) -> void:
 	if event is InputEventMouseButton && event.button_index == MOUSE_BUTTON_LEFT:
-		if event.pressed && hovering && flush(PlayerStats.cash_money):
-			PlayerStats.cash_money -= price
-			if PlayerStats.dict_inventory[category].is_empty():
+		if event.pressed && hovering && flush(Global.Data.cash_money):
+			Global.Data.cash_money -= price
+			if Global.Data.dict_inventory[category].is_empty():
 					print("Bait category empty, adding new entry")
-					PlayerStats.dict_inventory[category][0] = AllItems.all_items["Bait"][0]
+					Global.Data.dict_inventory[category][0] = AllItems.all_items["Bait"][0]
 			else:
-				for i in PlayerStats.dict_inventory[category]:
-					if PlayerStats.dict_inventory[category][i]["Name"] == "Can of Worms":
-						PlayerStats.dict_inventory[category][i]["Amount"] += 1
-						print(PlayerStats.dict_inventory[category])
+				for i in Global.Data.dict_inventory[category]:
+					if Global.Data.dict_inventory[category][i]["Name"] == "Can of Worms":
+						Global.Data.dict_inventory[category][i]["Amount"] += 1
+						print(Global.Data.dict_inventory[category])
 			self.queue_free()
 		elif event.pressed && hovering:
 			var tween = get_tree().create_tween()

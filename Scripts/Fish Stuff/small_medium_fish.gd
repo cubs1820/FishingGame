@@ -10,9 +10,11 @@ var data
 var num : int = 0
 var fish_name
 var fish_size : Array = []
+var player
 
 
 func _ready() -> void:
+	player = get_tree().get_first_node_in_group("Player")
 	fish_name = resource.pick_fish()
 	var sprite = resource.fish_list[fish_name]["Texture"]
 	sprite_2d.set_texture(sprite)
@@ -32,11 +34,11 @@ func _physics_process(_delta: float) -> void:
 func send_fish_info(caught):
 	if caught == true && num == 0:
 		num += 1
-		var dict_size = PlayerStats.dict_inventory["Fish"].size()
+		var dict_size = player.stat_sheet.dict_inventory["Fish"].size()
 		var new_entry : Dictionary = {}
-		PlayerStats.dict_inventory["Fish"][dict_size] = new_entry
-		PlayerStats.dict_inventory["Fish"][dict_size]["Species"] = fish_name
-		PlayerStats.dict_inventory["Fish"][dict_size]["Length"] = fish_size[0]
-		PlayerStats.dict_inventory["Fish"][dict_size]["Weight"] = fish_size[1]
-		print(PlayerStats.dict_inventory["Fish"])
+		player.stat_sheet.dict_inventory["Fish"][dict_size] = new_entry
+		player.stat_sheet.dict_inventory["Fish"][dict_size]["Species"] = fish_name
+		player.stat_sheet.dict_inventory["Fish"][dict_size]["Length"] = fish_size[0]
+		player.stat_sheet.dict_inventory["Fish"][dict_size]["Weight"] = fish_size[1]
+		print(player.stat_sheet.dict_inventory["Fish"])
 		num = 0
