@@ -1,0 +1,71 @@
+[gd_scene format=3 uid="uid://cyrjmm6rdws04"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_e1fkg"]
+bg_color = Color(0.025100028, 0.0019999982, 0.2, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_e1fkg"]
+font_size = 65
+font_color = Color(0.92941177, 0.92941177, 0.92941177, 1)
+outline_size = 15
+outline_color = Color(0, 0, 0, 1)
+
+[node name="Save Select" type="Control" unique_id=207773418]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="Panel" parent="." unique_id=1099268560]
+custom_minimum_size = Vector2(640, 360)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_e1fkg")
+
+[node name="Select Save" type="Label" parent="." unique_id=1313403532]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.259
+anchor_top = 0.067
+anchor_right = 0.716
+anchor_bottom = 0.194
+offset_left = 0.47998047
+offset_top = -0.24000168
+offset_right = -0.4800415
+offset_bottom = 0.31999207
+text = "Saves"
+label_settings = SubResource("LabelSettings_e1fkg")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ScrollContainer" type="ScrollContainer" parent="." unique_id=1226676116]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.20500001
+anchor_top = 0.30100003
+anchor_right = 0.47100002
+anchor_bottom = 0.874
+offset_left = -0.4000244
+offset_top = 0.27998352
+offset_right = 0.11999512
+offset_bottom = -0.2800293
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ScrollContainer" unique_id=2136403499]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=241492175]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.638
+anchor_top = 0.337
+anchor_right = 0.94000006
+anchor_bottom = 0.874
+offset_left = -136.64001
+offset_top = 0.35998535
+offset_right = -137.20007
+offset_bottom = -0.2800293
