@@ -172,8 +172,6 @@ func _on_generate_pressed() -> void:
 
 
 func _on_save_map_pressed() -> void:
-	for i in Global.generated_maps.save_array_size:
-		if Global.generated_maps.num_save_slots[i].is_empty():
-			Global.generated_maps.num_save_slots[i] = map_array
-			print(Global.generated_maps.num_save_slots[i])
-			break
+	TestSaveload.new_map()
+	TestSaveload.map.save_map_to_resource(map_array)
+	TestSaveload.save_map()

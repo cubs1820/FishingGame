@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://cyrjmm6rdws04"]
 
+[ext_resource type="Script" uid="uid://c71r7mnfdr6lc" path="res://Scripts/SaveLoad/save_select.gd" id="1_4oyqq"]
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_e1fkg"]
 bg_color = Color(0.025100028, 0.0019999982, 0.2, 1)
 
@@ -16,6 +18,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_4oyqq")
 
 [node name="Panel" type="Panel" parent="." unique_id=1099268560]
 custom_minimum_size = Vector2(640, 360)
@@ -52,11 +55,15 @@ anchor_right = 0.47100002
 anchor_bottom = 0.874
 offset_left = -0.4000244
 offset_top = 0.27998352
-offset_right = 0.11999512
+offset_right = -0.8800049
 offset_bottom = -0.2800293
 
 [node name="VBoxContainer" type="VBoxContainer" parent="ScrollContainer" unique_id=2136403499]
 layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 55
+alignment = 1
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=241492175]
 layout_mode = 1
