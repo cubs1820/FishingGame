@@ -3,6 +3,7 @@ extends Control
 @onready var texture_rect: TextureRect = $"Map Preview Outline/MarginContainer/TextureRect"
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 @onready var map_saved_popup: Panel = $"Map Saved popup"
+@onready var save_map: Button = $"Save Map"
 
 var map_array 
 var noise := FastNoiseLite.new()
@@ -31,6 +32,12 @@ func _ready() -> void:
 	MapGenG.noise_type.connect(get_noise_signal)
 	MapGenG.fractal_type.connect(get_fractal)
 	MapGenG.arch_function.connect(get_archipelago_func)
+
+func _process(_delta: float) -> void:
+	if !map_array:
+		save_map.disabled = true
+	else:
+		save_map.disabled = false
 
 func generate_elevation() -> Array:
 	noise.seed = randi() # add seed text box to set seed or have it be random

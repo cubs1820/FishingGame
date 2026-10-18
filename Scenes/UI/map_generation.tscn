@@ -50,6 +50,10 @@ bg_color = Color(0, 0, 0, 1)
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2e846"]
 bg_color = Color(0.23921569, 0.23921569, 0.23921569, 1)
 
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_242yn"]
+texture = ExtResource("1_82ktc")
+modulate_color = Color(1, 1, 1, 0.78039217)
+
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_wf6du"]
 texture = ExtResource("16_2quqm")
 
@@ -436,6 +440,7 @@ offset_bottom = -2.2593994
 theme_override_styles/normal = SubResource("StyleBoxTexture_qqwv5")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_bkmpw")
 theme_override_styles/hover = SubResource("StyleBoxTexture_q3b1s")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_242yn")
 text = "Save Map"
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1872468014]
