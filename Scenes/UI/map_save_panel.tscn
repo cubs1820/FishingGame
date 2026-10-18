@@ -1,12 +1,14 @@
 [gd_scene format=3 uid="uid://cxl7na6ldpap5"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_e1fkg"]
-bg_color = Color(0.1882353, 0.1882353, 0.1882353, 0.7607843)
+[ext_resource type="Script" uid="uid://docyd0ym07j46" path="res://Scripts/UI/Save Select/map_save_panel.gd" id="1_242yn"]
 
-[sub_resource type="LabelSettings" id="LabelSettings_m6soi"]
-font_size = 25
-outline_size = 6
-outline_color = Color(0, 0, 0, 1)
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vrs3o"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vvoho"]
+bg_color = Color(0.32156864, 0.32156864, 0.32156864, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1l5sw"]
+bg_color = Color(0.6784314, 0.6784314, 0.6784314, 1)
 
 [node name="Map Save Panel" type="Control" unique_id=547661909]
 z_index = 2
@@ -16,8 +18,9 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_242yn")
 
-[node name="Panel" type="Panel" parent="." unique_id=809557815]
+[node name="Button" type="Button" parent="." unique_id=2125868382 groups=["Save Panels"]]
 custom_minimum_size = Vector2(340, 50)
 layout_mode = 1
 anchors_preset = 8
@@ -31,22 +34,11 @@ offset_right = 170.0
 offset_bottom = 25.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_e1fkg")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_vrs3o")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_vvoho")
+theme_override_styles/hover = SubResource("StyleBoxFlat_1l5sw")
+toggle_mode = true
+text = "Button"
 
-[node name="Label" type="Label" parent="." unique_id=819734290]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -99.0
-offset_top = -17.447916
-offset_right = 99.0
-offset_bottom = 17.447916
-grow_horizontal = 2
-grow_vertical = 2
-text = "blah"
-label_settings = SubResource("LabelSettings_m6soi")
-horizontal_alignment = 1
-vertical_alignment = 1
+[connection signal="button_down" from="Button" to="." method="_on_button_button_down"]

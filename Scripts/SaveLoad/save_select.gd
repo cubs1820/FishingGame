@@ -2,16 +2,32 @@ extends Control
 
 @onready var v_box: VBoxContainer = $ScrollContainer/VBoxContainer
 @onready var map_save_panel = preload("res://Scenes/UI/map_save_panel.tscn")
+@onready var map_preview: TextureRect = $"Map Preview Outline/MarginContainer/TextureRect"
+
+var slot
+var button
 
 func _ready() -> void:
+	MapGenG.map_save_pressed.connect(on_button_pressed)
 	TestSaveload.map_files_contents()
 	for i in TestSaveload.map_files_in_directory.size():
-		var slot = map_save_panel.instantiate()
+		slot = map_save_panel.instantiate()
 		v_box.add_child(slot)
-		var label = slot.get_child(1)
-		label.text = TestSaveload.map_files_in_directory[i]
+		button = slot.get_child(0)
+		button.text = TestSaveload.map_files_in_directory[i]
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	pass
+
+func on_button_pressed(butt) -> void:
+	var button = butt.get_child(0)
+	var loaded_data = TestSaveload.load_map(button.text)
+	map_preview.texture = loaded_data.map_img
+	for i in v_box.get_children():
+		for b in i.get_children():
+			if b != butt:
+				b.button_pressed = false
+	
+	

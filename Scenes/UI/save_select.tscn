@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://cyrjmm6rdws04"]
 
 [ext_resource type="Script" uid="uid://c71r7mnfdr6lc" path="res://Scripts/SaveLoad/save_select.gd" id="1_4oyqq"]
+[ext_resource type="Script" uid="uid://bbgvwy58h80jo" path="res://Scripts/UI/Map Gen Menu/MapGenExitButton.gd" id="2_3ei8s"]
+[ext_resource type="Texture2D" uid="uid://5jken66nj46s" path="res://Assets/Sprites/Buttons/ExitButton.png" id="3_41l25"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_e1fkg"]
 bg_color = Color(0.025100028, 0.0019999982, 0.2, 1)
@@ -10,6 +12,25 @@ font_size = 65
 font_color = Color(0.92941177, 0.92941177, 0.92941177, 1)
 outline_size = 15
 outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_4oyqq"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wfivm"]
+bg_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3ei8s"]
+bg_color = Color(0.23921569, 0.23921569, 0.23921569, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_po8lv"]
+texture = ExtResource("3_41l25")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3ei8s"]
+texture = ExtResource("3_41l25")
+modulate_color = Color(1, 1, 1, 0.90588236)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_41l25"]
+texture = ExtResource("3_41l25")
+modulate_color = Color(0.50980395, 0.50980395, 0.50980395, 1)
 
 [node name="Save Select" type="Control" unique_id=207773418]
 layout_mode = 3
@@ -41,7 +62,7 @@ offset_left = 0.47998047
 offset_top = -0.24000168
 offset_right = -0.4800415
 offset_bottom = 0.31999207
-text = "Saves"
+text = "Select Map"
 label_settings = SubResource("LabelSettings_e1fkg")
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -65,14 +86,45 @@ size_flags_vertical = 3
 theme_override_constants/separation = 55
 alignment = 1
 
-[node name="TextureRect" type="TextureRect" parent="." unique_id=241492175]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.638
-anchor_top = 0.337
-anchor_right = 0.94000006
-anchor_bottom = 0.874
-offset_left = -136.64001
-offset_top = 0.35998535
-offset_right = -137.20007
-offset_bottom = -0.2800293
+[node name="Map Preview Outline" type="PanelContainer" parent="." unique_id=2023992982]
+layout_mode = 0
+offset_left = 722.00006
+offset_top = 195.00003
+offset_right = 1089.0
+offset_bottom = 562.0
+scale = Vector2(1.2403637, 1.2403637)
+theme_override_styles/panel = SubResource("StyleBoxEmpty_4oyqq")
+
+[node name="Panel" type="Panel" parent="Map Preview Outline" unique_id=1473813578]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_wfivm")
+
+[node name="MarginContainer" type="MarginContainer" parent="Map Preview Outline" unique_id=61824327]
+custom_maximum_size = Vector2(367, 367)
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="Panel" type="Panel" parent="Map Preview Outline/MarginContainer" unique_id=1904861951]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_3ei8s")
+
+[node name="TextureRect" type="TextureRect" parent="Map Preview Outline/MarginContainer" unique_id=1832436317]
+custom_maximum_size = Vector2(347, 347)
+layout_mode = 2
+
+[node name="Exit" type="Button" parent="." unique_id=1197435532]
+layout_mode = 0
+offset_left = 1225.0
+offset_top = 19.0
+offset_right = 1233.0
+offset_bottom = 27.0
+scale = Vector2(4.960533, 4.960533)
+theme_override_styles/normal = SubResource("StyleBoxTexture_po8lv")
+theme_override_styles/hover = SubResource("StyleBoxTexture_3ei8s")
+theme_override_styles/hover_pressed = SubResource("StyleBoxTexture_41l25")
+script = ExtResource("2_3ei8s")
+
+[connection signal="pressed" from="Exit" to="Exit" method="_on_pressed"]

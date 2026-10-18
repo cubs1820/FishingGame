@@ -17,3 +17,6 @@ var d_water_level = 0.80 # 0.8
 var m_water_level = 0.88 # 0.88
 var sand_level = 0.93 # 0.93
 var land_level : float = 0.95 # 0.95
+
+# Saved maps scene vars
+signal map_save_pressed(button)

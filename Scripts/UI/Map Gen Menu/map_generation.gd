@@ -2,18 +2,6 @@ extends Control
 
 @onready var texture_rect: TextureRect = $"Map Preview Outline/MarginContainer/TextureRect"
 
-
-# Map generation vars
-#var center_mix = 0.7 # changes radius of archipelago 0 is larger, 1 smaller
-#var edge_mix = 0.8 # changes border land variation, 0 more variation, 1 more standard
-#var island_radius = 0.6   # radius of the circular gradient (1.0 = middle of map edge) 0.6
-#var blend_start = 0.5   # inside this radius: 100% circular-gradient center 0.5
-#var blend_end = 0.85 # 0.85 
-#var d_water_level = 0.80 # 0.8
-#var m_water_level = 0.88 # 0.88
-#var sand_level = 0.93 # 0.93
-#var land_level : float = 0.95 # 0.95
-
 var map_array 
 var noise := FastNoiseLite.new()
 var mapw : int = 1000
@@ -23,6 +11,7 @@ var fractal_type
 var arch_func_string
 var arch_func
 
+var image_texture
 
 # Map gen and spawn arrays
 var water_spawns : Array = []
@@ -71,7 +60,6 @@ func generate_elevation() -> Array:
 		map.append(row)
 	return map
 
-
 func create_map() -> void:
 	var img = Image.create(mapw, maph, false, Image.FORMAT_RGB8)
 	for y in maph:
@@ -90,7 +78,7 @@ func create_map() -> void:
 				color = Color8(25, 50, 140)      # deep
 			img.set_pixel(x, y, color)
 	
-	var image_texture = ImageTexture.create_from_image(img)
+	image_texture = ImageTexture.create_from_image(img)
 	texture_rect.texture = image_texture
 
 func square_bump(nx: float, ny: float) -> float:
@@ -173,5 +161,5 @@ func _on_generate_pressed() -> void:
 
 func _on_save_map_pressed() -> void:
 	TestSaveload.new_map()
-	TestSaveload.map.save_map_to_resource(map_array)
+	TestSaveload.map.save_map_to_resource(map_array, image_texture)
 	TestSaveload.save_map()
