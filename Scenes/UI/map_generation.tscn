@@ -17,6 +17,7 @@
 [ext_resource type="Script" uid="uid://bfyoen2u0of70" path="res://Scripts/UI/Map Gen Menu/land_border_variation.gd" id="15_45f6k"]
 [ext_resource type="Texture2D" uid="uid://5jken66nj46s" path="res://Assets/Sprites/Buttons/ExitButton.png" id="16_2quqm"]
 [ext_resource type="Script" uid="uid://bbgvwy58h80jo" path="res://Scripts/UI/Map Gen Menu/MapGenExitButton.gd" id="17_45f6k"]
+[ext_resource type="Texture2D" uid="uid://bbyw4egmr5yl3" path="res://Assets/UI/mapSavedPopup.png" id="18_45f6k"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8hmf1"]
 bg_color = Color(0.12941177, 0.30980393, 0.17254902, 1)
@@ -51,6 +52,82 @@ bg_color = Color(0.23921569, 0.23921569, 0.23921569, 1)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_wf6du"]
 texture = ExtResource("16_2quqm")
+
+[sub_resource type="Animation" id="Animation_4bj7j"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Map Saved popup:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Map Saved popup:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(366, 60.5)]
+}
+
+[sub_resource type="Animation" id="Animation_wy47b"]
+resource_name = "Slide up"
+length = 0.9
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Map Saved popup:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.43333334, 0.8333333),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 0.2901961, 0.2901961, 0)]
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Map Saved popup:position:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(2, 0),
+"points": PackedFloat32Array(625, 0, -10, 0, 10, 550, 0, 0, 0, 0),
+"times": PackedFloat32Array(0, 0.7)
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = false
+tracks/2/path = NodePath("Map Saved popup:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.23333333, 0.73333335),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(366, 720), Vector2(366, 550)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_0jpsa"]
+_data = {
+&"RESET": SubResource("Animation_4bj7j"),
+&"Slide up": SubResource("Animation_wy47b")
+}
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_e1fkg"]
+texture = ExtResource("18_45f6k")
+region_rect = Rect2(32, 80, 191, 79)
 
 [node name="Map Generation" type="Control" unique_id=1583293512]
 layout_mode = 3
@@ -626,6 +703,27 @@ offset_bottom = 27.0
 scale = Vector2(4.960533, 4.960533)
 theme_override_styles/normal = SubResource("StyleBoxTexture_wf6du")
 script = ExtResource("17_45f6k")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=363519322]
+libraries/ = SubResource("AnimationLibrary_0jpsa")
+
+[node name="Map Saved popup" type="Panel" parent="." unique_id=1670652066]
+visible = false
+layout_mode = 0
+offset_left = 366.0
+offset_top = 60.5
+offset_right = 508.59998
+offset_bottom = 106.5
+pivot_offset = Vector2(0, -200)
+theme_override_styles/panel = SubResource("StyleBoxTexture_e1fkg")
+
+[node name="Label" type="Label" parent="Map Saved popup" unique_id=994405456]
+layout_mode = 0
+offset_left = 27.0
+offset_top = 12.0
+offset_right = 116.0
+offset_bottom = 35.0
+text = "Map Saved!"
 
 [connection signal="pressed" from="Noise container/Perlin" to="Noise container" method="_on_perlin_pressed"]
 [connection signal="pressed" from="Noise container/Simplex" to="Noise container" method="_on_simplex_pressed"]

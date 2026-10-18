@@ -1,6 +1,8 @@
 extends Control
 
 @onready var texture_rect: TextureRect = $"Map Preview Outline/MarginContainer/TextureRect"
+@onready var animation_player: AnimationPlayer = $AnimationPlayer
+@onready var map_saved_popup: Panel = $"Map Saved popup"
 
 var map_array 
 var noise := FastNoiseLite.new()
@@ -160,6 +162,8 @@ func _on_generate_pressed() -> void:
 
 
 func _on_save_map_pressed() -> void:
+	animation_player.play("Slide up")
+	map_saved_popup.show()
 	TestSaveload.new_map()
 	TestSaveload.map.save_map_to_resource(map_array, image_texture)
 	TestSaveload.save_map()
