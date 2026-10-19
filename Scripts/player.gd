@@ -57,7 +57,7 @@ func set_player_position(spawn_loc):
 	player.position = spawn_loc
 
 
-func check_fish_size(fish_data) -> void:
+func check_fish_size(_fish_data) -> void:
 	if fish_data_array.size() == 0:
 		stat_sheet.largest_fish = fish_data_array[0][0] # Fish array stores weight in [i][0] and length in [i][1]
 	for i in fish_data_array.size():

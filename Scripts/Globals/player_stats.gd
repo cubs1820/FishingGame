@@ -34,3 +34,10 @@ class_name Data
 }
 
 @export var map_data : Array = [] 
+
+#func save_player_info_to_resource(arr):
+	#
+
+func aggregate_player_data(fish_num, big_fish, traveled, cash, position, inv, map) -> Array:
+	var save_array : Array = [fish_num, big_fish, traveled, cash, position, inv, map]
+	return save_array
