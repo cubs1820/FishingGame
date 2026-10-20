@@ -19,7 +19,7 @@ func fill_inventory():
 		get_child(i).item_cost = 0
 		get_child(i).item_count = 0
 		get_child(i).has_item = false
-	if Global.Data.dict_inventory["Bait"].is_empty():
+	if TestSaveload.map.game_data.dict_inventory["Bait"].is_empty():#Global.Data.dict_inventory["Bait"].is_empty():
 		for i in num_slots:
 			get_child(i).item_name = ""
 			get_child(i).item_description = ""
@@ -27,23 +27,12 @@ func fill_inventory():
 			get_child(i).item_count = 0
 			get_child(i).has_item = false
 	else:
-		for key in Global.Data.dict_inventory["Bait"]:
-			for i in Global.Data.dict_inventory["Bait"].size():
-				get_child(i).item_name = Global.Data.dict_inventory["Bait"][key]["Name"]
-				get_child(i).item_description = Global.Data.dict_inventory["Bait"][key]["Description"]
-				get_child(i).item_cost = Global.Data.dict_inventory["Bait"][key]["Cost"]
-				get_child(i).get_node("Sprite2D").texture = Global.Data.dict_inventory["Bait"][key]["Texture"]
+		for key in TestSaveload.map.game_data.dict_inventory["Bait"]:
+			for i in TestSaveload.map.game_data.dict_inventory["Bait"].size():
+				get_child(i).item_name = TestSaveload.map.game_data.dict_inventory["Bait"][key]["Name"]
+				get_child(i).item_description = TestSaveload.map.game_data.dict_inventory["Bait"][key]["Description"]
+				get_child(i).item_cost = TestSaveload.map.game_data.dict_inventory["Bait"][key]["Cost"]
+				get_child(i).get_node("Sprite2D").texture = TestSaveload.map.game_data.dict_inventory["Bait"][key]["Texture"]
 				get_child(i).get_node("Sprite2D").offset = Vector2(0, 0)
-				get_child(i).item_count = Global.Data.dict_inventory["Bait"][key]["Amount"]
+				get_child(i).item_count = TestSaveload.map.game_data.dict_inventory["Bait"][key]["Amount"]
 				get_child(i).has_item = true
-		#for i in Global.Data.dict_inventory["Bait"]:
-			#get_child(i).item_name = Global.Data.dict_inventory["Bait"][i]["Name"]
-			#get_child(i).item_description = Global.Data.dict_inventory["Bait"][i]["Description"]
-			#get_child(i).item_cost = Global.Data.dict_inventory["Bait"][i]["Cost"]
-			#get_child(i).get_node("Sprite2D").texture = Global.Data.dict_inventory["Bait"][i]["Texture"]
-			#get_child(i).get_node("Sprite2D").offset = Vector2(0, 0)
-			#get_child(i).item_count = Global.Data.dict_inventory["Bait"][i]["Amount"]
-			#get_child(i).has_item = true
-		
-		#item_name.text = get_child(i).item_name
-		#description.text = get_child(i).item_description

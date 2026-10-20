@@ -46,14 +46,14 @@ func _input(event: InputEvent) -> void:
 	if event is InputEventMouseButton && event.button_index == MOUSE_BUTTON_LEFT:
 		if event.pressed && hovering && flush(TestSaveload.map.game_data.cash_money):
 			TestSaveload.map.game_data.cash_money -= price
-			if Global.Data.dict_inventory[category].is_empty():
+			if TestSaveload.map.game_data.dict_inventory[category].is_empty():
 					print("Bait category empty, adding new entry")
-					Global.Data.dict_inventory[category][0] = AllItems.all_items["Bait"][0]
+					TestSaveload.map.game_data.dict_inventory[category][0] = AllItems.all_items["Bait"][0]
 			else:
-				for i in Global.Data.dict_inventory[category]:
-					if Global.Data.dict_inventory[category][i]["Name"] == "Can of Worms":
-						Global.Data.dict_inventory[category][i]["Amount"] += 1
-						print(Global.Data.dict_inventory[category])
+				for i in TestSaveload.map.game_data.dict_inventory[category]:
+					if TestSaveload.map.game_data.dict_inventory[category][i]["Name"] == "Can of Worms":
+						TestSaveload.map.game_data.dict_inventory[category][i]["Amount"] += 1
+						print(TestSaveload.map.game_data.dict_inventory[category])
 			self.queue_free()
 		elif event.pressed && hovering:
 			var tween = get_tree().create_tween()

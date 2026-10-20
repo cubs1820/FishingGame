@@ -312,7 +312,7 @@ script = ExtResource("24_jut3y")
 shape = SubResource("RectangleShape2D_v2nl5")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1593159247 groups=["Camera"]]
-zoom = Vector2(2.3, 2.3)
+zoom = Vector2(2, 2)
 limit_enabled = false
 limit_left = -18
 limit_top = 100
