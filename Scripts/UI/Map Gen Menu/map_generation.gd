@@ -104,7 +104,6 @@ func hyperbolic_falloff(x: float, y: float, c: float) -> float:
 	var denominator := sqrt(1.0 + c * c) - c
 	return 1.0 - numerator / denominator
 
-
 func circle_mask(nx: float, ny: float) -> float:
 	# +1 at the center, 0 at island_radius, flattened beyond it
 	var g = 1.0 - sqrt(nx * nx + ny * ny) / MapGenG.island_radius
@@ -160,6 +159,7 @@ func set_archipelago_func(string, x1, y1, c):
 			arch_func = hyperbolic_falloff(x1, y1, c)
 		"circle":
 			arch_func = circle_mask(x1, y1)
+
 
 func _on_generate_pressed() -> void:
 	set_noise(noise_name)

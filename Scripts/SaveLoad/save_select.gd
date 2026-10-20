@@ -29,5 +29,19 @@ func on_button_pressed(butt) -> void:
 		for b in i.get_children():
 			if b != butt:
 				b.button_pressed = false
-	
-	
+
+
+
+func _on_yes_pressed() -> void:
+	#var loaded_data = TestSaveload.load_map(button.text)
+	TestSaveload.new_game(button.text)
+	get_tree().change_scene_to_file("res://Scenes/main.tscn")
+
+
+func _on_no_pressed() -> void:
+	$"Start New Game".hide()
+
+
+func _on_play_pressed() -> void:
+	if map_preview.texture && !TestSaveload.map.game_data:
+		$"Start New Game".show()

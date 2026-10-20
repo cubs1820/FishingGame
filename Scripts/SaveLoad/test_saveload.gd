@@ -25,18 +25,19 @@ var map_files_in_directory : Array = []
 func new_map() -> void:
 	map = MapResource.new()
 
-func new_game() -> void:
+func new_game(chosen_map) -> void:
 	player_data = Data.new()
+	map.game_data = player_data
+	var loaded_map = load_map(chosen_map)
+	#map.map_array = loaded_map.map_array
+	for x in loaded_map.map_array[0].size():
+		var row : Array = []
+		for y in loaded_map.map_array[x].size():
+			row.append(loaded_map.map_array[x][y])
+		map.map_array.append(row)
 
 func save_game() -> void:
-	save_files_contents()
-	check_saved_game_folder()
-	if save_files_in_directory.size() == 0:
-		save_num = 1
-	else:
-		save_num = map_files_in_directory.size() + 1
-	save_num_str = str(save_num)
-	ResourceSaver.save(player_data, GAME_PATH + save_name + save_num_str + file_ext)
+	map.game_data = player_data
 
 func save_map() -> void:
 	map_files_contents()
@@ -46,7 +47,8 @@ func save_map() -> void:
 	else:
 		map_num = map_files_in_directory.size() + 1
 	map_num_str = str(map_num)
-	ResourceSaver.save(map, MAP_PATH + map_name + map_num_str + file_ext)
+	map.map_path = MAP_PATH + map_name + map_num_str + file_ext
+	ResourceSaver.save(map, map.map_path)
 	#print(ProjectSettings.globalize_path("user://"))
 
 func load_map(file) -> Variant:
@@ -72,19 +74,3 @@ func check_map_save_folder() -> void:
 	var dir_exists = DirAccess.dir_exists_absolute(MAP_PATH)
 	if !dir_exists:
 		DirAccess.make_dir_absolute(MAP_PATH)
-
-func check_saved_game_folder() -> void:
-	var dir_exists = DirAccess.dir_exists_absolute(GAME_PATH)
-	if !dir_exists:
-		DirAccess.make_dir_absolute(GAME_PATH)
-
-func save_files_contents() -> void:
-	save_files_in_directory = []
-	var dir = DirAccess.open(GAME_PATH)
-	if dir:
-		dir.list_dir_begin()
-		var file_name = dir.get_next()
-		while file_name != "":
-			map_files_in_directory.append(file_name)
-			file_name = dir.get_next()
-		dir.list_dir_end()

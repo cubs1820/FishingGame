@@ -44,8 +44,8 @@ func is_mouse_over_lure() -> bool:
 
 func _input(event: InputEvent) -> void:
 	if event is InputEventMouseButton && event.button_index == MOUSE_BUTTON_LEFT:
-		if event.pressed && hovering && flush(Global.Data.cash_money):
-			Global.Data.cash_money -= price
+		if event.pressed && hovering && flush(TestSaveload.map.game_data.cash_money):
+			TestSaveload.map.game_data.cash_money -= price
 			if Global.Data.dict_inventory[category].is_empty():
 					print("Bait category empty, adding new entry")
 					Global.Data.dict_inventory[category][0] = AllItems.all_items["Bait"][0]

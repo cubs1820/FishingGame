@@ -11,7 +11,10 @@ bg_color = Color(0.025100028, 0.0019999982, 0.2, 1)
 font_size = 65
 font_color = Color(0.92941177, 0.92941177, 0.92941177, 1)
 outline_size = 15
-outline_color = Color(0, 0, 0, 1)
+outline_color = Color(0.38039216, 0.36862746, 0.32156864, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_41l25"]
+bg_color = Color(0, 0, 0, 0.3137255)
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_4oyqq"]
 
@@ -31,6 +34,17 @@ modulate_color = Color(1, 1, 1, 0.90588236)
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_41l25"]
 texture = ExtResource("3_41l25")
 modulate_color = Color(0.50980395, 0.50980395, 0.50980395, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2e846"]
+bg_color = Color(0.011764706, 0.09803922, 0.25882354, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qeuat"]
+bg_color = Color(0.007843138, 0.06666667, 0.16862746, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_2e846"]
+font_size = 36
+outline_size = 20
+outline_color = Color(0.38, 0.3705, 0.323, 1)
 
 [node name="Save Select" type="Control" unique_id=207773418]
 layout_mode = 3
@@ -72,19 +86,22 @@ layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.20500001
 anchor_top = 0.30100003
-anchor_right = 0.47100002
-anchor_bottom = 0.874
-offset_left = -0.4000244
+anchor_right = 0.47000003
+anchor_bottom = 0.79200006
+offset_left = 3.5999756
 offset_top = 0.27998352
-offset_right = -0.8800049
-offset_bottom = -0.2800293
+offset_right = 4.3999634
+offset_bottom = -0.24005127
+grow_horizontal = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_41l25")
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 3
 
 [node name="VBoxContainer" type="VBoxContainer" parent="ScrollContainer" unique_id=2136403499]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 theme_override_constants/separation = 55
-alignment = 1
 
 [node name="Map Preview Outline" type="PanelContainer" parent="." unique_id=2023992982]
 layout_mode = 0
@@ -116,15 +133,87 @@ custom_maximum_size = Vector2(347, 347)
 layout_mode = 2
 
 [node name="Exit" type="Button" parent="." unique_id=1197435532]
-layout_mode = 0
-offset_left = 1225.0
-offset_top = 19.0
-offset_right = 1233.0
-offset_bottom = 27.0
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.957
+anchor_top = 0.026
+anchor_right = 0.98800004
+anchor_bottom = 0.082
+offset_left = 0.040039063
+offset_top = 0.27999878
+offset_right = -31.640015
+offset_bottom = -32.04
+grow_horizontal = 0
 scale = Vector2(4.960533, 4.960533)
 theme_override_styles/normal = SubResource("StyleBoxTexture_po8lv")
 theme_override_styles/hover = SubResource("StyleBoxTexture_3ei8s")
 theme_override_styles/hover_pressed = SubResource("StyleBoxTexture_41l25")
 script = ExtResource("2_3ei8s")
 
+[node name="Play" type="Button" parent="." unique_id=1441639285]
+layout_mode = 0
+offset_left = 261.0
+offset_top = 594.0
+offset_right = 611.0
+offset_bottom = 644.0
+theme_override_font_sizes/font_size = 27
+text = "Play"
+
+[node name="Start New Game" type="Control" parent="." unique_id=1088575373]
+visible = false
+z_index = 2
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="PanelContainer" type="PanelContainer" parent="Start New Game" unique_id=994879969]
+layout_mode = 0
+offset_left = 345.47565
+offset_top = 239.0
+offset_right = 913.0
+offset_bottom = 432.0
+
+[node name="Outline" type="Panel" parent="Start New Game/PanelContainer" unique_id=215210088]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_2e846")
+
+[node name="MarginContainer" type="MarginContainer" parent="Start New Game/PanelContainer" unique_id=1772689404]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="Panel" type="Panel" parent="Start New Game/PanelContainer/MarginContainer" unique_id=281854903]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_qeuat")
+
+[node name="Label" type="Label" parent="Start New Game/PanelContainer/MarginContainer" unique_id=656435923]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+text = "Start new game on this map?"
+label_settings = SubResource("LabelSettings_2e846")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Yes" type="Button" parent="Start New Game" unique_id=614738131]
+layout_mode = 0
+offset_left = 503.0
+offset_top = 341.0
+offset_right = 625.14404
+offset_bottom = 385.0
+text = "Yes"
+
+[node name="No" type="Button" parent="Start New Game" unique_id=39237249]
+layout_mode = 0
+offset_left = 646.0
+offset_top = 340.0
+offset_right = 768.14404
+offset_bottom = 384.0
+text = "No"
+
 [connection signal="pressed" from="Exit" to="Exit" method="_on_pressed"]
+[connection signal="pressed" from="Play" to="." method="_on_play_pressed"]
+[connection signal="pressed" from="Start New Game/Yes" to="." method="_on_yes_pressed"]
+[connection signal="pressed" from="Start New Game/No" to="." method="_on_no_pressed"]

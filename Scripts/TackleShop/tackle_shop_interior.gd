@@ -35,7 +35,7 @@ func _ready() -> void:
 			bait_container.add_child(bait_scene.instantiate())
 
 func _process(_delta: float) -> void:
-	player_money.text = "Bazingas: " + str(Global.Data.cash_money)
+	player_money.text = "Bazingas: " + str(TestSaveload.map.game_data.cash_money)
 
 func _on_animation_player_animation_started(anim_name: StringName) -> void:
 	if anim_name == "TransIn":

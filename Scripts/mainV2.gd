@@ -54,11 +54,9 @@ var noise := FastNoiseLite.new()
 func _ready() -> void:
 	Global.mapw = mapw
 	Global.maph = maph
+	map_array = TestSaveload.map.map_array
 	shop_button.hide()
-	map_array = generate_elevation()
-	#generate_biomes(width, height)
-	generate_biomes(mapw, maph)
-	create_map()
+	generate_biomes(Global.mapw, Global.maph)
 	coord_search()
 	get_spawn()
 	SignalBus.main_ready.emit(player_spawn)
@@ -77,66 +75,12 @@ func _process(_delta):
 		var instantiate_inventory = inventory_scene.instantiate()
 		add_child(instantiate_inventory)
 		Global.inventory_open = true
-	if Input.is_action_just_pressed("Zoom"):
-		set_zoom_level(2.3 if camera.zoom.x < 1.0 else 0.1)
-
-#func generate_elevation() -> Array:
-	#noise.noise_type = FastNoiseLite.TYPE_PERLIN
-	#noise.seed = randi()
-	#noise.fractal_type = FastNoiseLite.FRACTAL_PING_PONG
-	#noise.frequency = 0.01
-	#
-	#var map := []
-	#for y in maph:
-		#var row := []
-		#for x in mapw:
-			##var pos = Vector2(x, y)
-			#var e := (noise.get_noise_2d(x, y) + 1.0)# * .5
-			#
-			#var nx := 2.0 * x / mapw - 1.0
-			#var ny := 2.0 * y / maph - 1.0
-			#if x > 200 && x < 800 && y > 200 && y < 800:
-				#var d := euclidean_squared(nx, ny)
-				#e = lerp(e, 1.0 - d, center_mix)
-				#row.append(e)
-			#else:
-				#var d = hyperbolic_falloff(nx, ny, 0)
-				#e = lerp(e, 1.0 - d, edge_mix)
-				#row.append(e)
-		#map.append(row)
-	#return map
-
-func generate_elevation() -> Array:
-	noise.noise_type = FastNoiseLite.TYPE_PERLIN
-	noise.seed = randi()
-	noise.fractal_type = FastNoiseLite.FRACTAL_PING_PONG
-	noise.frequency = 0.01
-
-	var map := []
-	for y in maph:
-		var row := []
-		for x in mapw:
-			var base := noise.get_noise_2d(x, y) + 1.0
-			var nx := 2.0 * x / mapw - 1.0
-			var ny := 2.0 * y / maph - 1.0
-
-			# Edge treatment: same as your original else-branch
-			var e_edge := lerpf(base, 1.0 - hyperbolic_falloff(nx, ny, 0.0), edge_mix)
-			# Center treatment: circular gradient
-			var e_center := lerpf(base, 1.0 - euclidean_squared(nx, ny), center_mix)
-
-			# Smooth hand-off by distance from the middle
-			var r := sqrt(nx * nx + ny * ny)
-			var w := 1.0 - smoothstep(blend_start, blend_end, r)
-			row.append(lerpf(e_edge, e_center, w))
-		map.append(row)
-	return map
 
 func generate_biomes(w, h):
 	for x in w:
 		for y in h:
 			var pos = Vector2(x, y)
-			var alt = map_array[x][y]
+			var alt = map_array[0][x][y]
 			if is_sand(alt) == true:
 				tile_map.set_cell(pos, 1, Vector2(0,0), 0)
 				sand.append(Vector2(x, y))
@@ -158,32 +102,6 @@ func generate_biomes(w, h):
 						s_water.append(Vector2(x, y))
 						all_water.append(Vector2(x, y))
 	SignalBus.sand_tiles.emit(sand)
-
-func create_map() -> void:
-	var img = Image.create(mapw, maph, false, Image.FORMAT_RGB8)
-	for y in maph:
-		for x in mapw:
-			var map_data = map_array[x][y]
-			var color : Color
-			if map_data >= land_level:
-				color = Color8(34, 139, 34)
-			elif map_data > sand_level:
-				color = Color8(238, 214, 175)
-			elif map_data >= m_water_level:
-				color = Color8(100, 170, 230)    # shallow
-			elif map_data >= d_water_level:
-				color = Color8(65, 105, 225)     # medium
-			else:
-				color = Color8(25, 50, 140)      # deep
-			img.set_pixel(x, y, color)
-	
-	map_overview = Sprite2D.new()
-	map_overview.texture = ImageTexture.create_from_image(img)
-	map_overview.centered = false
-	map_overview.scale = Vector2(Global.tilesize, Global.tilesize)
-	map_overview.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	map_overview.visible = false
-	add_child(map_overview)
 
 func get_spawn() -> void:
 	var attempts : int = 0
@@ -230,26 +148,12 @@ func coord_search() -> void:
 func get_shop_id(value):
 	shop_id = value
 
-func show_shop_text(value : bool) -> void:
+func show_shop_text(value : bool) -> void: # Move this function somewhere more appropriate eventually
 	player_in_range_of_shop = value
 	if value == true:
 		shop_button.show()
 	else:
 		shop_button.hide()
-
-func square_bump(nx: float, ny: float) -> float:
-	return 1.0 - (1.0 - nx * nx) * (1.0 - ny * ny)
-
-func euclidean_squared(nx: float, ny: float) -> float:
-	return min(1.0, (nx * nx + ny * ny) / sqrt(2.0))
-
-func superellipse_falloff(x: float, y: float) -> float:
-	return 1.0 - sqrt(pow(x, 4.0) + pow(y, 4.0))
-
-func hyperbolic_falloff(x: float, y: float, c: float) -> float:
-	var numerator := sqrt(x * x + y * y + c * c) - c
-	var denominator := sqrt(1.0 + c * c) - c
-	return 1.0 - numerator / denominator
 
 func is_land(e: float) -> bool:
 	return e >= land_level
@@ -267,16 +171,3 @@ func water_depth(e: float) -> String:
 		return "Shallow"
 	else:
 		return "Error in water depth func"
-
-func circle_mask(nx: float, ny: float) -> float:
-	# +1 at the center, 0 at island_radius, flattened beyond it
-	var g := 1.0 - sqrt(nx * nx + ny * ny) / island_radius
-	if g < 0.0:
-		g /= 20.0
-	return g
-
-func set_zoom_level(z: float) -> void:
-	camera.zoom = Vector2(z, z)
-	var zoomed_out := z < 0.5          # Change to be a ui canvas layer 
-	tile_map.visible = not zoomed_out
-	map_overview.visible = zoomed_out

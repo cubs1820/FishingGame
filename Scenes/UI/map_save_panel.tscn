@@ -1,14 +1,7 @@
 [gd_scene format=3 uid="uid://cxl7na6ldpap5"]
 
 [ext_resource type="Script" uid="uid://docyd0ym07j46" path="res://Scripts/UI/Save Select/map_save_panel.gd" id="1_242yn"]
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vrs3o"]
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vvoho"]
-bg_color = Color(0.32156864, 0.32156864, 0.32156864, 1)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1l5sw"]
-bg_color = Color(0.6784314, 0.6784314, 0.6784314, 1)
+[ext_resource type="Theme" uid="uid://crhfmgs5llbog" path="res://Assets/Themes/theme.tres" id="2_g83kq"]
 
 [node name="Map Save Panel" type="Control" unique_id=547661909]
 z_index = 2
@@ -25,10 +18,8 @@ custom_minimum_size = Vector2(340, 50)
 layout_mode = 1
 offset_right = 340.0
 offset_bottom = 50.0
+theme = ExtResource("2_g83kq")
 theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_styles/normal = SubResource("StyleBoxFlat_vrs3o")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_vvoho")
-theme_override_styles/hover = SubResource("StyleBoxFlat_1l5sw")
 toggle_mode = true
 text = "Button"
 
