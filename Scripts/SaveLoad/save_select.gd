@@ -3,7 +3,8 @@ extends Control
 @onready var v_box: VBoxContainer = $ScrollContainer/VBoxContainer
 @onready var map_save_panel = preload("res://Scenes/UI/map_save_panel.tscn")
 @onready var map_preview: TextureRect = $"Map Preview Outline/MarginContainer/TextureRect"
-
+@onready var save_select: Control = $"."
+@onready var loading = preload("uid://cyfhhsn2vphh")
 var slot
 var button
 
@@ -33,9 +34,11 @@ func on_button_pressed(butt) -> void:
 
 
 func _on_yes_pressed() -> void:
-	#var loaded_data = TestSaveload.load_map(button.text)
 	TestSaveload.new_game(button.text)
-	get_tree().change_scene_to_file("res://Scenes/main.tscn")
+	$ScrollContainer.hide()
+	$"Start New Game".hide()
+	SceneLoader.load_scene_path("res://Scenes/main.tscn")
+	#get_tree().change_scene_to_file("res://Scenes/main.tscn")
 
 
 func _on_no_pressed() -> void:
