@@ -51,14 +51,28 @@ var map_array
 
 var noise := FastNoiseLite.new()
 
+@onready var bobber: RigidBody2D = $Player/Pole/FishLine/Bobber
+var bobber_gravity : int 
+var timer : float = 0.0
+
+func start_generation() -> void:
+	process_mode = Node.PROCESS_MODE_DISABLED
+	
+	print("Scene started background initialization")
+	
+	await generate_biomes(Global.mapw, Global.maph)
+	coord_search()
+	get_spawn()
+	print("generation complete")
+	process_mode = Node.PROCESS_MODE_INHERIT
+
 func _ready() -> void:
 	Global.mapw = mapw
 	Global.maph = maph
 	map_array = TestSaveload.map.map_array
 	shop_button.hide()
-	generate_biomes(Global.mapw, Global.maph)
-	coord_search()
-	get_spawn()
+	await start_generation()
+	
 	SignalBus.main_ready.emit(player_spawn)
 	SignalBus.player_entered_shop_zone.connect(show_shop_text)
 	SignalBus.pass_shop_identity.connect(get_shop_id)
@@ -77,30 +91,38 @@ func _process(_delta):
 		Global.inventory_open = true
 
 func generate_biomes(w, h):
+	var tiles_placed : int = 0
 	for x in w:
 		for y in h:
 			var pos = Vector2(x, y)
 			var alt = map_array[0][x][y]
 			if is_sand(alt) == true:
 				tile_map.set_cell(pos, 1, Vector2(0,0), 0)
+				tiles_placed += 1
 				sand.append(Vector2(x, y))
 			elif is_land(alt) == true:
 				tile_map.set_cell(pos, 3, Vector2(0,0), 0)
+				tiles_placed += 1
 				land.append(Vector2(x, y))
 			else:
 				match water_depth(alt):
 					"Deep":
 						tile_map.set_cell(pos, 4, Vector2(0, 0), 0)
+						tiles_placed += 1
 						d_water.append(Vector2(x, y))
 						all_water.append(Vector2(x, y))
 					"Medium":
 						tile_map.set_cell(pos, 4, Vector2(0, 1), 0)
+						tiles_placed += 1
 						m_water.append(Vector2(x, y))
 						all_water.append(Vector2(x, y))
 					"Shallow":
 						tile_map.set_cell(pos, 4, Vector2(0, 2), 0)
+						tiles_placed += 1
 						s_water.append(Vector2(x, y))
 						all_water.append(Vector2(x, y))
+			if tiles_placed % 25000 == 0:
+				await get_tree().process_frame
 	SignalBus.sand_tiles.emit(sand)
 
 func get_spawn() -> void:

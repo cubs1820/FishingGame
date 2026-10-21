@@ -15,9 +15,6 @@ extends Node2D
 @onready var rod_tip:Node2D = $"../PoleSprite/Rod Tip"
 
 @onready var line2d: Line2D = $Line2D
-#@onready var bobber: RigidBody2D = $Bobber
-#onready var bobSprite: Sprite2D = $Bobber/Sprite2D
-#@onready var pole: CharacterBody2D = $".."
 @onready var bobber: RigidBody2D = $Bobber
 
 
@@ -38,13 +35,8 @@ var bob_lp : Vector2
 
 
 func _ready() -> void:
-	#pole_sprite = pole.get_child(0)
-	#rod_tip = pole_sprite.get_child(0)
 	SignalBus.cast_power.connect(power)
 	SignalBus.bobber_landed.connect(bobbber_landed)
-	#SignalBus.bobber_position.connect(bob_velocity)
-	#SignalBus.bobber_land_position.connect(bob_land_pos)
-	#SignalBus.rod_tip_pos.connect(rod_tip_update)
 	pointCount = get_pointCount(rope_length)
 	resize_arrays()
 	init_position()
@@ -116,15 +108,6 @@ func power(power) -> void:
 
 func bobbber_landed(bobL) -> void:
 	has_landed = bobL
-
-#func bob_velocity(velo) -> void:
-	#bob_velo = velo
-
-#func bob_land_pos(blp):
-	#bob_lp = blp
-
-#func rod_tip_update(pos):
-	#pole_tip = pos
 
 func set_rope_length(length : int):
 	rope_length = length

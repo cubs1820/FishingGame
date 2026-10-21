@@ -11,29 +11,40 @@ func _ready() -> void:
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	var progress : Array = []
 	var status = ResourceLoader.load_threaded_get_status(target_scene_path, progress)
 	
 	match status:
 		ResourceLoader.THREAD_LOAD_LOADED:
-			timer -= delta
-			if timer <= 0:
-				set_process(false)
-				var scene = ResourceLoader.load_threaded_get(target_scene_path)
-			
-				get_tree().change_scene_to_packed(scene)
-				if loading_screen:
-					loading_screen.queue_free()
-					loading_screen = null
-		ResourceLoader.THREAD_LOAD_FAILED, ResourceLoader.THREAD_LOAD_INVALID_RESOURCE:
 			set_process(false)
-			printerr("Error: Failed to load scene: ", target_scene_path)
+			start_loaded_scene()
+		#_:
+			#printerr("resource load failed")
 
 func load_scene_path(path : String) -> void:
 	target_scene_path = path
+	
 	loading_screen = loading_screen_scene.instantiate()
 	get_tree().root.add_child(loading_screen)
-	await RenderingServer.frame_post_draw
+	
+	#await RenderingServer.frame_post_draw
 	ResourceLoader.load_threaded_request(target_scene_path)
 	set_process(true)
+
+func start_loaded_scene() -> void:
+	var loaded_scene = ResourceLoader.load_threaded_get(target_scene_path)
+	var instance = loaded_scene.instantiate()
+	
+	var current_scene = get_tree().current_scene
+	if current_scene:
+		current_scene.queue_free()
+	
+	get_tree().root.add_child(instance)
+	get_tree().current_scene = instance
+	
+	if instance.has_method("start_generation"):
+		await instance.start_generation()
+	if loading_screen:
+		loading_screen.queue_free()
+		loading_screen = null

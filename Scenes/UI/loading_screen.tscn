@@ -3,46 +3,10 @@
 [ext_resource type="Script" uid="uid://dm4e2pt31gvlq" path="res://Scripts/UI/loading_screen.gd" id="1_weff3"]
 [ext_resource type="Texture2D" uid="uid://dceyk0yl2ybbb" path="res://Assets/UI/loading_screen_ring.png" id="2_fgney"]
 [ext_resource type="Texture2D" uid="uid://dhvacaxbsb1wm" path="res://Assets/UI/fish_skeleton.png" id="3_74xf4"]
+[ext_resource type="Texture2D" uid="uid://bvdxfskiotol7" path="res://Assets/UI/loading_screen_ring2.png" id="4_mlp0r"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2e846"]
 bg_color = Color(0, 0, 0, 1)
-
-[sub_resource type="Animation" id="Animation_pa1l2"]
-length = 0.001
-tracks/0/type = "bezier"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Panel/Fish:position:x")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"handle_modes": PackedInt32Array(0),
-"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
-"times": PackedFloat32Array(0)
-}
-tracks/1/type = "bezier"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("Panel/Fish:position:y")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"handle_modes": PackedInt32Array(0),
-"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
-"times": PackedFloat32Array(0)
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("Panel/Fish:rotation")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [360.0]
-}
 
 [sub_resource type="Animation" id="Animation_401ed"]
 resource_name = "spin"
@@ -83,24 +47,35 @@ tracks/2/keys = {
 "values": [0.0, -2.3596851486963333, -3.86590429316744, -5.073672135547516, -6.283185307179586]
 }
 
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_38ncu"]
-_data = {
-&"RESET": SubResource("Animation_pa1l2"),
-&"spin": SubResource("Animation_401ed")
+[sub_resource type="Animation" id="Animation_pa1l2"]
+resource_name = "spin2"
+length = 5.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Panel/Fish2:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, -6.265732014659643]
 }
 
-[node name="Control" type="Control" unique_id=1646361642]
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_38ncu"]
+_data = {
+&"spin": SubResource("Animation_401ed"),
+&"spin2": SubResource("Animation_pa1l2")
+}
+
+[node name="Control" type="CanvasLayer" unique_id=1567346854]
+layer = 3
 script = ExtResource("1_weff3")
 
 [node name="Panel" type="Panel" parent="." unique_id=1070344450]
 custom_minimum_size = Vector2(640, 360)
-layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -109,6 +84,7 @@ grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_2e846")
 
 [node name="TextureRect" type="TextureRect" parent="Panel" unique_id=397357906]
+visible = false
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -124,20 +100,36 @@ grow_vertical = 2
 texture = ExtResource("2_fgney")
 
 [node name="Fish" type="TextureRect" parent="Panel" unique_id=553447680]
+visible = false
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -640.0
-offset_top = -360.0
-offset_right = -491.60114
-offset_bottom = -211.56567
+offset_left = -79.763
+offset_top = 107.0
+offset_right = 68.637085
+offset_bottom = 255.42688
 grow_horizontal = 2
 grow_vertical = 2
-rotation = 360.0
 texture = ExtResource("3_74xf4")
+
+[node name="Fish2" type="TextureRect" parent="Panel" unique_id=1039609170]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -279.0
+offset_top = -261.0
+offset_right = 258.4364
+offset_bottom = 276.4364
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(271, 276)
+texture = ExtResource("4_mlp0r")
 
 [node name="Label" type="Label" parent="Panel" unique_id=1960380594]
 layout_mode = 0
@@ -149,6 +141,11 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1090660002]
+libraries/ = SubResource("AnimationLibrary_38ncu")
+autoplay = &"spin"
+speed_scale = 2.893
+
+[node name="AnimationPlayer2" type="AnimationPlayer" parent="." unique_id=1233776829]
 libraries/ = SubResource("AnimationLibrary_38ncu")
 autoplay = &"spin"
 speed_scale = 2.893
