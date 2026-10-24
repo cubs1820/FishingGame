@@ -22,8 +22,8 @@ func _process(_delta: float) -> void:
 
 func set_player_pos_on_map(pos) -> Texture2D:
 	var image = TestSaveload.map.img
-	var sizex : Array = range(-20 ,20)
-	var sizey : Array = range(-20 ,20)
+	var sizex : Array = range(-10 ,10)
+	var sizey : Array = range(-10 ,10)
 	for i in sizey:
 		for d in sizex:
 			image.set_pixel(pos.x + d, pos.y + i, Color.RED)
