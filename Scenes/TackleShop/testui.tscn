@@ -153,9 +153,9 @@ grow_vertical = 2
 [node name="Label" type="Label" parent="Control/Control" unique_id=1235131577]
 layout_mode = 1
 offset_left = -217.0
-offset_top = -82.0
+offset_top = -77.0
 offset_right = -158.0
-offset_bottom = -51.291656
+offset_bottom = -46.291656
 text = "Lures"
 label_settings = SubResource("LabelSettings_e1fkg")
 
@@ -191,10 +191,10 @@ grow_vertical = 2
 
 [node name="Label" type="Label" parent="Control/Control2" unique_id=1843156017]
 layout_mode = 1
-offset_left = -217.0
-offset_top = 52.0
-offset_right = -158.0
-offset_bottom = 82.70834
+offset_left = -210.0
+offset_top = 56.0
+offset_right = -151.0
+offset_bottom = 86.70834
 text = "Bait"
 label_settings = SubResource("LabelSettings_e1fkg")
 

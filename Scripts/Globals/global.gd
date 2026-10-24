@@ -45,3 +45,7 @@ var shopping : bool = false
 var inventory_scene = preload("res://Scenes/UI/inventory.tscn")
 
 var inventory_open : bool = false
+
+var map_popup_scene = preload("res://Scenes/UI/map_popup.tscn")
+
+var map_open : bool = false

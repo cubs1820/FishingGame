@@ -18,6 +18,7 @@ modulate_color = Color(0.8901961, 0.8901961, 0.8901961, 1)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_yb3kb"]
 texture = ExtResource("1_5xvpe")
+texture_margin_top = 5.0
 region_rect = Rect2(48, 128, 144, 68)
 modulate_color = Color(0.7411765, 0.7411765, 0.7411765, 1)
 

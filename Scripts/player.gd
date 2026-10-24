@@ -4,6 +4,7 @@ extends CharacterBody2D
 @onready var main: Node2D = $".."
 @onready var sprite_2d: Sprite2D = $Sprite2D
 @onready var bobber: RigidBody2D = $Pole/FishLine/Bobber
+@onready var tile_map_layer: TileMapLayer = $"../TileMapLayer"
 
 var pole #: CharacterBody2D = $Pole
 var rod_tip #: Marker2D = $"Pole/Rod Tip"
@@ -41,8 +42,8 @@ func _ready() -> void:
 	#bobber.process_mode = Node.PROCESS_MODE_DISABLED
 	
 
-
 func _process(_delta: float) -> void:
+	SignalBus.send_player_pos.emit(player.position)
 	# Finding pole node
 	if player.find_child("Pole", false, false) == null:
 		resinstantiate_pole()

@@ -25,7 +25,7 @@ func _process(_delta: float) -> void:
 func on_button_pressed(butt) -> void:
 	var button = butt.get_child(0)
 	var loaded_data = TestSaveload.load_map(button.text)
-	map_preview.texture = loaded_data.map_img
+	map_preview.texture = loaded_data.map_texture
 	for i in v_box.get_children():
 		for b in i.get_children():
 			if b != butt:

@@ -15,6 +15,7 @@ var arch_func_string
 var arch_func
 
 var image_texture
+var img
 
 # Map gen and spawn arrays
 var water_spawns : Array = []
@@ -70,23 +71,22 @@ func generate_elevation() -> Array:
 	return map
 
 func create_map() -> void:
-	var img = Image.create(mapw, maph, false, Image.FORMAT_RGB8)
+	img = Image.create_empty(mapw, maph, false, Image.FORMAT_RGB8)
 	for y in maph:
 		for x in mapw:
 			var map_data = map_array[x][y]
 			var color : Color
 			if map_data >= MapGenG.land_level:
-				color = Color8(34, 139, 34)
+				color = Color.from_rgba8(34, 139, 34)
 			elif map_data > MapGenG.sand_level:
-				color = Color8(238, 214, 175)
+				color = Color.from_rgba8(238, 214, 175)
 			elif map_data >= MapGenG.m_water_level:
-				color = Color8(100, 170, 230)    # shallow
+				color = Color.from_rgba8(100, 170, 230)    # shallow
 			elif map_data >= MapGenG.d_water_level:
-				color = Color8(65, 105, 225)     # medium
+				color = Color.from_rgba8(65, 105, 225)     # medium
 			else:
-				color = Color8(25, 50, 140)      # deep
+				color = Color.from_rgba8(25, 50, 140)      # deep
 			img.set_pixel(x, y, color)
-	
 	image_texture = ImageTexture.create_from_image(img)
 	texture_rect.texture = image_texture
 
@@ -172,5 +172,5 @@ func _on_save_map_pressed() -> void:
 	animation_player.play("Slide up")
 	map_saved_popup.show()
 	TestSaveload.new_map()
-	TestSaveload.map.save_map_to_resource(map_array, image_texture)
+	TestSaveload.map.save_map_to_resource(map_array, image_texture, img)
 	TestSaveload.save_map()

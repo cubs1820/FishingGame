@@ -20,8 +20,8 @@ signal bobber_ready(is_ready)
 # Bobber Landed
 signal bobber_landed(has_landed)
 
-# Bobber gposition
-#signal bobber_position(velo)
+# player gposition
+signal send_player_pos(data)
 
 # reel complete
 signal reel_complete(reel_bool)

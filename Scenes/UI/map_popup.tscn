@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://0v71tbjscrp"]
+
+[ext_resource type="Script" uid="uid://qfrk1nah5fdd" path="res://Scripts/UI/HUD/map_popup.gd" id="1_b1mrl"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_e1fkg"]
+bg_color = Color(0.19, 0.1045, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2e846"]
+bg_color = Color(0, 0, 0, 1)
+
+[node name="Map Popup" type="CanvasLayer" unique_id=1814661696]
+layer = 2
+script = ExtResource("1_b1mrl")
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1332498518]
+offset_left = 338.0
+offset_top = 58.0
+offset_right = 914.0
+offset_bottom = 634.0
+
+[node name="Panel" type="Panel" parent="PanelContainer" unique_id=1450966234]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_e1fkg")
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer" unique_id=94302097]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="Panel" type="Panel" parent="PanelContainer/MarginContainer" unique_id=1166373815]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_2e846")
+
+[node name="TextureRect" type="TextureRect" parent="PanelContainer/MarginContainer" unique_id=1204050747]
+custom_maximum_size = Vector2(536, 536)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4

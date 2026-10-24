@@ -52,7 +52,7 @@ bg_color = Color(0.23921569, 0.23921569, 0.23921569, 1)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_242yn"]
 texture = ExtResource("1_82ktc")
-modulate_color = Color(1, 1, 1, 0.78039217)
+modulate_color = Color(1, 1, 1, 0.73333335)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_wf6du"]
 texture = ExtResource("16_2quqm")
