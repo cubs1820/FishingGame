@@ -1,7 +1,7 @@
 extends Camera2D
 
 @onready var camera: Camera2D = $"."
-@onready var player: CharacterBody2D = $"../Player"
+@onready var player: CharacterBody2D = get_tree().get_first_node_in_group("Player")
 @onready var tile_map_layer: TileMapLayer = $"../TileMapLayer"
 
 func _ready() -> void:

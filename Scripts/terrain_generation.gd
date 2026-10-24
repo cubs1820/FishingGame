@@ -28,7 +28,7 @@ var offshore : float
 
 var player_spawn : Vector2i
 var search : Vector2i
-var tilesize : int = 16
+
 
 func _ready():
 	if map_layer == null:
@@ -119,8 +119,8 @@ func get_spawn() -> void:
 		print("water_spawns is null")
 	else:
 		player_spawn = water_spawns.pick_random()
-		player_spawn.x *= tilesize
-		player_spawn.y *= tilesize
+		player_spawn.x *= Global.tilesize
+		player_spawn.y *= Global.tilesize
 	
 
 func coord_search() -> void:

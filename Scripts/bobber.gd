@@ -8,7 +8,8 @@ func _on_tree_entered() -> void:
 	SignalBus.bobber_ready.emit(bobber_exists)
 
 func _process(_delta: float) -> void:
-	print(self.global_position)
+	#print(self.global_position)
+	pass
 
 func _on_tree_exited() -> void:
 	bobber_exists = false

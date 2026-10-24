@@ -1,8 +1,9 @@
 extends Button
 
 @onready var button: Button = $"."
-@onready var animation_player: AnimationPlayer = $"../../AnimationPlayer"
 @onready var control: Control = $".."
+@onready var animation_player: AnimationPlayer = $"../../../AnimationPlayer"
+@onready var inventory: CanvasLayer = $"../../.."
 
 
 
@@ -21,7 +22,7 @@ func _process(_delta: float) -> void:
 func _on_animation_player_animation_finished(anim_name: StringName) -> void:
 	if anim_name == "TransOut":
 		Global.inventory_open = false
-		control.queue_free()
+		inventory.queue_free()
 
 
 func _on_button_up() -> void:

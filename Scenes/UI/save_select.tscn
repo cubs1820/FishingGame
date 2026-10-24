@@ -4,8 +4,8 @@
 [ext_resource type="Script" uid="uid://bbgvwy58h80jo" path="res://Scripts/UI/Map Gen Menu/MapGenExitButton.gd" id="2_3ei8s"]
 [ext_resource type="Texture2D" uid="uid://5jken66nj46s" path="res://Assets/Sprites/Buttons/ExitButton.png" id="3_41l25"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_e1fkg"]
-bg_color = Color(0.025100028, 0.0019999982, 0.2, 1)
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rwttm"]
+bg_color = Color(0.07583334, 0, 0.35, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_e1fkg"]
 font_size = 65
@@ -63,7 +63,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_e1fkg")
+theme_override_styles/panel = SubResource("StyleBoxFlat_rwttm")
 
 [node name="Select Save" type="Label" parent="." unique_id=1313403532]
 layout_mode = 1

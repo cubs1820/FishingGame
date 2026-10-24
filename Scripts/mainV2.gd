@@ -31,6 +31,8 @@ var shop
 var mouse_pos : Vector2 = DisplayServer.mouse_get_position()
 var cast_state : bool
 
+var player_scene = preload("res://Scenes/player.tscn")
+
 var shop_interior_scene = preload("res://Scenes/TackleShop/testui.tscn")
 var shop_id
 var player_in_range_of_shop : bool = true
@@ -57,7 +59,6 @@ var timer : float = 0.0
 
 func start_generation() -> void:
 	process_mode = Node.PROCESS_MODE_DISABLED
-	
 	print("Scene started background initialization")
 	
 	await generate_biomes(Global.mapw, Global.maph)
@@ -86,8 +87,8 @@ func _process(_delta):
 	elif Input.is_action_just_pressed("Interact"):
 		pass
 	if Input.is_action_just_pressed("Open Inventory") && Global.inventory_open == false:
-		var instantiate_inventory = inventory_scene.instantiate()
-		add_child(instantiate_inventory)
+		#var instantiate_inventory = inventory_scene.instantiate()
+		add_child(Global.inventory_scene)
 		Global.inventory_open = true
 
 func generate_biomes(w, h):
@@ -123,6 +124,8 @@ func generate_biomes(w, h):
 						all_water.append(Vector2(x, y))
 			if tiles_placed % 25000 == 0:
 				await get_tree().process_frame
+	#player_scene.instantiate()
+	#add_child(player_scene)
 	SignalBus.sand_tiles.emit(sand)
 
 func get_spawn() -> void:

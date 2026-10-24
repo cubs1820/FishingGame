@@ -58,7 +58,7 @@ func init_position() -> void:
 func _process(delta : float) -> void:
 	pos.set(0, to_local(rod_tip.global_position))
 	update_points(delta)
-	#draw_line1()
+	
 	update_constraint()
 	pos.set(pos.size() - 1, to_local(bobber.global_position))
 	
@@ -70,7 +70,7 @@ func _process(delta : float) -> void:
 func update_points(delta) -> void:
 	for i in range(pointCount):
 		if i == 0:
-			continue #pos[i] = rod_tip.position
+			continue
 		else:
 			var velocity = (pos[i] - posPrev[i]) * dampening #bob_velo 
 			posPrev[i] = pos[i]

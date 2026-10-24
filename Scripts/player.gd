@@ -3,6 +3,7 @@ extends CharacterBody2D
 @onready var player : CharacterBody2D = $"."
 @onready var main: Node2D = $".."
 @onready var sprite_2d: Sprite2D = $Sprite2D
+@onready var bobber: RigidBody2D = $Pole/FishLine/Bobber
 
 var pole #: CharacterBody2D = $Pole
 var rod_tip #: Marker2D = $"Pole/Rod Tip"
@@ -36,26 +37,34 @@ var fish_length : float
 
 func _ready() -> void:
 	SignalBus.main_ready.connect(set_player_position)
-	var _process_mode = player.PROCESS_MODE_PAUSABLE
+	#var _process_mode = player.PROCESS_MODE_ALWAYS
+	#bobber.process_mode = Node.PROCESS_MODE_DISABLED
+	
 
 
 func _process(_delta: float) -> void:
 	# Finding pole node
 	if player.find_child("Pole", false, false) == null:
-		pole = Global.pole3.instantiate()
-		player.add_child(pole)
+		resinstantiate_pole()
 	else:
 		pole = get_node("Pole")
-	
-	
 
 func _physics_process(_delta: float) -> void:
 	move_and_slide()
 
-
 func set_player_position(spawn_loc):
 	player.position = spawn_loc
+	remove_pole_node()
 
+func resinstantiate_pole() -> void:
+	pole = Global.pole3.instantiate()
+	player.add_child(pole)
+
+func remove_pole_node() -> void:
+	var pole1 = player.find_child("Pole", false, false)
+	var fline = player.find_child("FishLine", true, false)
+	fline.queue_free()
+	pole1.queue_free()
 
 func check_fish_size(_fish_data) -> void:
 	if fish_data_array.size() == 0:

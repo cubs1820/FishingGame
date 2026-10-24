@@ -48,7 +48,7 @@ func _physics_update(delta: float) -> void:
 	var unstuck := Input.is_action_pressed("Unstuck")
 	if unstuck == true:
 		character.set_collision_mask_value(2, false)
-		#character.velocity *= .3 REMEMBER TO UNCOMMENT LATER
+		#character.velocity *= .3 #REMEMBER TO UNCOMMENT LATER
 	else:
 		character.set_collision_mask_value(2, true)
 	

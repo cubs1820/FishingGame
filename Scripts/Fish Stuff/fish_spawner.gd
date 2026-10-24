@@ -12,6 +12,7 @@ var fish_count : int
 @onready var collision_shape_2d: CollisionShape2D = $"../Player/Fish Spawn Box/CollisionShape2D"
 @onready var tile_map_layer: TileMapLayer = $"../TileMapLayer"
 
+
 @onready var spawnArea = collision_shape_2d.shape.extents
 @onready var origin = collision_shape_2d.global_position - spawnArea
 

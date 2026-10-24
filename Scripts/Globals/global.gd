@@ -42,4 +42,6 @@ var tackle_shop = preload("res://Scenes/TackleShop/tackle_shop_sprite.tscn")
 
 var shopping : bool = false
 
+var inventory_scene = preload("res://Scenes/UI/inventory.tscn")
+
 var inventory_open : bool = false
