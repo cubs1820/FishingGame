@@ -61,6 +61,6 @@ func spawn_shop() -> void:
 				shop = Global.tackle_shop.instantiate()
 				shop.add_to_group("TackleShops")
 				shop.global_position = possible_spawn
-				#print(shop.global_position)
+				SignalBus.get_shop_locations_for_map.emit(shop.global_position)
 				spawned_shops_node.add_child(shop)
 				spawned_shops += 1

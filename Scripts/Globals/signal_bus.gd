@@ -44,4 +44,5 @@ signal player_entered_shop_zone(value)
 # Send shop id
 signal pass_shop_identity(value)
 
-signal player_velo(value)
+# Send shop locations to map popup
+signal get_shop_locations_for_map(value)
