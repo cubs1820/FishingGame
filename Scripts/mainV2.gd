@@ -74,6 +74,7 @@ func _ready() -> void:
 	shop_button.hide()
 	await start_generation()
 	
+	
 	SignalBus.main_ready.emit(player_spawn)
 	SignalBus.player_entered_shop_zone.connect(show_shop_text)
 	SignalBus.pass_shop_identity.connect(get_shop_id)
@@ -124,8 +125,6 @@ func generate_biomes(w, h):
 						all_water.append(Vector2(x, y))
 			if tiles_placed % 25000 == 0:
 				await get_tree().process_frame
-	#player_scene.instantiate()
-	#add_child(player_scene)
 	SignalBus.sand_tiles.emit(sand)
 
 func get_spawn() -> void:

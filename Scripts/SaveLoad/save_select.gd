@@ -20,7 +20,8 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
-	pass
+	if map_preview.texture:
+		$Play.disabled = false
 
 func on_button_pressed(butt) -> void:
 	var button = butt.get_child(0)

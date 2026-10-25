@@ -1,31 +1,39 @@
 extends CanvasLayer
 
-@onready var texture_rect: TextureRect = $PanelContainer/MarginContainer/TextureRect
+@onready var map_rect: TextureRect = $PanelContainer/MarginContainer/MapRect
 @onready var map_popup: CanvasLayer = $"."
+@onready var player_icon: TextureRect = $"PanelContainer/MarginContainer/MapRect/Player Icon"
+@onready var panel_container: PanelContainer = $PanelContainer
+
 
 var player_pos_tile_data
 var player_xy : Vector2
-var image_texture
-
+var player_velo : Vector2
+var old_velo : Vector2 = Vector2.ZERO
+var used_rect
+var rect_pixel_size
 
 func _ready() -> void:
 	SignalBus.send_player_pos.connect(player_pos)
-	#texture1 = TestSaveload.map.map_img
+	SignalBus.player_velo.connect(get_player_velo)
+
+func get_player_velo(value) -> void:
+	player_velo = value
 
 func player_pos(data) -> void:
-	player_xy = data / 16
+	player_xy = data
 
 func _process(_delta: float) -> void:
 	if map_popup:
-		texture_rect.texture = set_player_pos_on_map(player_xy)
-	#texture_rect.texture = texture1
+		map_rect.texture = TestSaveload.map.map_texture
+		
+		player_icon.position = player_xy * map_rect.size - player_icon.size / 2
+		
+		if Global.moving:
+			panel_container.modulate = Color(1,1,1,0.3)
+		else:
+			panel_container.modulate = Color(1,1,1,1)
 
-func set_player_pos_on_map(pos) -> Texture2D:
-	var image = TestSaveload.map.img
-	var sizex : Array = range(-10 ,10)
-	var sizey : Array = range(-10 ,10)
-	for i in sizey:
-		for d in sizex:
-			image.set_pixel(pos.x + d, pos.y + i, Color.RED)
-		image_texture = ImageTexture.create_from_image(image)
-	return image_texture
+
+func _on_close_map_pressed() -> void:
+	self.queue_free()

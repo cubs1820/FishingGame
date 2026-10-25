@@ -157,6 +157,7 @@ offset_top = 594.0
 offset_right = 611.0
 offset_bottom = 644.0
 theme_override_font_sizes/font_size = 27
+disabled = true
 text = "Play"
 
 [node name="Start New Game" type="Control" parent="." unique_id=1088575373]

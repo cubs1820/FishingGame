@@ -16,6 +16,7 @@ var character
 var pole
 
 func enter() -> void:
+	Global.moving = true
 	Global.bobber_followable = false
 	#print("Move State")
 	character = state_machine.get_parent()
@@ -24,6 +25,7 @@ func enter() -> void:
 	if main.find_child("FishLine", false, false) == null && character.find_child("FishLine", true, false) == null:
 		if main.find_child("Pole", true, false) != null:
 			pole.queue_free()
+
 
 func _physics_update(delta: float) -> void:
 	character = state_machine.get_parent()
@@ -58,6 +60,6 @@ func handle_input(_event : InputEvent):
 	if Input.is_action_pressed("Cast"):
 		state_machine.change_state("caststate")
 	
-	#elif Input.is_action_just_pressed("Unstuck"):
-		#state_machine.change_state("unstuckstate")
-	#pass
+
+func exit():
+	Global.moving = false

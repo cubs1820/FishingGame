@@ -35,15 +35,19 @@ var fish_weight : float
 var fish_length : float
 #var num_fish_added : int = 0
 
+var used_rect
 
 func _ready() -> void:
 	SignalBus.main_ready.connect(set_player_position)
 	#var _process_mode = player.PROCESS_MODE_ALWAYS
 	#bobber.process_mode = Node.PROCESS_MODE_DISABLED
-	
+	used_rect = tile_map_layer.get_used_rect()
 
 func _process(_delta: float) -> void:
-	SignalBus.send_player_pos.emit(player.position)
+	var player_tile_pos = tile_map_layer.local_to_map(player.position)
+	var tile_pos_normalized = Vector2(player_tile_pos - used_rect.position) / Vector2(Global.mapw, Global.maph)
+	SignalBus.send_player_pos.emit(tile_pos_normalized)
+	
 	# Finding pole node
 	if player.find_child("Pole", false, false) == null:
 		resinstantiate_pole()

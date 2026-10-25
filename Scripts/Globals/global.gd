@@ -2,9 +2,9 @@ extends Node
 
 var tilesize : int = 16
 
-var mapw : int = 600
+var mapw : int = 1000
 
-var maph : int = 600
+var maph : int = 1000
 
 var GRAVITY : float = 0.95
 
@@ -49,3 +49,5 @@ var inventory_open : bool = false
 var map_popup_scene = preload("res://Scenes/UI/map_popup.tscn")
 
 var map_open : bool = false
+
+var moving : bool = false
