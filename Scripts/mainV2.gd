@@ -203,7 +203,7 @@ func water_depth(e: float) -> String:
 		return "Error in water depth func"
 
 func translate_shop_position() -> void:
-	for i in ShopGlobal.shops:
+	for i in TestSaveload.map.shops:
 		var shop_tile_pos = tile_map.local_to_map(i.position)
 		var tile_pos_normalized = Vector2(shop_tile_pos - used_rect.position) / Vector2(Global.mapw, Global.maph)
-		ShopGlobal.translated_shop_pos.append(tile_pos_normalized)
+		TestSaveload.map.translated_shop_pos.append(tile_pos_normalized)

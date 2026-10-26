@@ -8,6 +8,11 @@ class_name MapResource
 @export var game_data : Data
 @export var img : Image
 
+
+@export var shops : Array = []
+@export var translated_shop_pos : Array = []
+
+
 func save_map_to_resource(map: Array, texture : Texture2D, image : Image) -> void:
 	map_array.append(map.duplicate(true))
 	map_texture = texture

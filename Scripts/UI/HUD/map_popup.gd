@@ -36,9 +36,9 @@ func _on_close_map_pressed() -> void:
 	self.queue_free()
 
 func add_shops_to_map() -> void:
-	while num_shops_added < ShopGlobal.translated_shop_pos.size():
-		for i in ShopGlobal.translated_shop_pos.size():
-			var pos = ShopGlobal.translated_shop_pos[i]
+	while num_shops_added < TestSaveload.map.translated_shop_pos.size():
+		for i in TestSaveload.map.translated_shop_pos.size():
+			var pos = TestSaveload.map.translated_shop_pos[i]
 			var shop_icon = SHOP_ICON_FOR_MAP.instantiate()
 			map_rect.add_child(shop_icon)
 			shop_icon.position = pos * map_rect.size - shop_icon.size / 2
