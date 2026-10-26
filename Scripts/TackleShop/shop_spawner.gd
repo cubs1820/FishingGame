@@ -9,6 +9,7 @@ var spawned_shops : int = 0
 var num_of_shops_to_spawn : int = 15
 var spawned_shop_locations : Array = []
 
+
 func _ready() -> void:
 	SignalBus.sand_tiles.connect(get_sand_data)
 
@@ -30,6 +31,7 @@ func pick_sand():
 func fish_shop_spawn() -> void:
 	while spawned_shops < num_of_shops_to_spawn:
 		spawn_shop()
+	ShopGlobal.finished_spawning_shops = true
 
 func pos_in_area(pposition : Vector2):
 	var rect : Rect2 = Rect2(to_global(collision_shape_2d.position), collision_shape_2d.shape.size)
@@ -52,6 +54,7 @@ func spawn_shop() -> void:
 			shop = Global.tackle_shop.instantiate()
 			shop.add_to_group("TackleShops")
 			shop.global_position = possible_spawn
+			ShopGlobal.shops.append(shop)
 			#print(shop.global_position)
 			spawned_shops_node.add_child(shop)
 			spawned_shops += 1
@@ -61,6 +64,7 @@ func spawn_shop() -> void:
 				shop = Global.tackle_shop.instantiate()
 				shop.add_to_group("TackleShops")
 				shop.global_position = possible_spawn
-				SignalBus.get_shop_locations_for_map.emit(shop.global_position)
+				ShopGlobal.shops.append(shop)
+				#SignalBus.get_shop_locations_for_map.emit(shop.global_position)
 				spawned_shops_node.add_child(shop)
 				spawned_shops += 1

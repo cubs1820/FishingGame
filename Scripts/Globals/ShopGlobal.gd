@@ -2,6 +2,9 @@ extends Node
 
 var white_rooster : bool = false
 var green_rooster : bool = false
+var shops : Array = []
+var translated_shop_pos : Array = []
+var finished_spawning_shops = false
 
 var shop_items = {
 	0: {

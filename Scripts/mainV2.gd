@@ -27,6 +27,7 @@ var land : Array = []
 var sand : Array = []
 
 var shop
+var translated : int = 0
 
 var mouse_pos : Vector2 = DisplayServer.mouse_get_position()
 var cast_state : bool
@@ -51,6 +52,8 @@ var zoomed_in : bool = true
 @export var land_level : float = 0.95
 var map_array 
 
+var used_rect
+
 var noise := FastNoiseLite.new()
 
 @onready var bobber: RigidBody2D = $Player/Pole/FishLine/Bobber
@@ -74,12 +77,15 @@ func _ready() -> void:
 	shop_button.hide()
 	await start_generation()
 	
-	
+	used_rect = tile_map.get_used_rect()
 	SignalBus.main_ready.emit(player_spawn)
 	SignalBus.player_entered_shop_zone.connect(show_shop_text)
 	SignalBus.pass_shop_identity.connect(get_shop_id)
 
 func _process(_delta):
+	if ShopGlobal.finished_spawning_shops == true && translated == 0:
+		translate_shop_position()
+		translated = 1
 	if Input.is_action_just_pressed("Interact") && player_in_range_of_shop == true && shop_id != null && Global.shopping == false:
 		@warning_ignore("standalone_expression")
 		var instantiate_shop = shop_interior_scene.instantiate()
@@ -195,3 +201,9 @@ func water_depth(e: float) -> String:
 		return "Shallow"
 	else:
 		return "Error in water depth func"
+
+func translate_shop_position() -> void:
+	for i in ShopGlobal.shops:
+		var shop_tile_pos = tile_map.local_to_map(i.position)
+		var tile_pos_normalized = Vector2(shop_tile_pos - used_rect.position) / Vector2(Global.mapw, Global.maph)
+		ShopGlobal.translated_shop_pos.append(tile_pos_normalized)

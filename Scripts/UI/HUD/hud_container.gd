@@ -51,8 +51,16 @@ func _on_quest_log_button_up() -> void:
 
 # Map
 func _on_map_button_pressed() -> void:
-	if Global.map_open == false:
-		add_child(Global.map_popup_scene.instantiate())
+	if Global.map_open == true:
+		var map_popup = get_tree().get_first_node_in_group("Map")
+		map_popup.queue_free()
+		Global.map_open = false
+	elif Global.map_open == false:
+		var map_popup = Global.map_popup_scene.instantiate()
+		add_child(map_popup)
+		map_popup.add_to_group("Map")
+		Global.map_open = true
+	
 
 func _on_map_button_button_down() -> void:
 	map_button.get_child(0).position.y += 5

@@ -38,6 +38,10 @@ window/size/viewport_height=720
 window/stretch/mode="viewport"
 window/stretch/scale_mode="integer"
 
+[global_group]
+
+Map=""
+
 [gui]
 
 theme/default_font_multichannel_signed_distance_field=true

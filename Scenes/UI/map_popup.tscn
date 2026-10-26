@@ -9,8 +9,6 @@ bg_color = Color(0.19, 0.1045, 0, 1)
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2e846"]
 bg_color = Color(0, 0, 0, 1)
 
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ubnib"]
-
 [node name="Map Popup" type="CanvasLayer" unique_id=1814661696]
 layer = 2
 script = ExtResource("1_b1mrl")
@@ -59,10 +57,6 @@ grow_vertical = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 texture = ExtResource("2_ubnib")
-
-[node name="PanelContainer" type="PanelContainer" parent="PanelContainer/MarginContainer" unique_id=2005624738]
-layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxEmpty_ubnib")
 
 [node name="Close Map" type="Button" parent="." unique_id=1961555782]
 z_index = 1

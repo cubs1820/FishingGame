@@ -3,17 +3,8 @@
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_jd6gi"]
 load_path = "res://.godot/imported/FishStore.png-dfc9c90639b38ad3abaa7cb2ec6ae321.ctex"
 
-[node name="Shop Icon for Map" type="Control" unique_id=902217036]
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="TextureRect" type="TextureRect" parent="." unique_id=975051774]
+[node name="Shop icon for map" type="TextureRect" unique_id=975051774]
 custom_maximum_size = Vector2(32, 32)
-layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
 texture = SubResource("CompressedTexture2D_jd6gi")
