@@ -29,15 +29,23 @@ func new_game(chosen_map) -> void:
 	player_data = Data.new()
 	map.game_data = player_data
 	var loaded_map = load_map(chosen_map)
-	#map.map_array = loaded_map.map_array
 	for x in loaded_map.map_array[0].size():
 		var row : Array = []
 		for y in loaded_map.map_array[x].size():
 			row.append(loaded_map.map_array[x][y])
 		map.map_array.append(row)
 
+func continue_game(chosen_map) -> void:
+	var loaded_map = load_map(chosen_map)
+	map = loaded_map.map
+	for x in map.map_array[0].size():
+		var row : Array = []
+		for y in map.map_array[x].size():
+			row.append(map.map_array[x][y])
+		map.map_array.append(row)
+
 func save_game() -> void:
-	map.game_data = player_data
+	map.save_game(map.game_data)
 
 func save_map() -> void:
 	map_files_contents()

@@ -172,5 +172,6 @@ func _on_save_map_pressed() -> void:
 	animation_player.play("Slide up")
 	map_saved_popup.show()
 	TestSaveload.new_map()
-	TestSaveload.map.save_map_to_resource(map_array, image_texture, img)
+	var data : Data = Data.new()
+	TestSaveload.map.save_map_to_resource(map_array, image_texture, img, data)
 	TestSaveload.save_map()

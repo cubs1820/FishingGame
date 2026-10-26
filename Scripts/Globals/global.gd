@@ -51,3 +51,7 @@ var map_popup_scene = preload("res://Scenes/UI/map_popup.tscn")
 var map_open : bool = false
 
 var moving : bool = false
+
+var menu_open : bool = false
+
+var in_game_menu_scene = preload("res://Scenes/UI/in_game_menu.tscn")

@@ -1,17 +1,125 @@
 [gd_scene format=3 uid="uid://7qgtc1rv5qe0"]
 
+[ext_resource type="Script" uid="uid://c48n5kwqkh11v" path="res://Scripts/UI/in game menu/in_game_menu.gd" id="1_383cv"]
+
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_e1fkg"]
 
-[node name="In Game Menu" type="Control" unique_id=657029026]
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_383cv"]
+bg_color = Color(0.011764706, 0.09803922, 0.25882354, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_40rj4"]
+bg_color = Color(0.007843138, 0.06666667, 0.16862746, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_1q72q"]
+font_size = 36
+outline_size = 20
+outline_color = Color(0.38, 0.3705, 0.323, 1)
+
+[sub_resource type="Animation" id="Animation_40rj4"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PanelContainer/VBoxContainer/Settings:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_1q72q"]
+resource_name = "fade in"
+length = 0.6666667
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PanelContainer/VBoxContainer/Settings:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("PanelContainer/VBoxContainer/Save:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.16666667, 0.36666667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("PanelContainer/VBoxContainer/Quit:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.36666667, 0.56666666),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_gap67"]
+resource_name = "fade out"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PanelContainer/VBoxContainer/Settings:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.4, 0.7),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("PanelContainer/VBoxContainer/Save:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.19999999, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("PanelContainer/VBoxContainer/Quit:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.03333333, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ecdlr"]
+_data = {
+&"RESET": SubResource("Animation_40rj4"),
+&"fade in": SubResource("Animation_1q72q"),
+&"fade out": SubResource("Animation_gap67")
+}
+
+[node name="In Game Menu" type="CanvasLayer" unique_id=1035145385]
+script = ExtResource("1_383cv")
 
 [node name="PanelContainer" type="PanelContainer" parent="." unique_id=646227722]
-layout_mode = 0
 offset_left = 1030.0
 offset_top = 33.0
 offset_right = 1249.0
@@ -27,11 +135,77 @@ layout_mode = 2
 text = "Settings"
 
 [node name="Save" type="Button" parent="PanelContainer/VBoxContainer" unique_id=1982992804]
+modulate = Color(1, 1, 1, 0)
 custom_minimum_size = Vector2(225, 45)
 layout_mode = 2
 text = "Save"
 
 [node name="Quit" type="Button" parent="PanelContainer/VBoxContainer" unique_id=330695125]
+modulate = Color(1, 1, 1, 0)
 custom_minimum_size = Vector2(225, 45)
 layout_mode = 2
 text = "Quit"
+
+[node name="Quit Double Check" type="Control" parent="." unique_id=1156201090]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="PanelContainer" type="PanelContainer" parent="Quit Double Check" unique_id=1500208751]
+layout_mode = 0
+offset_left = 345.47565
+offset_top = 239.0
+offset_right = 913.0
+offset_bottom = 432.0
+
+[node name="Outline" type="Panel" parent="Quit Double Check/PanelContainer" unique_id=428053077]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_383cv")
+
+[node name="MarginContainer" type="MarginContainer" parent="Quit Double Check/PanelContainer" unique_id=1132962521]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="Panel" type="Panel" parent="Quit Double Check/PanelContainer/MarginContainer" unique_id=2118427454]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_40rj4")
+
+[node name="Label" type="Label" parent="Quit Double Check/PanelContainer/MarginContainer" unique_id=1002364886]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+text = "Are you sure?"
+label_settings = SubResource("LabelSettings_1q72q")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Yes" type="Button" parent="Quit Double Check" unique_id=1166226984]
+layout_mode = 0
+offset_left = 503.0
+offset_top = 341.0
+offset_right = 625.14404
+offset_bottom = 385.0
+text = "Yes"
+
+[node name="No" type="Button" parent="Quit Double Check" unique_id=466262654]
+layout_mode = 0
+offset_left = 646.0
+offset_top = 340.0
+offset_right = 768.14404
+offset_bottom = 384.0
+text = "No"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1561959186]
+libraries/ = SubResource("AnimationLibrary_ecdlr")
+
+[connection signal="tree_exiting" from="." to="." method="_on_tree_exiting"]
+[connection signal="pressed" from="PanelContainer/VBoxContainer/Save" to="." method="_on_save_pressed"]
+[connection signal="pressed" from="PanelContainer/VBoxContainer/Quit" to="." method="_on_quit_pressed"]
+[connection signal="pressed" from="Quit Double Check/Yes" to="." method="_on_yes_pressed"]
+[connection signal="pressed" from="Quit Double Check/No" to="." method="_on_no_pressed"]
+[connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]

@@ -7,7 +7,7 @@
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_e1fkg"]
 
-[node name="CanvasLayer" type="CanvasLayer" unique_id=1487610423]
+[node name="HUD" type="CanvasLayer" unique_id=1487610423]
 
 [node name="HUD container" type="PanelContainer" parent="." unique_id=1869714662]
 anchors_preset = -1

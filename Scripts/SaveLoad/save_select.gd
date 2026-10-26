@@ -7,6 +7,7 @@ extends Control
 @onready var loading = preload("uid://cyfhhsn2vphh")
 var slot
 var button
+var loaded_data
 
 func _ready() -> void:
 	MapGenG.map_save_pressed.connect(on_button_pressed)
@@ -25,7 +26,7 @@ func _process(_delta: float) -> void:
 
 func on_button_pressed(butt) -> void:
 	var button = butt.get_child(0)
-	var loaded_data = TestSaveload.load_map(button.text)
+	loaded_data = TestSaveload.load_map(button.text)
 	map_preview.texture = loaded_data.map_texture
 	for i in v_box.get_children():
 		for b in i.get_children():
@@ -49,3 +50,16 @@ func _on_no_pressed() -> void:
 func _on_play_pressed() -> void:
 	if map_preview.texture && !TestSaveload.map.game_data:
 		$"Start New Game".show()
+	elif map_preview.texture && TestSaveload.map.game_data:
+		$"Continue Game".show()
+
+
+func _on_yes_continue_pressed() -> void:
+	TestSaveload.continue_game(loaded_data)
+	$ScrollContainer.hide()
+	$"Continue Game".hide()
+	SceneLoader.load_scene_path("res://Scenes/main.tscn")
+
+
+func _on_no_continue_pressed() -> void:
+	$"Continue Game".hide()

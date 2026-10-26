@@ -95,8 +95,17 @@ func _process(_delta):
 		pass
 	if Input.is_action_just_pressed("Open Inventory") && Global.inventory_open == false:
 		#var instantiate_inventory = inventory_scene.instantiate()
-		add_child(Global.inventory_scene)
+		add_child(Global.inventory_scene.instantiate())
 		Global.inventory_open = true
+	if Input.is_action_just_pressed("Open Menu") && Global.menu_open == false:
+		var animation_player = $"In Game Menu".get_child(-1)
+		animation_player.play("fade in")
+		$"In Game Menu".show()
+		Global.menu_open = true
+	elif Input.is_action_just_pressed("Open Menu") && Global.menu_open == true:
+		var animation_player = $"In Game Menu".get_child(-1)
+		animation_player.play("fade out")
+		Global.menu_open = false
 
 func generate_biomes(w, h):
 	var tiles_placed : int = 0

@@ -214,7 +214,63 @@ offset_right = 768.14404
 offset_bottom = 384.0
 text = "No"
 
+[node name="Continue Game" type="Control" parent="." unique_id=1073186113]
+visible = false
+z_index = 2
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="PanelContainer" type="PanelContainer" parent="Continue Game" unique_id=600890765]
+layout_mode = 0
+offset_left = 345.47565
+offset_top = 239.0
+offset_right = 913.0
+offset_bottom = 432.0
+
+[node name="Outline" type="Panel" parent="Continue Game/PanelContainer" unique_id=2143555645]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_2e846")
+
+[node name="MarginContainer" type="MarginContainer" parent="Continue Game/PanelContainer" unique_id=1219732919]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="Panel" type="Panel" parent="Continue Game/PanelContainer/MarginContainer" unique_id=1340831413]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_qeuat")
+
+[node name="Label" type="Label" parent="Continue Game/PanelContainer/MarginContainer" unique_id=1161632257]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+text = "Continue this game?"
+label_settings = SubResource("LabelSettings_2e846")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Yes Continue" type="Button" parent="Continue Game" unique_id=791465197]
+layout_mode = 0
+offset_left = 503.0
+offset_top = 341.0
+offset_right = 625.14404
+offset_bottom = 385.0
+text = "Yes"
+
+[node name="No Continue" type="Button" parent="Continue Game" unique_id=643433924]
+layout_mode = 0
+offset_left = 646.0
+offset_top = 340.0
+offset_right = 768.14404
+offset_bottom = 384.0
+text = "No"
+
 [connection signal="pressed" from="Exit" to="Exit" method="_on_pressed"]
 [connection signal="pressed" from="Play" to="." method="_on_play_pressed"]
 [connection signal="pressed" from="Start New Game/Yes" to="." method="_on_yes_pressed"]
 [connection signal="pressed" from="Start New Game/No" to="." method="_on_no_pressed"]
+[connection signal="pressed" from="Continue Game/Yes Continue" to="." method="_on_yes_continue_pressed"]
+[connection signal="pressed" from="Continue Game/No Continue" to="." method="_on_no_continue_pressed"]

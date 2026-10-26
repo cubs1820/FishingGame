@@ -15,7 +15,6 @@ var shop_location : Vector2
 func _ready() -> void:
 	SignalBus.send_player_pos.connect(player_pos)
 
-
 func player_pos(data) -> void:
 	player_xy = data
 

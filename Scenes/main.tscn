@@ -45,6 +45,7 @@
 [ext_resource type="PackedScene" uid="uid://8bsidxhjex5y" path="res://Scenes/TackleShop/shop_button.tscn" id="27_54nrm"]
 [ext_resource type="Script" uid="uid://cs2csxw170htc" path="res://Scripts/player_spawn_area.gd" id="45_kqrg6"]
 [ext_resource type="PackedScene" uid="uid://cdusj755mcwe4" path="res://Scenes/UI/HUD.tscn" id="46_nwwfm"]
+[ext_resource type="PackedScene" uid="uid://7qgtc1rv5qe0" path="res://Scenes/UI/in_game_menu.tscn" id="47_s8vy0"]
 [ext_resource type="PackedScene" uid="uid://tlibwop6fm6n" path="res://Scenes/TackleShop/shop_spawner.tscn" id="52_54nrm"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0gysh"]
@@ -354,6 +355,9 @@ script = ExtResource("45_kqrg6")
 shape = SubResource("RectangleShape2D_nwwfm")
 
 [node name="CanvasLayer" parent="." unique_id=1487610423 instance=ExtResource("46_nwwfm")]
+
+[node name="In Game Menu" parent="." unique_id=1035145385 instance=ExtResource("47_s8vy0")]
+visible = false
 
 [connection signal="body_entered" from="Player/StopReelZone" to="Player/StateMachine/ReelState" method="_on_stop_reel_zone_body_entered"]
 [connection signal="body_exited" from="Player/Fish Spawn Box" to="Player/Fish Spawn Box" method="_on_body_exited"]
