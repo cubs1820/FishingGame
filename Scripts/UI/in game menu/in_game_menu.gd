@@ -29,4 +29,6 @@ func _on_no_pressed() -> void:
 
 
 func _on_save_pressed() -> void:
-	TestSaveload.map.save_game()
+	#var map_res = TestSaveload.map.duplicate()
+	TestSaveload.save_game1()
+#	TestSaveload.map.save_game(0, 0, 0, 255, Vector2(0, 0), TestSaveload.map.shops, TestSaveload.map.translated_shop_pos)

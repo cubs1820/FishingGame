@@ -8,6 +8,7 @@ extends Control
 var slot
 var button
 var loaded_data
+var file_name : String
 
 func _ready() -> void:
 	MapGenG.map_save_pressed.connect(on_button_pressed)
@@ -16,7 +17,8 @@ func _ready() -> void:
 		slot = map_save_panel.instantiate()
 		v_box.add_child(slot)
 		button = slot.get_child(0)
-		button.text = TestSaveload.map_files_in_directory[i]
+		file_name = TestSaveload.map_files_in_directory[i]
+		button.text = file_name
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -26,7 +28,7 @@ func _process(_delta: float) -> void:
 
 func on_button_pressed(butt) -> void:
 	var button = butt.get_child(0)
-	loaded_data = TestSaveload.load_map(button.text)
+	loaded_data = TestSaveload.load_map(TestSaveload.MAP_PATH + "/" + file_name)
 	map_preview.texture = loaded_data.map_texture
 	for i in v_box.get_children():
 		for b in i.get_children():
@@ -34,7 +36,7 @@ func on_button_pressed(butt) -> void:
 				b.button_pressed = false
 
 func _on_yes_pressed() -> void:
-	TestSaveload.new_game(button.text)
+	TestSaveload.new_game(TestSaveload.MAP_PATH + "/" + file_name)
 	$ScrollContainer.hide()
 	$"Start New Game".hide()
 	SceneLoader.load_scene_path("res://Scenes/main.tscn")
@@ -43,9 +45,11 @@ func _on_no_pressed() -> void:
 	$"Start New Game".hide()
 
 func _on_play_pressed() -> void:
-	if map_preview.texture && TestSaveload.map.new_game == true:
+	if map_preview.texture && loaded_data.new_game == true:
+		print(loaded_data.new_game)
 		$"Start New Game".show()
-	elif map_preview.texture && !TestSaveload.map.new_game:
+	else:# if map_preview.texture && !TestSaveload.map.new_game:
+		print(loaded_data.new_game)
 		$"Continue Game".show()
 
 

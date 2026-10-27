@@ -21,6 +21,7 @@ var map_num : int
 var map_num_str : String
 var file_ext : String = ".res"
 var map_files_in_directory : Array = []
+var new_map_path : String
 
 func new_map() -> void:
 	map = MapResource.new()
@@ -28,22 +29,25 @@ func new_map() -> void:
 	#map.game_data = player_data
 
 func new_game(chosen_map) -> void:
-	#map.game_data = player_data
 	var loaded_map = load_map(chosen_map)
 	for x in loaded_map.map_array[0].size():
 		var row : Array = []
 		for y in loaded_map.map_array[x].size():
 			row.append(loaded_map.map_array[x][y])
 		map.map_array.append(row)
-	print(map.map_path)
+	print("On new game func:", map.map_path)
 
 func continue_game(chosen_map) -> void:
 	map = chosen_map
 	#SignalBus.send_map_to_main.emit(map.map_array)
 
-func save_game() -> void:
+func save_game1() -> void:
+	print(map.map_path)
+	
 	#map.take_over_path(map.map_path)
-	ResourceSaver.save(map, map.map_path)
+	if ResourceSaver.save(map, map.map_path, ResourceSaver.FLAG_CHANGE_PATH):
+		print(ResourceSaver.save(map, map.map_path, ResourceSaver.FLAG_CHANGE_PATH))
+		print("resource saver ran")
 
 func save_map() -> void:
 	map_files_contents()
@@ -55,12 +59,14 @@ func save_map() -> void:
 	map_num_str = str(map_num)
 	map.map_path = MAP_PATH + map_name + map_num_str + file_ext
 	ResourceSaver.save(map, map.map_path)
+	print(map.map_path)
 	#print(ProjectSettings.globalize_path("user://"))
 
-func load_map(file) -> Variant:
-	var combined_path : String = MAP_PATH + "/" + file
-	if ResourceLoader.exists(combined_path):
-		map = ResourceLoader.load(combined_path)
+func load_map(file_name) -> Variant:
+	new_map_path = file_name
+	print(new_map_path)
+	if ResourceLoader.exists(new_map_path):
+		map = ResourceLoader.load(new_map_path)
 		return map
 	else:
 		print(error_string(ERR_FILE_BAD_PATH))
