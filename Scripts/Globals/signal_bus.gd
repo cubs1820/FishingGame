@@ -43,3 +43,6 @@ signal player_entered_shop_zone(value)
 
 # Send shop id
 signal pass_shop_identity(value)
+
+# Send map array to main for loaded games
+signal send_map_to_main(array)

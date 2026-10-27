@@ -24,28 +24,26 @@ var map_files_in_directory : Array = []
 
 func new_map() -> void:
 	map = MapResource.new()
+	#player_data = Data.new()
+	#map.game_data = player_data
 
 func new_game(chosen_map) -> void:
-	player_data = Data.new()
-	map.game_data = player_data
+	#map.game_data = player_data
 	var loaded_map = load_map(chosen_map)
 	for x in loaded_map.map_array[0].size():
 		var row : Array = []
 		for y in loaded_map.map_array[x].size():
 			row.append(loaded_map.map_array[x][y])
 		map.map_array.append(row)
+	print(map.map_path)
 
 func continue_game(chosen_map) -> void:
-	var loaded_map = load_map(chosen_map)
-	map = loaded_map.map
-	for x in map.map_array[0].size():
-		var row : Array = []
-		for y in map.map_array[x].size():
-			row.append(map.map_array[x][y])
-		map.map_array.append(row)
+	map = chosen_map
+	#SignalBus.send_map_to_main.emit(map.map_array)
 
 func save_game() -> void:
-	map.save_game(map.game_data)
+	#map.take_over_path(map.map_path)
+	ResourceSaver.save(map, map.map_path)
 
 func save_map() -> void:
 	map_files_contents()
@@ -60,8 +58,9 @@ func save_map() -> void:
 	#print(ProjectSettings.globalize_path("user://"))
 
 func load_map(file) -> Variant:
-	if ResourceLoader.exists(MAP_PATH + "/" + file):
-		map = ResourceLoader.load(MAP_PATH + "/" + file)
+	var combined_path : String = MAP_PATH + "/" + file
+	if ResourceLoader.exists(combined_path):
+		map = ResourceLoader.load(combined_path)
 		return map
 	else:
 		print(error_string(ERR_FILE_BAD_PATH))

@@ -29,4 +29,4 @@ func _on_no_pressed() -> void:
 
 
 func _on_save_pressed() -> void:
-	TestSaveload.save_game()
+	TestSaveload.map.save_game()

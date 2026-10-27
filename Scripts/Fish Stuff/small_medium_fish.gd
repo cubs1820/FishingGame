@@ -34,11 +34,11 @@ func _physics_process(_delta: float) -> void:
 func send_fish_info(caught):
 	if caught == true && num == 0:
 		num += 1
-		var dict_size = TestSaveload.map.game_data.dict_inventory["Fish"].size()#player.stat_sheet.dict_inventory["Fish"].size()
+		var dict_size = TestSaveload.map.dict_inventory["Fish"].size()#player.stat_sheet.dict_inventory["Fish"].size()
 		var new_entry : Dictionary = {}
-		TestSaveload.map.game_data.dict_inventory["Fish"][dict_size] = new_entry
-		TestSaveload.map.game_data.dict_inventory["Fish"][dict_size]["Species"] = fish_name
-		TestSaveload.map.game_data.dict_inventory["Fish"][dict_size]["Length"] = fish_size[0]
-		TestSaveload.map.game_data.dict_inventory["Fish"][dict_size]["Weight"] = fish_size[1]
-		print(TestSaveload.map.game_data.dict_inventory["Fish"])
+		TestSaveload.map.dict_inventory["Fish"][dict_size] = new_entry
+		TestSaveload.map.dict_inventory["Fish"][dict_size]["Species"] = fish_name
+		TestSaveload.map.dict_inventory["Fish"][dict_size]["Length"] = fish_size[0]
+		TestSaveload.map.dict_inventory["Fish"][dict_size]["Weight"] = fish_size[1]
+		print(TestSaveload.map.dict_inventory)
 		num = 0

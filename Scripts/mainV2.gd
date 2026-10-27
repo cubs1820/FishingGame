@@ -74,6 +74,7 @@ func _ready() -> void:
 	Global.mapw = mapw
 	Global.maph = maph
 	map_array = TestSaveload.map.map_array
+	SignalBus.send_map_to_main.connect(get_map_array)
 	shop_button.hide()
 	await start_generation()
 	
@@ -81,6 +82,9 @@ func _ready() -> void:
 	SignalBus.main_ready.emit(player_spawn)
 	SignalBus.player_entered_shop_zone.connect(show_shop_text)
 	SignalBus.pass_shop_identity.connect(get_shop_id)
+
+func get_map_array(array) -> void:
+	map_array = array
 
 func _process(_delta):
 	if ShopGlobal.finished_spawning_shops == true && translated == 0:

@@ -8,7 +8,10 @@ class_name Data
 @export var distance_traveled : float = 0.0
 @export var cash_money : int = 50
 @export var last_position : Vector2
-@export var map_data : Array = [] 
+@export var game_data : Data
+
+@export var shops : Array = []
+@export var translated_shop_pos : Array = []
 
 @export var dict_inventory = {
 	"Lure": {
@@ -35,8 +38,12 @@ class_name Data
 }
 
 
-
-
 func aggregate_player_data(fish_num, big_fish, traveled, cash, position, inv, map) -> Array:
 	var save_array : Array = [fish_num, big_fish, traveled, cash, position, inv, map]
 	return save_array
+
+#func save_game(save_data : Data) -> void:
+	##new_game = false
+	#game_data = save_data
+	#
+	#print("Game saved to resource")
