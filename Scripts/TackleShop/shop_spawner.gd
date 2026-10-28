@@ -40,7 +40,7 @@ func pos_in_area(pposition : Vector2):
 
 func pos_not_near_other_shop(pposition : Vector2) -> bool:
 	for i in spawned_shop_locations.size():
-		if spawned_shop_locations[i].distance_to(pposition) > 100:
+		if spawned_shop_locations[i].distance_to(pposition) > 200:
 			return true
 		else:
 			return false
