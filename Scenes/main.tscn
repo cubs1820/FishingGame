@@ -188,7 +188,6 @@ dampening = 1.0
 
 [node name="Line2D" type="Line2D" parent="Player/Pole/FishLine" unique_id=625895990]
 points = PackedVector2Array(0, 1, 0, 2, 0, 3, 0, 4, 0, 5, 0, 6, 0, 7, 0, 8, 0, 9, 0, 10)
-closed = true
 width = 1.0
 joint_mode = 1
 begin_cap_mode = 2
@@ -198,7 +197,6 @@ end_cap_mode = 2
 visible = false
 node_a = NodePath("../..")
 node_b = NodePath("../PhysicsRope1")
-bias = 0.9
 motor_enabled = true
 
 [node name="PhysicsRope" type="RigidBody2D" parent="Player/Pole/FishLine" unique_id=1973793980 groups=["PhysicsRope"]]
@@ -214,7 +212,6 @@ visible = false
 position = Vector2(0, 4)
 node_a = NodePath("../PhysicsRope")
 node_b = NodePath("../PhysicsRope1")
-bias = 0.9
 
 [node name="PhysicsRope1" type="RigidBody2D" parent="Player/Pole/FishLine" unique_id=125334972 groups=["PhysicsRope"]]
 position = Vector2(0, 4)
@@ -230,7 +227,6 @@ visible = false
 position = Vector2(0, 8)
 node_a = NodePath("../PhysicsRope1")
 node_b = NodePath("../PhysicsRope2")
-bias = 0.9
 
 [node name="PhysicsRope2" type="RigidBody2D" parent="Player/Pole/FishLine" unique_id=1825880383 groups=["PhysicsRope"]]
 position = Vector2(0, 8)
@@ -246,7 +242,6 @@ visible = false
 position = Vector2(0, 12)
 node_a = NodePath("../PhysicsRope2")
 node_b = NodePath("../PhysicsRope3")
-bias = 0.9
 
 [node name="PhysicsRope3" type="RigidBody2D" parent="Player/Pole/FishLine" unique_id=1982724010 groups=["PhysicsRope"]]
 position = Vector2(0, 12)
@@ -262,7 +257,6 @@ visible = false
 position = Vector2(0, 12)
 node_a = NodePath("../PhysicsRope3")
 node_b = NodePath("../Bobber")
-bias = 0.9
 
 [node name="Bobber" parent="Player/Pole/FishLine" unique_id=1885282438 groups=["Bobber"] instance=ExtResource("8_55jeb")]
 z_index = 2
@@ -364,7 +358,6 @@ shape = SubResource("RectangleShape2D_nwwfm")
 [node name="CanvasLayer" parent="." unique_id=1487610423 instance=ExtResource("46_nwwfm")]
 
 [node name="In Game Menu" parent="." unique_id=1035145385 instance=ExtResource("47_s8vy0")]
-visible = false
 
 [connection signal="body_entered" from="Player/StopReelZone" to="Player/StateMachine/ReelState" method="_on_stop_reel_zone_body_entered"]
 [connection signal="body_exited" from="Player/Fish Spawn Box" to="Player/Fish Spawn Box" method="_on_body_exited"]

@@ -102,7 +102,6 @@ func _process(_delta):
 		$"In Game Menu".show()
 		var animation_player = $"In Game Menu".get_child(-1)
 		animation_player.play("fade in")
-		
 		Global.menu_open = true
 	elif Input.is_action_just_pressed("Open Menu") && Global.menu_open == true:
 		var animation_player = $"In Game Menu".get_child(-1)

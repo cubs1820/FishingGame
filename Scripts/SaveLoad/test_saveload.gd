@@ -25,8 +25,7 @@ var new_map_path : String
 
 func new_map() -> void:
 	map = MapResource.new()
-	#player_data = Data.new()
-	#map.game_data = player_data
+
 
 #func new_game(chosen_map) -> void:
 func new_game() -> void:
@@ -43,7 +42,6 @@ func save_game() -> void:
 	map.new_game = false
 	if ResourceSaver.save(map, map.map_path):
 		ResourceSaver.save(map, map.map_path)
-		#print(ResourceSaver.save(map, map.map_path, ResourceSaver.FLAG_CHANGE_PATH))
 		print("resource saver ran")
 
 func save_map() -> void:
