@@ -74,7 +74,6 @@ func _ready() -> void:
 	Global.mapw = mapw
 	Global.maph = maph
 	map_array = TestSaveload.map.map_array
-	SignalBus.send_map_to_main.connect(get_map_array)
 	shop_button.hide()
 	await start_generation()
 	
@@ -83,8 +82,6 @@ func _ready() -> void:
 	SignalBus.player_entered_shop_zone.connect(show_shop_text)
 	SignalBus.pass_shop_identity.connect(get_shop_id)
 
-func get_map_array(array) -> void:
-	map_array = array
 
 func _process(_delta):
 	if ShopGlobal.finished_spawning_shops == true && translated == 0:
@@ -216,7 +213,8 @@ func water_depth(e: float) -> String:
 		return "Error in water depth func"
 
 func translate_shop_position() -> void:
-	for i in TestSaveload.map.shops:
-		var shop_tile_pos = tile_map.local_to_map(i.position)
-		var tile_pos_normalized = Vector2(shop_tile_pos - used_rect.position) / Vector2(Global.mapw, Global.maph)
-		TestSaveload.map.translated_shop_pos.append(tile_pos_normalized)
+	if get_tree().get_first_node_in_group("Map"):
+		for i in TestSaveload.map.shops:
+			var shop_tile_pos = tile_map.local_to_map(i.position)
+			var tile_pos_normalized = Vector2(shop_tile_pos - used_rect.position) / Vector2(Global.mapw, Global.maph)
+			TestSaveload.map.translated_shop_pos.append(tile_pos_normalized)

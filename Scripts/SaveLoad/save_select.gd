@@ -36,7 +36,8 @@ func on_button_pressed(butt) -> void:
 				b.button_pressed = false
 
 func _on_yes_pressed() -> void:
-	TestSaveload.new_game(TestSaveload.MAP_PATH + "/" + file_name)
+	#TestSaveload.new_game(TestSaveload.MAP_PATH + "/" + file_name)
+	TestSaveload.new_game()
 	$ScrollContainer.hide()
 	$"Start New Game".hide()
 	SceneLoader.load_scene_path("res://Scenes/main.tscn")
@@ -46,10 +47,10 @@ func _on_no_pressed() -> void:
 
 func _on_play_pressed() -> void:
 	if map_preview.texture && loaded_data.new_game == true:
-		print(loaded_data.new_game)
+		#print(loaded_data.new_game)
 		$"Start New Game".show()
 	else:# if map_preview.texture && !TestSaveload.map.new_game:
-		print(loaded_data.new_game)
+		#print(loaded_data.new_game)
 		$"Continue Game".show()
 
 

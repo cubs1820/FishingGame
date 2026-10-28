@@ -47,12 +47,12 @@ func save_map_to_resource(map: Array, texture : Texture2D) -> void:
 	map_texture = texture
 	print("map appended to save_slot")
 
-func save_game(nm_fish_caught : int, big_fish : float, traveled : float, cash : int, l_pos : Vector2, shop : Array, trans_shop : Array) -> void:
-	num_fish_caught = nm_fish_caught
-	largest_fish = big_fish
-	distance_traveled = traveled
-	cash_money = cash
-	last_position = l_pos
-	shops = shop
-	translated_shop_pos = trans_shop
-	new_game = false
+#func save_game(nm_fish_caught : int, big_fish : float, traveled : float, cash : int, l_pos : Vector2, shop : Array, trans_shop : Array) -> void:
+	#num_fish_caught = nm_fish_caught
+	#largest_fish = big_fish
+	#distance_traveled = traveled
+	#cash_money = cash
+	#last_position = l_pos
+	#shops = shop
+	#translated_shop_pos = trans_shop
+	#new_game = false

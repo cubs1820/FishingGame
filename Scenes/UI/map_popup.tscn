@@ -9,7 +9,7 @@ bg_color = Color(0.19, 0.1045, 0, 1)
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2e846"]
 bg_color = Color(0, 0, 0, 1)
 
-[node name="Map Popup" type="CanvasLayer" unique_id=1814661696]
+[node name="Map Popup" type="CanvasLayer" unique_id=1814661696 groups=["Map"]]
 layer = 2
 script = ExtResource("1_b1mrl")
 
