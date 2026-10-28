@@ -117,6 +117,7 @@ _data = {
 }
 
 [node name="In Game Menu" type="CanvasLayer" unique_id=1035145385]
+visible = false
 script = ExtResource("1_383cv")
 
 [node name="PanelContainer" type="PanelContainer" parent="." unique_id=646227722]
@@ -135,70 +136,74 @@ layout_mode = 2
 text = "Settings"
 
 [node name="Save" type="Button" parent="PanelContainer/VBoxContainer" unique_id=1982992804]
-modulate = Color(1, 1, 1, 0)
 custom_minimum_size = Vector2(225, 45)
 layout_mode = 2
 text = "Save"
 
 [node name="Quit" type="Button" parent="PanelContainer/VBoxContainer" unique_id=330695125]
-modulate = Color(1, 1, 1, 0)
 custom_minimum_size = Vector2(225, 45)
 layout_mode = 2
 text = "Quit"
 
-[node name="Quit Double Check" type="Control" parent="." unique_id=1156201090]
+[node name="Quit Window" type="Control" parent="." unique_id=1156201090]
 visible = false
 layout_mode = 3
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
-[node name="PanelContainer" type="PanelContainer" parent="Quit Double Check" unique_id=1500208751]
+[node name="PanelContainer" type="PanelContainer" parent="Quit Window" unique_id=1500208751]
 layout_mode = 0
 offset_left = 345.47565
 offset_top = 239.0
 offset_right = 913.0
 offset_bottom = 432.0
 
-[node name="Outline" type="Panel" parent="Quit Double Check/PanelContainer" unique_id=428053077]
+[node name="Outline" type="Panel" parent="Quit Window/PanelContainer" unique_id=428053077]
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_383cv")
 
-[node name="MarginContainer" type="MarginContainer" parent="Quit Double Check/PanelContainer" unique_id=1132962521]
+[node name="MarginContainer" type="MarginContainer" parent="Quit Window/PanelContainer" unique_id=1132962521]
 layout_mode = 2
 theme_override_constants/margin_left = 20
 theme_override_constants/margin_top = 20
 theme_override_constants/margin_right = 20
 theme_override_constants/margin_bottom = 20
 
-[node name="Panel" type="Panel" parent="Quit Double Check/PanelContainer/MarginContainer" unique_id=2118427454]
+[node name="Panel" type="Panel" parent="Quit Window/PanelContainer/MarginContainer" unique_id=2118427454]
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_40rj4")
 
-[node name="Label" type="Label" parent="Quit Double Check/PanelContainer/MarginContainer" unique_id=1002364886]
-layout_mode = 2
+[node name="Label" type="Label" parent="Quit Window" unique_id=1002364886]
+layout_mode = 0
+offset_left = 429.47565
+offset_top = 282.0
+offset_right = 827.47565
+offset_bottom = 316.0
 size_flags_horizontal = 4
 size_flags_vertical = 0
-text = "Are you sure?"
+text = "Quit to Menu or Desktop?"
 label_settings = SubResource("LabelSettings_1q72q")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Yes" type="Button" parent="Quit Double Check" unique_id=1166226984]
+[node name="Menu" type="Button" parent="Quit Window" unique_id=1166226984]
 layout_mode = 0
 offset_left = 503.0
 offset_top = 341.0
 offset_right = 625.14404
 offset_bottom = 385.0
-text = "Yes"
+theme_override_font_sizes/font_size = 24
+text = "Menu"
 
-[node name="No" type="Button" parent="Quit Double Check" unique_id=466262654]
+[node name="Desktop" type="Button" parent="Quit Window" unique_id=466262654]
 layout_mode = 0
 offset_left = 646.0
 offset_top = 340.0
 offset_right = 768.14404
 offset_bottom = 384.0
-text = "No"
+theme_override_font_sizes/font_size = 24
+text = "Desktop"
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1561959186]
 libraries/ = SubResource("AnimationLibrary_ecdlr")
@@ -206,6 +211,6 @@ libraries/ = SubResource("AnimationLibrary_ecdlr")
 [connection signal="tree_exiting" from="." to="." method="_on_tree_exiting"]
 [connection signal="pressed" from="PanelContainer/VBoxContainer/Save" to="." method="_on_save_pressed"]
 [connection signal="pressed" from="PanelContainer/VBoxContainer/Quit" to="." method="_on_quit_pressed"]
-[connection signal="pressed" from="Quit Double Check/Yes" to="." method="_on_yes_pressed"]
-[connection signal="pressed" from="Quit Double Check/No" to="." method="_on_no_pressed"]
+[connection signal="pressed" from="Quit Window/Menu" to="." method="_on_menu_pressed"]
+[connection signal="pressed" from="Quit Window/Desktop" to="." method="_on_desktop_pressed"]
 [connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]

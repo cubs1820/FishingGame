@@ -99,9 +99,10 @@ func _process(_delta):
 		add_child(Global.inventory_scene.instantiate())
 		Global.inventory_open = true
 	if Input.is_action_just_pressed("Open Menu") && Global.menu_open == false:
+		$"In Game Menu".show()
 		var animation_player = $"In Game Menu".get_child(-1)
 		animation_player.play("fade in")
-		$"In Game Menu".show()
+		
 		Global.menu_open = true
 	elif Input.is_action_just_pressed("Open Menu") && Global.menu_open == true:
 		var animation_player = $"In Game Menu".get_child(-1)

@@ -17,18 +17,17 @@ func _on_animation_player_animation_finished(anim_name: StringName) -> void:
 
 
 func _on_quit_pressed() -> void:
-	$"Quit Double Check".show()
-
-
-func _on_yes_pressed() -> void:
-	get_tree().quit()
-
-
-func _on_no_pressed() -> void:
-	$"Quit Double Check".hide()
-
+	$"Quit Window".show()
 
 func _on_save_pressed() -> void:
 	#var map_res = TestSaveload.map.duplicate()
 	TestSaveload.save_game()
 #	TestSaveload.map.save_game(0, 0, 0, 255, Vector2(0, 0), TestSaveload.map.shops, TestSaveload.map.translated_shop_pos)
+
+
+func _on_desktop_pressed() -> void:
+	get_tree().quit()
+
+
+func _on_menu_pressed() -> void:
+	get_tree().change_scene_to_file("res://Scenes/UI/main_menu.tscn")
