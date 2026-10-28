@@ -30,7 +30,7 @@ func enter() -> void:
 		rope_array[i].queue_free()
 	
 	bobber = get_tree().get_first_node_in_group("Bobber")
-	bobber.gravity_scale = 0
+	#bobber.gravity_scale = 0
 	
 	
 	pole = get_tree().get_first_node_in_group("Pole")
