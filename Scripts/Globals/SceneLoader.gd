@@ -5,12 +5,10 @@ var loading_screen = null
 var target_scene_path : String = ""
 var timer : float = 3.5
 
-# Called when the node enters the scene tree for the first time.
+
 func _ready() -> void:
 	pass
 
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
 	var progress : Array = []
 	var status = ResourceLoader.load_threaded_get_status(target_scene_path, progress)

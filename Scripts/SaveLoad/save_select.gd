@@ -19,17 +19,16 @@ func _ready() -> void:
 		button = slot.get_child(0)
 		button.text = TestSaveload.map_files_in_directory[i]
 
-
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
 	if map_preview.texture:
 		$Play.disabled = false
 
 func on_button_pressed(butt) -> void:
-	var button = butt.get_child(0)
-	loaded_data = TestSaveload.load_map(TestSaveload.MAP_PATH + "/" + button.text)
-	print("Path: ", TestSaveload.MAP_PATH + "/" + button.text)
-	print("Loaded data variable: ", loaded_data)
+	var buttontext = butt.get_child(0)
+	loaded_data = TestSaveload.load_map(TestSaveload.MAP_PATH + "/" + buttontext.text)
+	#print("Path: ", TestSaveload.MAP_PATH + "/" + button.text)
+	#print("Loaded data variable: ", loaded_data)
 	map_preview.texture = loaded_data.map_texture
 	for i in v_box.get_children():
 		for b in i.get_children():
@@ -53,7 +52,7 @@ func _on_play_pressed() -> void:
 
 
 func _on_yes_continue_pressed() -> void:
-	print("Loaded data variable: ", loaded_data)
+	#print("Loaded data variable on continue: ", loaded_data)
 	TestSaveload.continue_game(loaded_data)
 	$ScrollContainer.hide()
 	$"Continue Game".hide()

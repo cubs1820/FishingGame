@@ -43,3 +43,5 @@ signal player_entered_shop_zone(value)
 
 # Send shop id
 signal pass_shop_identity(value)
+
+signal shops_spawned()

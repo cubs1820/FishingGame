@@ -5,14 +5,6 @@ const abs_path_mac : String = "~/Library/Application Support/Godot/app_userdata/
 const abs_path_lin : String = "~/.local/share/godot/app_userdata/Fishing/map_files"
 var os : String = OS.get_name()
 
-# Game
-var player_data : Data
-const GAME_PATH : String = "user://save_files"
-var save_name : String = "/save"
-var save_num : int
-var save_num_str : String
-var save_files_in_directory : Array = []
-
 # Map
 var map : MapResource
 const MAP_PATH : String = "user://map_files"
@@ -26,13 +18,10 @@ var new_map_path : String
 func new_map() -> void:
 	map = MapResource.new()
 
-
-#func new_game(chosen_map) -> void:
 func new_game() -> void:
-	#var loaded_map = load_map(chosen_map)
 	if map.map_array.size() == 1:
 		map.map_array[0]
-	print("On new game func:", map.map_path)
+	#print("On new game func:", map.map_path)
 
 func continue_game(chosen_map) -> void:
 	map = chosen_map
@@ -42,7 +31,6 @@ func save_game() -> void:
 	map.new_game = false
 	if ResourceSaver.save(map, map.map_path):
 		ResourceSaver.save(map, map.map_path)
-		print("resource saver ran")
 
 func save_map() -> void:
 	map_files_contents()
@@ -53,14 +41,14 @@ func save_map() -> void:
 		map_num = map_files_in_directory.size() + 1
 	map_num_str = str(map_num)
 	map.map_path = MAP_PATH + map_name + map_num_str + file_ext
-	print("map_array entries: ", map.map_array.size(), " | first: ", map.map_array[0].size())
+	#print("map_array entries: ", map.map_array.size(), " | first: ", map.map_array[0].size())
 	ResourceSaver.save(map, map.map_path)
-	print("On save_map: ", map.map_path)
+	#print("On save_map: ", map.map_path)
 	#print(ProjectSettings.globalize_path("user://"))
 
 func load_map(file_name) -> Variant:
 	new_map_path = file_name
-	print("New map path: ", new_map_path)
+	#print("New map path: ", new_map_path)
 	if ResourceLoader.exists(new_map_path):
 		map = ResourceLoader.load(new_map_path)
 		return map

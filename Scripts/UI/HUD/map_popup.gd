@@ -14,6 +14,8 @@ var shop_location : Vector2
 
 func _ready() -> void:
 	SignalBus.send_player_pos.connect(player_pos)
+	if !get_tree().get_first_node_in_group("Map"):
+		add_to_group("Map")
 
 func player_pos(data) -> void:
 	player_xy = data
@@ -33,8 +35,11 @@ func _process(_delta: float) -> void:
 
 func _on_close_map_pressed() -> void:
 	self.queue_free()
+	Global.map_open = false
 
 func add_shops_to_map() -> void:
+	#print("Shop array from testsave: ", TestSaveload.map.shops)
+	#print("trans array from testsave: ", TestSaveload.map.translated_shop_pos)
 	while num_shops_added < TestSaveload.map.translated_shop_pos.size():
 		for i in TestSaveload.map.translated_shop_pos.size():
 			var pos = TestSaveload.map.translated_shop_pos[i]

@@ -345,7 +345,7 @@ tile_set = SubResource("TileSet_hptm8")
 
 [node name="FishSpawner" parent="." unique_id=235517949 instance=ExtResource("25_v2nl5")]
 
-[node name="ShopSpawner" parent="." unique_id=563906231 instance=ExtResource("52_54nrm")]
+[node name="ShopSpawner" parent="." unique_id=563906231 groups=["TackleShops"] instance=ExtResource("52_54nrm")]
 
 [node name="Player Spawn Area" type="Area2D" parent="." unique_id=1956767762]
 collision_layer = 0

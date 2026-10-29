@@ -14,6 +14,7 @@ class_name Main
 @export var shop_button : Control
 var player_spawn : Vector2i
 
+
 var map_overview : Sprite2D
 
 # Map gen and spawn arrays
@@ -54,11 +55,24 @@ var map_array
 
 var used_rect
 
-var noise := FastNoiseLite.new()
 
 @onready var bobber: RigidBody2D = $Player/Pole/FishLine/Bobber
 var bobber_gravity : int 
 var timer : float = 0.0
+
+func _ready() -> void:
+	Global.mapw = mapw
+	Global.maph = maph
+	map_array = TestSaveload.map.map_array
+	shop_button.hide()
+	translated = 0
+	await start_generation()
+	
+	used_rect = tile_map.get_used_rect()
+	SignalBus.main_ready.emit(player_spawn)
+	SignalBus.player_entered_shop_zone.connect(show_shop_text)
+	SignalBus.pass_shop_identity.connect(get_shop_id)
+	SignalBus.shops_spawned.connect(translate_shop_position)
 
 func start_generation() -> void:
 	process_mode = Node.PROCESS_MODE_DISABLED
@@ -70,23 +84,12 @@ func start_generation() -> void:
 	print("generation complete")
 	process_mode = Node.PROCESS_MODE_INHERIT
 
-func _ready() -> void:
-	Global.mapw = mapw
-	Global.maph = maph
-	map_array = TestSaveload.map.map_array
-	shop_button.hide()
-	await start_generation()
-	
-	used_rect = tile_map.get_used_rect()
-	SignalBus.main_ready.emit(player_spawn)
-	SignalBus.player_entered_shop_zone.connect(show_shop_text)
-	SignalBus.pass_shop_identity.connect(get_shop_id)
-
 
 func _process(_delta):
-	if ShopGlobal.finished_spawning_shops == true && translated == 0:
-		translate_shop_position()
-		translated = 1
+	#if ShopGlobal.finished_spawning_shops == true && translated == 0:
+		#translate_shop_position()
+		#print("translated shop func ran")
+		#translated = 1
 	if Input.is_action_just_pressed("Interact") && player_in_range_of_shop == true && shop_id != null && Global.shopping == false:
 		@warning_ignore("standalone_expression")
 		var instantiate_shop = shop_interior_scene.instantiate()
@@ -213,8 +216,11 @@ func water_depth(e: float) -> String:
 		return "Error in water depth func"
 
 func translate_shop_position() -> void:
-	if get_tree().get_first_node_in_group("Map"):
+	if translated == 0:
+		print("map in group", get_tree().get_first_node_in_group("Map"))
+		#if get_tree().get_first_node_in_group("Map"):
 		for i in TestSaveload.map.shops:
-			var shop_tile_pos = tile_map.local_to_map(i.position)
+			var shop_tile_pos = tile_map.local_to_map(i)
 			var tile_pos_normalized = Vector2(shop_tile_pos - used_rect.position) / Vector2(Global.mapw, Global.maph)
 			TestSaveload.map.translated_shop_pos.append(tile_pos_normalized)
+	translated = 1
