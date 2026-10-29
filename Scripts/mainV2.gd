@@ -66,13 +66,9 @@ func _ready() -> void:
 	map_array = TestSaveload.map.map_array
 	shop_button.hide()
 	translated = 0
-	await start_generation()
+	#await start_generation()
 	
-	used_rect = tile_map.get_used_rect()
-	SignalBus.main_ready.emit(player_spawn)
-	SignalBus.player_entered_shop_zone.connect(show_shop_text)
-	SignalBus.pass_shop_identity.connect(get_shop_id)
-	SignalBus.shops_spawned.connect(translate_shop_position)
+	
 
 func start_generation() -> void:
 	process_mode = Node.PROCESS_MODE_DISABLED
@@ -82,6 +78,11 @@ func start_generation() -> void:
 	coord_search()
 	get_spawn()
 	print("generation complete")
+	used_rect = tile_map.get_used_rect()
+	SignalBus.main_ready.emit(player_spawn)
+	SignalBus.player_entered_shop_zone.connect(show_shop_text)
+	SignalBus.pass_shop_identity.connect(get_shop_id)
+	SignalBus.shops_spawned.connect(translate_shop_position)
 	process_mode = Node.PROCESS_MODE_INHERIT
 
 
@@ -217,7 +218,6 @@ func water_depth(e: float) -> String:
 
 func translate_shop_position() -> void:
 	if translated == 0:
-		print("map in group", get_tree().get_first_node_in_group("Map"))
 		#if get_tree().get_first_node_in_group("Map"):
 		for i in TestSaveload.map.shops:
 			var shop_tile_pos = tile_map.local_to_map(i)
