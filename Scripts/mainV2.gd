@@ -76,7 +76,11 @@ func start_generation() -> void:
 	
 	await generate_biomes(Global.mapw, Global.maph)
 	coord_search()
-	get_spawn()
+	if TestSaveload.map.new_game == true:
+		get_spawn()
+	else:
+		player.position = TestSaveload.map.last_position
+	
 	print("generation complete")
 	used_rect = tile_map.get_used_rect()
 	SignalBus.main_ready.emit(player_spawn)
@@ -96,8 +100,10 @@ func _process(_delta):
 		var instantiate_shop = shop_interior_scene.instantiate()
 		shop_id.add_child(instantiate_shop)
 		Global.shopping = true
-	elif Input.is_action_just_pressed("Interact"):
-		pass
+	elif Input.is_action_just_pressed("Interact") && Global.shopping == true:
+		var shop_scene = shop_id.get_node("Shop_UI")
+		shop_scene.queue_free()
+		Global.shopping = false
 	if Input.is_action_just_pressed("Open Inventory") && Global.inventory_open == false:
 		#var instantiate_inventory = inventory_scene.instantiate()
 		add_child(Global.inventory_scene.instantiate())

@@ -15,6 +15,7 @@ script = ExtResource("1_242yn")
 
 [node name="Button" type="Button" parent="." unique_id=2125868382 groups=["Save Panels"]]
 custom_minimum_size = Vector2(340, 50)
+custom_maximum_size = Vector2(340, 50)
 layout_mode = 1
 offset_right = 340.0
 offset_bottom = 50.0

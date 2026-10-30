@@ -47,7 +47,7 @@ func _process(_delta: float) -> void:
 	var player_tile_pos = tile_map_layer.local_to_map(player.position)
 	var tile_pos_normalized = Vector2(player_tile_pos - used_rect.position) / Vector2(Global.mapw, Global.maph)
 	SignalBus.send_player_pos.emit(tile_pos_normalized)
-	
+	TestSaveload.map.last_position = player.position
 	# Finding pole node
 	if player.find_child("Pole", false, false) == null:
 		resinstantiate_pole()
@@ -58,8 +58,12 @@ func _physics_process(_delta: float) -> void:
 	move_and_slide()
 
 func set_player_position(spawn_loc):
-	player.position = spawn_loc
-	remove_pole_node()
+	if TestSaveload.map.new_game == true:
+		player.position = spawn_loc
+		remove_pole_node()
+	else:
+		player.position = TestSaveload.map.last_position
+		remove_pole_node()
 
 func resinstantiate_pole() -> void:
 	pole = Global.pole3.instantiate()
