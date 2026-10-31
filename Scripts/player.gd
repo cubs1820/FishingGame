@@ -39,8 +39,6 @@ var used_rect
 
 func _ready() -> void:
 	SignalBus.main_ready.connect(set_player_position)
-	#var _process_mode = player.PROCESS_MODE_ALWAYS
-	#bobber.process_mode = Node.PROCESS_MODE_DISABLED
 	used_rect = tile_map_layer.get_used_rect()
 
 func _process(_delta: float) -> void:
@@ -48,6 +46,7 @@ func _process(_delta: float) -> void:
 	var tile_pos_normalized = Vector2(player_tile_pos - used_rect.position) / Vector2(Global.mapw, Global.maph)
 	SignalBus.send_player_pos.emit(tile_pos_normalized)
 	TestSaveload.map.last_position = player.position
+	
 	# Finding pole node
 	if player.find_child("Pole", false, false) == null:
 		resinstantiate_pole()

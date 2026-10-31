@@ -91,10 +91,8 @@ func start_generation() -> void:
 
 
 func _process(_delta):
-	#if ShopGlobal.finished_spawning_shops == true && translated == 0:
-		#translate_shop_position()
-		#print("translated shop func ran")
-		#translated = 1
+	if translated == 1 && SignalBus.shops_spawned.is_connected(translate_shop_position):
+		SignalBus.shops_spawned.disconnect(translate_shop_position)
 	if Input.is_action_just_pressed("Interact") && player_in_range_of_shop == true && shop_id != null && Global.shopping == false:
 		@warning_ignore("standalone_expression")
 		var instantiate_shop = shop_interior_scene.instantiate()
@@ -223,10 +221,12 @@ func water_depth(e: float) -> String:
 		return "Error in water depth func"
 
 func translate_shop_position() -> void:
-	if translated == 0:
+	if translated == 0 && TestSaveload.map.translated_shop_pos.size() == 0:
 		#if get_tree().get_first_node_in_group("Map"):
 		for i in TestSaveload.map.shops:
 			var shop_tile_pos = tile_map.local_to_map(i)
 			var tile_pos_normalized = Vector2(shop_tile_pos - used_rect.position) / Vector2(Global.mapw, Global.maph)
 			TestSaveload.map.translated_shop_pos.append(tile_pos_normalized)
+	print("translated position of shops: ", TestSaveload.map.translated_shop_pos)
 	translated = 1
+	
