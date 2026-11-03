@@ -72,7 +72,7 @@ func _ready() -> void:
 
 func start_generation() -> void:
 	process_mode = Node.PROCESS_MODE_DISABLED
-	print("Scene started background initialization")
+	#print("Scene started background initialization")
 	
 	await generate_biomes(Global.mapw, Global.maph)
 	coord_search()
@@ -81,7 +81,7 @@ func start_generation() -> void:
 	else:
 		player.position = TestSaveload.map.last_position
 	
-	print("generation complete")
+	#print("generation complete")
 	used_rect = tile_map.get_used_rect()
 	SignalBus.main_ready.emit(player_spawn)
 	SignalBus.player_entered_shop_zone.connect(show_shop_text)
@@ -227,6 +227,6 @@ func translate_shop_position() -> void:
 			var shop_tile_pos = tile_map.local_to_map(i)
 			var tile_pos_normalized = Vector2(shop_tile_pos - used_rect.position) / Vector2(Global.mapw, Global.maph)
 			TestSaveload.map.translated_shop_pos.append(tile_pos_normalized)
-	print("translated position of shops: ", TestSaveload.map.translated_shop_pos)
+	#print("translated position of shops: ", TestSaveload.map.translated_shop_pos)
 	translated = 1
 	

@@ -5,7 +5,6 @@ extends CanvasLayer
 
 
 func _ready() -> void:
-	#animation_player.play("fade in")
 	pass
 
 

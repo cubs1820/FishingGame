@@ -53,6 +53,7 @@ func _on_quest_log_button_up() -> void:
 func _on_map_button_pressed() -> void:
 	if Global.map_open == true:
 		var map_popup = get_tree().get_first_node_in_group("Map")
+		
 		map_popup.queue_free()
 		Global.map_open = false
 	elif Global.map_open == false:

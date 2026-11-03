@@ -26,16 +26,31 @@ func _process(_delta: float) -> void:
 		
 		player_icon.position = player_xy * map_rect.size - player_icon.size / 2
 		add_shops_to_map()
+		
 		if Global.moving:
-			panel_container.modulate = Color(1,1,1,0.3)
-			$"Close Map".modulate = Color(1,1,1,0.3)
+			start_fade()
 		else:
-			panel_container.modulate = Color(1,1,1,1)
-			$"Close Map".modulate = Color(1,1,1,1)
+			end_fade()
 
-func _on_close_map_pressed() -> void:
-	self.queue_free()
-	Global.map_open = false
+#func _gui_input(event):
+	#if event is InputEventMouseButton:
+		#if event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
+			#_on_close_map_pressed()
+
+func start_fade() -> void:
+	var tween = get_tree().create_tween()
+	tween.tween_property(panel_container, "modulate", Color(1,1,1,.2), 0.2)
+
+func end_fade() -> void:
+	var tween = get_tree().create_tween()
+	tween.tween_property(panel_container, "modulate", Color(1,1,1,1), 0.2)
+
+#func _on_close_map_pressed() -> void:
+	#var tween = get_tree().create_tween()
+	#tween.tween_property(panel_container, "modulate", Color(1,1,1,0), 0.2)
+	#if tween.finished:
+		#self.queue_free()
+	#Global.map_open = false
 
 func add_shops_to_map() -> void:
 	#print("Shop array from testsave: ", TestSaveload.map.shops)
