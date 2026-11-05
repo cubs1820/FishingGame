@@ -13,6 +13,7 @@ class_name Main
 @export var maph : int = 1000
 @export var shop_button : Control
 var player_spawn : Vector2i
+@onready var hud_container: PanelContainer = $"HUD/HUD container"
 
 
 var map_overview : Sprite2D
@@ -66,9 +67,6 @@ func _ready() -> void:
 	map_array = TestSaveload.map.map_array
 	shop_button.hide()
 	translated = 0
-	#await start_generation()
-	
-	
 
 func start_generation() -> void:
 	process_mode = Node.PROCESS_MODE_DISABLED
@@ -89,10 +87,7 @@ func start_generation() -> void:
 	SignalBus.shops_spawned.connect(translate_shop_position)
 	process_mode = Node.PROCESS_MODE_INHERIT
 
-
-func _process(_delta):
-	if translated == 1 && SignalBus.shops_spawned.is_connected(translate_shop_position):
-		SignalBus.shops_spawned.disconnect(translate_shop_position)
+func _shortcut_input(event: InputEvent) -> void:
 	if Input.is_action_just_pressed("Interact") && player_in_range_of_shop == true && shop_id != null && Global.shopping == false:
 		@warning_ignore("standalone_expression")
 		var instantiate_shop = shop_interior_scene.instantiate()
@@ -102,12 +97,12 @@ func _process(_delta):
 		var shop_scene = shop_id.get_node("Shop_UI")
 		shop_scene.queue_free()
 		Global.shopping = false
+	
 	if Input.is_action_just_pressed("Open Inventory") && Global.inventory_open == false:
-		#var instantiate_inventory = inventory_scene.instantiate()
 		add_child(Global.inventory_scene.instantiate())
 		Global.inventory_open = true
+	
 	if Input.is_action_just_pressed("Open Menu") && Global.menu_open == false:
-		$"In Game Menu".show()
 		var animation_player = $"In Game Menu".get_child(-1)
 		animation_player.play("fade in")
 		Global.menu_open = true
@@ -115,6 +110,14 @@ func _process(_delta):
 		var animation_player = $"In Game Menu".get_child(-1)
 		animation_player.play("fade out")
 		Global.menu_open = false
+	
+	if Input.is_action_just_pressed("Open Map") && Global.map_open == false:
+		SignalBus.m_key_pressed.emit()
+
+func _process(_delta):
+	if translated == 1 && SignalBus.shops_spawned.is_connected(translate_shop_position):
+		SignalBus.shops_spawned.disconnect(translate_shop_position)
+	
 
 func generate_biomes(w, h):
 	var tiles_placed : int = 0

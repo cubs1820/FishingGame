@@ -8,17 +8,11 @@ var arr : Array = []
 
 
 func _ready() -> void:
-	
+	SignalBus.m_key_pressed.connect(_on_map_button_pressed)
 	arr = [map_button, inventory, quest_log]
 
 func _process(_delta: float) -> void:
 	is_hovered()
-	##for i in arr.size():
-		##var child
-	#if map_button.is_hovered():
-		#map_button.get_child(0).scale = Vector2(1.2, 1.2)
-	#else:
-		#map_button.get_child(0).scale = Vector2(1, 1)
 
 func is_hovered() -> void:
 	for i in arr.size():
@@ -53,7 +47,6 @@ func _on_quest_log_button_up() -> void:
 func _on_map_button_pressed() -> void:
 	if Global.map_open == true:
 		var map_popup = get_tree().get_first_node_in_group("Map")
-		
 		map_popup.queue_free()
 		Global.map_open = false
 	elif Global.map_open == false:
