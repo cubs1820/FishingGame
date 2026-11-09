@@ -5,7 +5,7 @@ class_name CastState
 
 var is_casting : bool = false
 var cast_pow : float
-@onready var cast_bar: TextureProgressBar = $"../../../Camera2D/CastBar"
+@onready var cast_bar: TextureProgressBar = $"../../../HUD/CastBar"
 var mouse_pos : Vector2
 @onready var player: CharacterBody2D = $"../.."
 

@@ -47,3 +47,5 @@ signal pass_shop_identity(value)
 signal shops_spawned()
 
 signal m_key_pressed()
+
+signal inv_key_pressed()

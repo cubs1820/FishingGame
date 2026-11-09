@@ -8,7 +8,7 @@ class_name Main
 @onready var rod_tip: Node2D = $"Player/Pole/PoleSprite/Rod Tip"
 @onready var state_machine: StateMachine = $Player/StateMachine
 @onready var player_spawn_area: CollisionShape2D = $"Player Spawn Area/CollisionShape2D"
-@onready var cast_bar: TextureProgressBar = $Camera2D/CastBar
+@onready var cast_bar: TextureProgressBar = $HUD/CastBar
 @export var mapw : int = 1000
 @export var maph : int = 1000
 @export var shop_button : Control
@@ -41,6 +41,15 @@ var shop_id
 var player_in_range_of_shop : bool = true
 var inventory_scene = preload("res://Scenes/UI/inventory.tscn")
 var zoomed_in : bool = true
+ 
+@onready var sand_layer: TileMapLayer = $SandLayer
+@onready var grass_layer: TileMapLayer = $GrassLayer
+
+const T_WATER = 0
+const T_SAND = 1
+const T_GRASS = 2
+const Wang_source_id = 2
+var terrain = PackedByteArray()
 
 #New map vars
 @export var center_mix := 0.7
@@ -87,7 +96,7 @@ func start_generation() -> void:
 	SignalBus.shops_spawned.connect(translate_shop_position)
 	process_mode = Node.PROCESS_MODE_INHERIT
 
-func _shortcut_input(event: InputEvent) -> void:
+func _shortcut_input(_event: InputEvent) -> void:
 	if Input.is_action_just_pressed("Interact") && player_in_range_of_shop == true && shop_id != null && Global.shopping == false:
 		@warning_ignore("standalone_expression")
 		var instantiate_shop = shop_interior_scene.instantiate()
@@ -101,6 +110,10 @@ func _shortcut_input(event: InputEvent) -> void:
 	if Input.is_action_just_pressed("Open Inventory") && Global.inventory_open == false:
 		add_child(Global.inventory_scene.instantiate())
 		Global.inventory_open = true
+		if Global.map_open == true:
+			SignalBus.m_key_pressed.emit()
+	elif Input.is_action_just_pressed("Open Inventory") && Global.inventory_open == true:
+		SignalBus.inv_key_pressed.emit()
 	
 	if Input.is_action_just_pressed("Open Menu") && Global.menu_open == false:
 		var animation_player = $"In Game Menu".get_child(-1)
@@ -111,47 +124,53 @@ func _shortcut_input(event: InputEvent) -> void:
 		animation_player.play("fade out")
 		Global.menu_open = false
 	
-	if Input.is_action_just_pressed("Open Map") && Global.map_open == false:
+	if Input.is_action_just_pressed("Open Map"): # && Global.map_open == false:
 		SignalBus.m_key_pressed.emit()
+		
+		if Global.inventory_open == true:
+			SignalBus.inv_key_pressed.emit()
 
 func _process(_delta):
 	if translated == 1 && SignalBus.shops_spawned.is_connected(translate_shop_position):
 		SignalBus.shops_spawned.disconnect(translate_shop_position)
-	
 
 func generate_biomes(w, h):
+	terrain.resize(w * h)
 	var tiles_placed : int = 0
 	for x in w:
 		for y in h:
 			var pos = Vector2(x, y)
 			var alt = map_array[0][x][y]
 			if is_sand(alt) == true:
-				tile_map.set_cell(pos, 1, Vector2(0,0), 0)
+				#tile_map.set_cell(pos, 0, Vector2(0,2), 0)
+				terrain[y * w + x] = T_SAND
 				tiles_placed += 1
 				sand.append(Vector2(x, y))
 			elif is_land(alt) == true:
-				tile_map.set_cell(pos, 3, Vector2(0,0), 0)
+				#tile_map.set_cell(pos, 3, Vector2(0,0), 0)
+				terrain[y * w + x] = T_GRASS
 				tiles_placed += 1
 				land.append(Vector2(x, y))
 			else:
 				match water_depth(alt):
 					"Deep":
-						tile_map.set_cell(pos, 4, Vector2(0, 0), 0)
+						tile_map.set_cell(pos, 0, Vector2(0, 0), 0)
 						tiles_placed += 1
 						d_water.append(Vector2(x, y))
 						all_water.append(Vector2(x, y))
 					"Medium":
-						tile_map.set_cell(pos, 4, Vector2(0, 1), 0)
+						tile_map.set_cell(pos, 0, Vector2(0, 1), 0)
 						tiles_placed += 1
 						m_water.append(Vector2(x, y))
 						all_water.append(Vector2(x, y))
 					"Shallow":
-						tile_map.set_cell(pos, 4, Vector2(0, 2), 0)
+						tile_map.set_cell(pos, 0, Vector2(0, 2), 0)
 						tiles_placed += 1
 						s_water.append(Vector2(x, y))
 						all_water.append(Vector2(x, y))
 			if tiles_placed % 25000 == 0:
 				await get_tree().process_frame
+	await build_wang_layers(w, h) 
 	SignalBus.sand_tiles.emit(sand)
 
 func get_spawn() -> void:
@@ -232,4 +251,37 @@ func translate_shop_position() -> void:
 			TestSaveload.map.translated_shop_pos.append(tile_pos_normalized)
 	#print("translated position of shops: ", TestSaveload.map.translated_shop_pos)
 	translated = 1
+
+func terrain_at(x: int, y: int, w: int, h: int) -> int:
+	if x < 0 or y < 0 or x >= w or y >= h:
+		return T_WATER
+	return terrain[y * w + x]
+
+# Bit 0 = top-left, 1 = top-right, 2 = bottom-left, 3 = bottom-right
+func wang_index(tl: int, tr: int, bl: int, br: int, min_t: int) -> int:
+	return int(tl >= min_t) | (int(tr >= min_t) << 1) | (int(bl >= min_t) << 2) | (int(br >= min_t) << 3)
+
+func build_wang_layers(w: int, h: int) -> void:
+	var half_offset := Vector2.ONE * Global.tilesize * -0.5
+	sand_layer.position = half_offset
+	grass_layer.position = half_offset
 	
+	var placed := 0
+	for x in range(w + 1):
+		for y in range(h + 1):
+			var tl := terrain_at(x - 1, y - 1, w, h)
+			var tr := terrain_at(x, y - 1, w, h)
+			var bl := terrain_at(x - 1, y, w, h)
+			var br := terrain_at(x, y, w, h)
+			
+			var sand_idx := wang_index(tl, tr, bl, br, T_SAND)    # sand or grass counts as "sand layer filled"
+			var grass_idx := wang_index(tl, tr, bl, br, T_GRASS)
+			
+			if sand_idx != 0:
+				sand_layer.set_cell(Vector2i(x, y), Wang_source_id, Vector2i(sand_idx & 3, sand_idx >> 2))
+			if grass_idx != 0:
+				grass_layer.set_cell(Vector2i(x, y), Wang_source_id, Vector2i(grass_idx & 3, grass_idx >> 2))
+				
+			placed += 1
+			if placed % 25000 == 0:
+				await get_tree().process_frame
