@@ -15,12 +15,22 @@
 [ext_resource type="Script" uid="uid://dxuvei1lb60xt" path="res://Scripts/UI/Map Gen Menu/gradient_extent_slider.gd" id="13_qc3j5"]
 [ext_resource type="Script" uid="uid://demhwp4rylima" path="res://Scripts/UI/Map Gen Menu/center.gd" id="14_2quqm"]
 [ext_resource type="Script" uid="uid://bfyoen2u0of70" path="res://Scripts/UI/Map Gen Menu/land_border_variation.gd" id="15_45f6k"]
-[ext_resource type="Texture2D" uid="uid://5jken66nj46s" path="res://Assets/Sprites/Buttons/ExitButton.png" id="16_2quqm"]
+[ext_resource type="Texture2D" uid="uid://dqfle8obk5vhh" path="res://Assets/Sprites/Buttons/Back_Arrow.png" id="16_45f6k"]
 [ext_resource type="Script" uid="uid://bbgvwy58h80jo" path="res://Scripts/UI/Map Gen Menu/MapGenExitButton.gd" id="17_45f6k"]
+[ext_resource type="Texture2D" uid="uid://dnijvefl805xs" path="res://Assets/Sprites/Buttons/Back_Arrow_Pressed.png" id="17_wy47b"]
+[ext_resource type="Texture2D" uid="uid://bsud555so5j5d" path="res://Assets/Sprites/Buttons/Back_Arrow_Hovered.png" id="18_0jpsa"]
 [ext_resource type="Texture2D" uid="uid://bbyw4egmr5yl3" path="res://Assets/UI/mapSavedPopup.png" id="18_45f6k"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8hmf1"]
 bg_color = Color(0.12941177, 0.30980393, 0.17254902, 1)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_g1det"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_e1fkg"]
+bg_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2e846"]
+bg_color = Color(0.23921569, 0.23921569, 0.23921569, 1)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_qqwv5"]
 texture = ExtResource("1_82ktc")
@@ -31,31 +41,18 @@ texture = ExtResource("2_qqwv5")
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_q3b1s"]
 texture = ExtResource("3_bkmpw")
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_cm1rl"]
-texture = ExtResource("2_qqwv5")
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ig8uw"]
-texture = ExtResource("3_bkmpw")
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_w7jna"]
-content_margin_left = 7.0
-content_margin_right = 7.0
-texture = ExtResource("1_82ktc")
-
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_g1det"]
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_e1fkg"]
-bg_color = Color(0, 0, 0, 1)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2e846"]
-bg_color = Color(0.23921569, 0.23921569, 0.23921569, 1)
-
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_242yn"]
 texture = ExtResource("1_82ktc")
 modulate_color = Color(1, 1, 1, 0.73333335)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_wf6du"]
-texture = ExtResource("16_2quqm")
+texture = ExtResource("16_45f6k")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_wqcou"]
+texture = ExtResource("17_wy47b")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_e1tjp"]
+texture = ExtResource("18_0jpsa")
 
 [sub_resource type="Animation" id="Animation_4bj7j"]
 length = 0.001
@@ -158,23 +155,21 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_8hmf1")
 [node name="Noise container" type="HBoxContainer" parent="." unique_id=1935708325]
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.066
-anchor_top = 0.128
-anchor_right = 0.91700006
-anchor_bottom = 0.18300001
-offset_left = -44.479996
-offset_top = -37.160004
-offset_right = -48.76001
-offset_bottom = -36.76001
+anchor_left = 0.508
+anchor_top = 0.104
+anchor_right = 0.508
+anchor_bottom = 0.104
+offset_left = -571.24
+offset_top = -19.880005
+offset_right = 571.76
+offset_bottom = 20.119995
 theme_override_constants/separation = 30
+alignment = 1
 script = ExtResource("1_ig8uw")
 
 [node name="Perlin" type="Button" parent="Noise container" unique_id=1718760195]
 custom_minimum_size = Vector2(150, 0)
 layout_mode = 2
-theme_override_styles/normal = SubResource("StyleBoxTexture_qqwv5")
-theme_override_styles/pressed = SubResource("StyleBoxTexture_bkmpw")
-theme_override_styles/hover = SubResource("StyleBoxTexture_q3b1s")
 toggle_mode = true
 button_pressed = true
 text = "Perlin"
@@ -182,59 +177,45 @@ text = "Perlin"
 [node name="Simplex" type="Button" parent="Noise container" unique_id=597851430]
 custom_minimum_size = Vector2(150, 0)
 layout_mode = 2
-theme_override_styles/normal = SubResource("StyleBoxTexture_qqwv5")
-theme_override_styles/pressed = SubResource("StyleBoxTexture_cm1rl")
-theme_override_styles/hover = SubResource("StyleBoxTexture_ig8uw")
 toggle_mode = true
 text = "Simplex"
 
 [node name="Simplex Smooth" type="Button" parent="Noise container" unique_id=136743298]
 custom_minimum_size = Vector2(150, 0)
 layout_mode = 2
-theme_override_styles/normal = SubResource("StyleBoxTexture_qqwv5")
-theme_override_styles/pressed = SubResource("StyleBoxTexture_cm1rl")
-theme_override_styles/hover = SubResource("StyleBoxTexture_ig8uw")
 toggle_mode = true
 text = "Simplex Smooth"
 
 [node name="Cellular" type="Button" parent="Noise container" unique_id=1946433542]
 custom_minimum_size = Vector2(150, 0)
 layout_mode = 2
-theme_override_styles/normal = SubResource("StyleBoxTexture_qqwv5")
-theme_override_styles/pressed = SubResource("StyleBoxTexture_cm1rl")
-theme_override_styles/hover = SubResource("StyleBoxTexture_ig8uw")
 toggle_mode = true
 text = "Cellular"
 
 [node name="Value" type="Button" parent="Noise container" unique_id=520162991]
 custom_minimum_size = Vector2(150, 0)
 layout_mode = 2
-theme_override_styles/normal = SubResource("StyleBoxTexture_qqwv5")
-theme_override_styles/pressed = SubResource("StyleBoxTexture_cm1rl")
-theme_override_styles/hover = SubResource("StyleBoxTexture_ig8uw")
 toggle_mode = true
 text = "Value"
 
 [node name="Value Cubic" type="Button" parent="Noise container" unique_id=841548966]
 custom_minimum_size = Vector2(150, 0)
 layout_mode = 2
-theme_override_styles/normal = SubResource("StyleBoxTexture_qqwv5")
-theme_override_styles/pressed = SubResource("StyleBoxTexture_cm1rl")
-theme_override_styles/hover = SubResource("StyleBoxTexture_ig8uw")
 toggle_mode = true
 text = "Value Cubic"
 
 [node name="Noise Type Label" type="Label" parent="." unique_id=988087041]
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.045
-anchor_top = 0.071
-anchor_right = 0.16100001
-anchor_bottom = 0.126
-offset_left = -14.600002
-offset_top = -37.120003
-offset_right = -15.253937
-offset_bottom = -36.72
+anchor_left = 0.5
+anchor_top = 0.047000002
+anchor_right = 0.5
+anchor_bottom = 0.047000002
+offset_left = -70.0
+offset_top = -19.84
+offset_right = 77.82605
+offset_bottom = 20.16
+theme_override_font_sizes/font_size = 25
 text = "Noise Type"
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -242,50 +223,39 @@ vertical_alignment = 1
 [node name="Fractal Container" type="HBoxContainer" parent="." unique_id=345659583]
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.066
-anchor_top = 0.128
-anchor_right = 0.91700006
-anchor_bottom = 0.18300001
-offset_left = -44.479996
-offset_top = 61.839996
-offset_right = -48.76001
-offset_bottom = 62.23999
+anchor_left = 0.509
+anchor_top = 0.24200001
+anchor_right = 0.509
+anchor_bottom = 0.24200001
+offset_left = -542.52
+offset_top = -20.240005
+offset_right = 542.48
+offset_bottom = 19.759995
 theme_override_constants/separation = 30
+alignment = 1
 script = ExtResource("5_w7jna")
 
 [node name="None" type="Button" parent="Fractal Container" unique_id=80231267]
 custom_minimum_size = Vector2(150, 0)
 layout_mode = 2
-theme_override_styles/normal = SubResource("StyleBoxTexture_qqwv5")
-theme_override_styles/pressed = SubResource("StyleBoxTexture_bkmpw")
-theme_override_styles/hover = SubResource("StyleBoxTexture_q3b1s")
 toggle_mode = true
 text = "None"
 
 [node name="FBM" type="Button" parent="Fractal Container" unique_id=1149408708]
 custom_minimum_size = Vector2(150, 0)
 layout_mode = 2
-theme_override_styles/normal = SubResource("StyleBoxTexture_qqwv5")
-theme_override_styles/pressed = SubResource("StyleBoxTexture_cm1rl")
-theme_override_styles/hover = SubResource("StyleBoxTexture_ig8uw")
 toggle_mode = true
 text = "FBM"
 
 [node name="Ridged" type="Button" parent="Fractal Container" unique_id=1498452556]
 custom_minimum_size = Vector2(150, 0)
 layout_mode = 2
-theme_override_styles/normal = SubResource("StyleBoxTexture_qqwv5")
-theme_override_styles/pressed = SubResource("StyleBoxTexture_cm1rl")
-theme_override_styles/hover = SubResource("StyleBoxTexture_ig8uw")
 toggle_mode = true
 text = "Ridged"
 
 [node name="Ping-Pong" type="Button" parent="Fractal Container" unique_id=615480835]
 custom_minimum_size = Vector2(150, 0)
 layout_mode = 2
-theme_override_styles/normal = SubResource("StyleBoxTexture_qqwv5")
-theme_override_styles/pressed = SubResource("StyleBoxTexture_cm1rl")
-theme_override_styles/hover = SubResource("StyleBoxTexture_ig8uw")
 toggle_mode = true
 button_pressed = true
 text = "Ping-Pong"
@@ -293,14 +263,15 @@ text = "Ping-Pong"
 [node name="Fractal Label" type="Label" parent="." unique_id=155852984]
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.045
-anchor_top = 0.071
-anchor_right = 0.16100001
-anchor_bottom = 0.126
-offset_left = -14.600002
-offset_top = 61.879997
-offset_right = -15.253937
-offset_bottom = 62.28
+anchor_left = 0.5
+anchor_top = 0.185
+anchor_right = 0.5
+anchor_bottom = 0.185
+offset_left = -74.0
+offset_top = -20.199997
+offset_right = 73.82605
+offset_bottom = 19.800003
+theme_override_font_sizes/font_size = 25
 text = "Fractal Type"
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -308,32 +279,29 @@ vertical_alignment = 1
 [node name="Archipelago function" type="HBoxContainer" parent="." unique_id=909097269]
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.066
-anchor_top = 0.128
-anchor_right = 0.91700006
-anchor_bottom = 0.18300001
-offset_left = -44.479996
-offset_top = 163.84
-offset_right = -48.76001
-offset_bottom = 164.23999
+anchor_left = 0.508
+anchor_top = 0.38300002
+anchor_right = 0.508
+anchor_bottom = 0.38300002
+offset_left = -542.24
+offset_top = -19.76001
+offset_right = 542.76
+offset_bottom = 20.23999
 theme_override_constants/separation = 30
+alignment = 1
 script = ExtResource("6_nie2e")
 
 [node name="Square Bump" type="Button" parent="Archipelago function" unique_id=1671253000]
 custom_minimum_size = Vector2(150, 0)
 layout_mode = 2
-theme_override_styles/normal = SubResource("StyleBoxTexture_qqwv5")
-theme_override_styles/pressed = SubResource("StyleBoxTexture_bkmpw")
-theme_override_styles/hover = SubResource("StyleBoxTexture_q3b1s")
+theme_override_font_sizes/font_size = 24
 toggle_mode = true
 text = "Square Bump"
 
 [node name="Euclidian Squared" type="Button" parent="Archipelago function" unique_id=46151477]
 custom_minimum_size = Vector2(150, 0)
 layout_mode = 2
-theme_override_styles/normal = SubResource("StyleBoxTexture_qqwv5")
-theme_override_styles/pressed = SubResource("StyleBoxTexture_cm1rl")
-theme_override_styles/hover = SubResource("StyleBoxTexture_ig8uw")
+theme_override_font_sizes/font_size = 24
 toggle_mode = true
 button_pressed = true
 text = "Euclidian Squared"
@@ -341,41 +309,36 @@ text = "Euclidian Squared"
 [node name="Super Ellipse Falloff" type="Button" parent="Archipelago function" unique_id=104478814]
 custom_minimum_size = Vector2(150, 0)
 layout_mode = 2
-theme_override_styles/normal = SubResource("StyleBoxTexture_w7jna")
-theme_override_styles/pressed = SubResource("StyleBoxTexture_cm1rl")
-theme_override_styles/hover = SubResource("StyleBoxTexture_ig8uw")
+theme_override_font_sizes/font_size = 24
 toggle_mode = true
 text = "Super Ellipse Falloff"
 
 [node name="Hyperbolic Falloff" type="Button" parent="Archipelago function" unique_id=897412799]
 custom_minimum_size = Vector2(150, 0)
 layout_mode = 2
-theme_override_styles/normal = SubResource("StyleBoxTexture_qqwv5")
-theme_override_styles/pressed = SubResource("StyleBoxTexture_cm1rl")
-theme_override_styles/hover = SubResource("StyleBoxTexture_ig8uw")
+theme_override_font_sizes/font_size = 24
 toggle_mode = true
 text = "Hyperbolic Falloff"
 
 [node name="Circle Mask" type="Button" parent="Archipelago function" unique_id=542259540]
 custom_minimum_size = Vector2(150, 0)
 layout_mode = 2
-theme_override_styles/normal = SubResource("StyleBoxTexture_qqwv5")
-theme_override_styles/pressed = SubResource("StyleBoxTexture_cm1rl")
-theme_override_styles/hover = SubResource("StyleBoxTexture_ig8uw")
+theme_override_font_sizes/font_size = 24
 toggle_mode = true
 text = "Circle Mask"
 
 [node name="Archipelago Function" type="Label" parent="." unique_id=18318553]
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.045
-anchor_top = 0.071
-anchor_right = 0.16100001
-anchor_bottom = 0.126
-offset_left = -14.600002
-offset_top = 163.88
-offset_right = 42.919983
-offset_bottom = 164.28
+anchor_left = 0.5
+anchor_top = 0.326
+anchor_right = 0.5
+anchor_bottom = 0.326
+offset_left = -101.0
+offset_top = -19.720001
+offset_right = 105.0
+offset_bottom = 20.279999
+theme_override_font_sizes/font_size = 25
 text = "Archipelago Function"
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -707,6 +670,8 @@ offset_right = 1233.0
 offset_bottom = 27.0
 scale = Vector2(4.960533, 4.960533)
 theme_override_styles/normal = SubResource("StyleBoxTexture_wf6du")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_wqcou")
+theme_override_styles/hover = SubResource("StyleBoxTexture_e1tjp")
 script = ExtResource("17_45f6k")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=363519322]

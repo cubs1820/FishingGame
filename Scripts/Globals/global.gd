@@ -6,7 +6,7 @@ var mapw : int = 1000
 
 var maph : int = 1000
 
-var GRAVITY : float = 0.95
+var GRAVITY : float = 0.99
 
 var casting_grav : float = 0.95
 

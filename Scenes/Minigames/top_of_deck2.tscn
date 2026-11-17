@@ -1,0 +1,207 @@
+[gd_scene format=3 uid="uid://4pscd7v8kov3"]
+
+[ext_resource type="Script" uid="uid://pjq3j0duu538" path="res://Scripts/Minigames/top_of_deck_2.gd" id="1_swjl8"]
+[ext_resource type="FontFile" uid="uid://d21fw8hserh5h" path="res://Assets/Font/GamePocket-Regular.ttf" id="2_k6kot"]
+[ext_resource type="PackedScene" uid="uid://dufux311qowwa" path="res://Scenes/Minigames/PlayingCards/PlayingCardBackTemplate.tscn" id="2_swjl8"]
+[ext_resource type="Texture2D" uid="uid://b67t46ucxq6cq" path="res://Assets/Sprites/Cards/FinSmackAnim.png" id="4_wx65v"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_u04rm"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_43msf"]
+bg_color = Color(0.19, 0.10931334, 0.017099995, 1)
+corner_radius_top_left = 25
+corner_radius_top_right = 25
+corner_radius_bottom_right = 25
+corner_radius_bottom_left = 25
+corner_detail = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_h4vtx"]
+bg_color = Color(0.033599995, 0.24, 0.037039988, 1)
+corner_radius_top_left = 25
+corner_radius_top_right = 25
+corner_radius_bottom_right = 25
+corner_radius_bottom_left = 25
+corner_detail = 10
+
+[sub_resource type="LabelSettings" id="LabelSettings_43msf"]
+font = ExtResource("2_k6kot")
+font_size = 45
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j3n5w"]
+atlas = ExtResource("4_wx65v")
+region = Rect2(0, 0, 391, 243)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_64kdl"]
+atlas = ExtResource("4_wx65v")
+region = Rect2(391, 0, 391, 243)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d4i0x"]
+atlas = ExtResource("4_wx65v")
+region = Rect2(782, 0, 391, 243)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kpd72"]
+atlas = ExtResource("4_wx65v")
+region = Rect2(1173, 0, 391, 243)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ypb2g"]
+atlas = ExtResource("4_wx65v")
+region = Rect2(1564, 0, 391, 243)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_43msf"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j3n5w")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_64kdl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d4i0x")
+}, {
+"duration": 2.0,
+"texture": SubResource("AtlasTexture_kpd72")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ypb2g")
+}],
+"loop": 0,
+"name": &"smack",
+"speed": 20.0
+}]
+
+[node name="Control" type="Control" unique_id=2083447110]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_swjl8")
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=86030913]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 60.0
+offset_top = 32.0
+offset_right = -47.0
+offset_bottom = -34.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_u04rm")
+
+[node name="Panel" type="Panel" parent="PanelContainer" unique_id=2025260477]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_43msf")
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer" unique_id=609738980]
+layout_mode = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 40
+
+[node name="Panel" type="Panel" parent="PanelContainer/MarginContainer" unique_id=2020352978]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_h4vtx")
+
+[node name="Control" type="Control" parent="PanelContainer/MarginContainer" unique_id=362257743]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="PanelContainer/MarginContainer/Control" unique_id=546568488]
+layout_mode = 0
+offset_left = 510.0
+offset_top = 264.0
+offset_right = 607.0
+offset_bottom = 305.0
+text = "0 - 0"
+label_settings = SubResource("LabelSettings_43msf")
+vertical_alignment = 1
+
+[node name="Card slots" type="Control" parent="PanelContainer/MarginContainer" unique_id=702612842]
+layout_mode = 2
+
+[node name="Fish Card slot" type="PanelContainer" parent="PanelContainer/MarginContainer/Card slots" unique_id=2099233368]
+custom_maximum_size = Vector2(150, 200)
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -75.0
+offset_top = 27.0
+offset_right = 75.0
+offset_bottom = 227.0
+grow_horizontal = 2
+
+[node name="Fish draw pile" type="PanelContainer" parent="PanelContainer/MarginContainer/Card slots" unique_id=433516337]
+visible = false
+custom_maximum_size = Vector2(150, 200)
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 365.5
+offset_top = 27.0
+offset_right = 515.5
+offset_bottom = 227.0
+grow_horizontal = 2
+
+[node name="PlayingCard" parent="PanelContainer/MarginContainer/Card slots/Fish draw pile" unique_id=543443127 instance=ExtResource("2_swjl8")]
+layout_mode = 2
+
+[node name="Player card slot" type="PanelContainer" parent="PanelContainer/MarginContainer/Card slots" unique_id=1620436689]
+custom_maximum_size = Vector2(150, 200)
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -75.0
+offset_top = 342.0
+offset_right = 75.0
+offset_bottom = 542.0
+grow_horizontal = 2
+
+[node name="Player draw pile" type="PanelContainer" parent="PanelContainer/MarginContainer/Card slots" unique_id=1713399085]
+custom_maximum_size = Vector2(150, 200)
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -487.5
+offset_top = 342.0
+offset_right = -337.5
+offset_bottom = 542.0
+grow_horizontal = 2
+
+[node name="PlayingCard" parent="PanelContainer/MarginContainer/Card slots/Player draw pile" unique_id=431884669 instance=ExtResource("2_swjl8")]
+layout_mode = 2
+
+[node name="Draw card button" type="Control" parent="PanelContainer/MarginContainer" unique_id=561813544]
+layout_mode = 2
+
+[node name="Draw Card" type="Button" parent="PanelContainer/MarginContainer/Draw card button" unique_id=594146892]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.735
+anchor_top = 0.508
+anchor_right = 0.735
+anchor_bottom = 0.508
+offset_left = -91.35504
+offset_top = -25.59201
+offset_right = 91.64496
+offset_bottom = 25.40799
+text = "Draw Card"
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1698837878]
+visible = false
+position = Vector2(632, 151.75)
+scale = Vector2(1, 1.2654321)
+sprite_frames = SubResource("SpriteFrames_43msf")
+animation = &"smack"
+frame = 4
+frame_progress = 1.0
+
+[connection signal="pressed" from="PanelContainer/MarginContainer/Draw card button/Draw Card" to="." method="_on_draw_card_pressed"]
+[connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]

@@ -213,21 +213,30 @@ vertical_alignment = 1
 
 [node name="Menu" type="Button" parent="Quit Window" unique_id=1166226984]
 layout_mode = 0
-offset_left = 503.0
+offset_left = 427.0
 offset_top = 341.0
-offset_right = 625.14404
+offset_right = 549.14404
 offset_bottom = 385.0
 theme_override_font_sizes/font_size = 24
 text = "Menu"
 
 [node name="Desktop" type="Button" parent="Quit Window" unique_id=466262654]
 layout_mode = 0
-offset_left = 646.0
+offset_left = 559.0
 offset_top = 340.0
-offset_right = 768.14404
+offset_right = 681.14404
 offset_bottom = 384.0
 theme_override_font_sizes/font_size = 24
 text = "Desktop"
+
+[node name="Return" type="Button" parent="Quit Window" unique_id=1200870560]
+layout_mode = 0
+offset_left = 691.0
+offset_top = 340.0
+offset_right = 813.14404
+offset_bottom = 384.0
+theme_override_font_sizes/font_size = 24
+text = "Return"
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1561959186]
 libraries/ = SubResource("AnimationLibrary_ecdlr")
@@ -236,4 +245,5 @@ libraries/ = SubResource("AnimationLibrary_ecdlr")
 [connection signal="pressed" from="PanelContainer/VBoxContainer/Quit" to="." method="_on_quit_pressed"]
 [connection signal="pressed" from="Quit Window/Menu" to="." method="_on_menu_pressed"]
 [connection signal="pressed" from="Quit Window/Desktop" to="." method="_on_desktop_pressed"]
+[connection signal="pressed" from="Quit Window/Return" to="." method="_on_return_pressed"]
 [connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]

@@ -39,12 +39,10 @@ begin_cap_mode = 2
 end_cap_mode = 2
 
 [node name="PinJoint2D" type="PinJoint2D" parent="FishLine" unique_id=363902333]
-visible = false
 node_a = NodePath("../..")
 node_b = NodePath("../PhysicsRope1")
 
 [node name="PhysicsRope" type="RigidBody2D" parent="FishLine" unique_id=1976529438 groups=["PhysicsRope"]]
-visible = false
 collision_layer = 0
 collision_mask = 0
 
@@ -53,13 +51,11 @@ position = Vector2(0, 2)
 shape = SubResource("CapsuleShape2D_v2nl5")
 
 [node name="PinJoint2D2" type="PinJoint2D" parent="FishLine" unique_id=80269157]
-visible = false
 position = Vector2(0, 4)
 node_a = NodePath("../PhysicsRope")
 node_b = NodePath("../PhysicsRope1")
 
 [node name="PhysicsRope1" type="RigidBody2D" parent="FishLine" unique_id=640364207 groups=["PhysicsRope"]]
-visible = false
 position = Vector2(0, 4)
 collision_layer = 0
 collision_mask = 0
@@ -69,13 +65,11 @@ position = Vector2(0, 2)
 shape = SubResource("CapsuleShape2D_v2nl5")
 
 [node name="PinJoint2D3" type="PinJoint2D" parent="FishLine" unique_id=1591079955]
-visible = false
 position = Vector2(0, 8)
 node_a = NodePath("../PhysicsRope1")
 node_b = NodePath("../PhysicsRope2")
 
 [node name="PhysicsRope2" type="RigidBody2D" parent="FishLine" unique_id=1320733390 groups=["PhysicsRope"]]
-visible = false
 position = Vector2(0, 8)
 collision_layer = 0
 collision_mask = 0
@@ -85,13 +79,11 @@ position = Vector2(0, 2)
 shape = SubResource("CapsuleShape2D_v2nl5")
 
 [node name="PinJoint2D4" type="PinJoint2D" parent="FishLine" unique_id=270367660]
-visible = false
 position = Vector2(0, 12)
 node_a = NodePath("../PhysicsRope2")
 node_b = NodePath("../PhysicsRope3")
 
 [node name="PhysicsRope3" type="RigidBody2D" parent="FishLine" unique_id=1589061857 groups=["PhysicsRope"]]
-visible = false
 position = Vector2(0, 12)
 collision_layer = 0
 collision_mask = 0
@@ -101,8 +93,7 @@ position = Vector2(0, 2)
 shape = SubResource("CapsuleShape2D_v2nl5")
 
 [node name="PinJoint2D5" type="PinJoint2D" parent="FishLine" unique_id=1780432900]
-visible = false
-position = Vector2(0, 12)
+position = Vector2(0, 16)
 node_a = NodePath("../PhysicsRope3")
 node_b = NodePath("../Bobber")
 

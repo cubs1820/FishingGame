@@ -5,7 +5,7 @@ class_name MapResource
 @export var map_path : String = TestSaveload.MAP_PATH + TestSaveload.new_map_path
 @export var map_array : Array = []
 @export var map_texture : Texture2D
-#@export var game_data : Data
+
 @export var new_game : bool = true
 @export var num_fish_caught : int = 0
 @export var largest_fish : float

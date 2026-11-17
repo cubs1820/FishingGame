@@ -11,13 +11,12 @@ var mouse_pos : Vector2
 
 var pole
 var pole_sprite
+var fish_line
 var rope_array : Array[Node] = []
 var bobber
 
-
 func _ready() -> void:
 	mouse_pos = get_viewport().get_mouse_position()
-
 
 func enter() -> void:
 	is_casting = true
@@ -25,21 +24,17 @@ func enter() -> void:
 	var cast_dir := player.global_position.direction_to(mouse_pos)
 	SignalBus.pole_dir.emit(cast_dir)
 	
-	rope_array = get_tree().get_nodes_in_group("PhysicsRope")
-	for i in rope_array.size():
-		rope_array[i].queue_free()
-	
 	bobber = get_tree().get_first_node_in_group("Bobber")
-	bobber.gravity_scale = 0.0
-	
 	
 	pole = get_tree().get_first_node_in_group("Pole")
 	pole_sprite = pole.get_child(0)
-	
+	#fish_line = pole.get_child(1)
 	
 	var tween = get_tree().create_tween()
 	tween.tween_property(pole_sprite, "rotation_degrees", -90, 0.5)
 	tween.set_ease(Tween.EASE_OUT)
+	#var tween2 = get_tree().create_tween()
+	#tween2.tween_property(fish_line, "rotation_degrees", 90, 0.5)
 	
 
 func _physics_process(_delta: float) -> void:
@@ -57,9 +52,6 @@ func _process(_delta: float) -> void:
 		cast_bar.texture_progress.set_current_frame(0)
 
 func handle_input(_event : InputEvent) -> void:
-	#if Input.is_action_pressed("Cast"):
-		#SignalBus.casting.emit(is_casting)
-		#
 	if Input.is_action_just_released("Cast"):
 		is_casting = false
 		SignalBus.casting.emit(is_casting)
@@ -68,6 +60,5 @@ func handle_input(_event : InputEvent) -> void:
 		tween2.tween_property(pole_sprite, "rotation_degrees", 90, 0.1)
 		var tween3 = get_tree().create_tween()
 		tween3.tween_property(pole_sprite, "rotation_degrees", -20, 1).set_delay(1)
-		#bobber.gravity_scale = 0
 		state_machine.change_state("lineinair")
 	pass

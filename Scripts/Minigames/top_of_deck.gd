@@ -1,4 +1,4 @@
-extends Node2D
+extends Control
 
 @onready var sprite_2d: Sprite2D = $Sprite2D
 @onready var player_card_text: RichTextLabel = $"Sprite2D/Player Card"

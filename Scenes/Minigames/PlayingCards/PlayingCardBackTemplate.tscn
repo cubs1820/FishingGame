@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://dufux311qowwa"]
+
+[ext_resource type="Texture2D" uid="uid://dw2rff0kmnxo3" path="res://Assets/Sprites/Cards/Temp_card_back.png" id="2_u8wh3"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_u04rm"]
+
+[node name="PlayingCard" type="Control" unique_id=543443127]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1821416528]
+custom_minimum_size = Vector2(150, 200)
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_styles/panel = SubResource("StyleBoxEmpty_u04rm")
+
+[node name="TextureRect" type="TextureRect" parent="PanelContainer" unique_id=667287999]
+layout_mode = 2
+texture = ExtResource("2_u8wh3")

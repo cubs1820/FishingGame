@@ -6,7 +6,7 @@ extends Node2D
 @export var rope_length : float = 8
 @export var constrain : float = 1 # distance between points
 @export var gravity : Vector2 = Vector2(0, 9.8)
-@export var dampening : float = 0.9
+@export var dampening : float = 0.95
 @export var startPin : bool = true
 @export var endPin : bool = true
 

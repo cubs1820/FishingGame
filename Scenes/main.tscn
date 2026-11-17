@@ -204,7 +204,6 @@ scale = Vector2(1.2307693, 1.2307693)
 z_index = 1
 position = Vector2(17, -14)
 script = ExtResource("7_54nrm")
-dampening = 1.0
 
 [node name="Line2D" type="Line2D" parent="Player/Pole/FishLine" unique_id=625895990]
 points = PackedVector2Array(0, 1, 0, 2, 0, 3, 0, 4, 0, 5, 0, 6, 0, 7, 0, 8, 0, 9, 0, 10)
@@ -216,8 +215,7 @@ end_cap_mode = 2
 [node name="PinJoint2D" type="PinJoint2D" parent="Player/Pole/FishLine" unique_id=552781382]
 visible = false
 node_a = NodePath("../..")
-node_b = NodePath("../PhysicsRope1")
-motor_enabled = true
+node_b = NodePath("../PhysicsRope")
 
 [node name="PhysicsRope" type="RigidBody2D" parent="Player/Pole/FishLine" unique_id=1973793980 groups=["PhysicsRope"]]
 collision_layer = 0
@@ -272,18 +270,18 @@ collision_mask = 0
 position = Vector2(0, 2)
 shape = SubResource("CapsuleShape2D_vfarp")
 
-[node name="PinJoint2D5" type="PinJoint2D" parent="Player/Pole/FishLine" unique_id=1416738271]
+[node name="PinJoint2D5" type="PinJoint2D" parent="Player/Pole/FishLine" unique_id=1416738271 groups=["Pinjoint"]]
 visible = false
-position = Vector2(0, 12)
+position = Vector2(0, 16)
 node_a = NodePath("../PhysicsRope3")
 node_b = NodePath("../Bobber")
+softness = 3.81
 
 [node name="Bobber" parent="Player/Pole/FishLine" unique_id=1885282438 groups=["Bobber"] instance=ExtResource("8_55jeb")]
 z_index = 2
 position = Vector2(0, 19)
 collision_layer = 8
 mass = 0.1
-freeze = true
 
 [node name="StopReelZone" type="Area2D" parent="Player" unique_id=1641751043]
 position = Vector2(1.9073486e-06, 0)

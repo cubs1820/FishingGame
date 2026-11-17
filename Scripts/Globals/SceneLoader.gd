@@ -3,7 +3,6 @@ extends Node
 var loading_screen_scene = preload("res://Scenes/UI/loading_screen.tscn")
 var loading_screen = null
 var target_scene_path : String = ""
-var timer : float = 3.5
 
 
 func _ready() -> void:

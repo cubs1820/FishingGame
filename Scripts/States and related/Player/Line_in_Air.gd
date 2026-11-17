@@ -10,6 +10,7 @@ var pinjoint
 var main_Scene
 var line
 var pole
+var rope_array
 
 var pole_dir : Vector2
 
@@ -22,7 +23,6 @@ var line_velo : Vector2 = Vector2.ZERO
 
 #var vertical_velocity := 0.0
 var peak_height : float = 0.0
-var gravity := 0.94
 var height := 0.0
 
 var min_flight : float = 0.6
@@ -38,15 +38,15 @@ var has_landed := false
 func _ready() -> void:
 	SignalBus.cast_power.connect(set_cast_power)
 	SignalBus.pole_dir.connect(get_pole_dir)
-	
 
 func enter() -> void:
 	#print("Line in air")
+	
 	Global.bobber_followable = true
 	
 	character = state_machine.get_parent()
 	pole = get_tree().get_first_node_in_group("Pole")
-	#line = character.get_node("Pole/FishLine")
+	
 	if line == null:
 		if character.find_child("FishLine", true, false) != null:
 			line = character.find_child("FishLine", true, false)
@@ -56,15 +56,20 @@ func enter() -> void:
 	
 	if bobber != null:
 		#bobber.global_position = starting_pos
+		bobber.gravity_scale = 0
 		starting_pos = bobber.global_position
 	final_pos = character.get_global_mouse_position()
 	main_Scene = character.get_parent()
 	character.velocity = character.velocity * Global.casting_grav
 	
+	rope_array = get_tree().get_nodes_in_group("PhysicsRope")
+	
+	for i in rope_array.size():
+		rope_array[i].queue_free()
+	
 	#When adding trolling, add bobber as child of character so that the bobber follows the player
 	
 	launch(starting_pos, final_pos, velo)
-
 
 func update(delta: float) -> void:
 	if has_landed:
@@ -80,10 +85,8 @@ func update(delta: float) -> void:
 	
 	if elapsed_time >= total_flight_time:
 		land()
+		
 		state_machine.change_state("LineOutState")
-	
-
-
 
 
 func launch(start_position: Vector2, target_position: Vector2, charge: float) -> void:
@@ -106,22 +109,19 @@ func launch(start_position: Vector2, target_position: Vector2, charge: float) ->
 	elapsed_time = 0.0
 	has_landed = false
 
-
-
 func land() -> void:
 	has_landed = true
 	var _bobber_land_pos = bobber.global_position
-	#bobber.global_position = final_pos
-	#bobber.get_node("Sprite2D").position.y = 0
-	line.reparent($"../../..")
-	if main_Scene.get_child(3):
-		pole.set_disable_mode(4)
-	else:
-		print("Line reparenting failed")
+	
+	#line.reparent($"../../..")
+	#if main_Scene.get_child(3):
+		#pole.set_disable_mode(4)
+	#else:
+		#print("Line reparenting failed")
+	
 	veloc = Vector2.ZERO
 	SignalBus.bobber_landed.emit(has_landed)
-	#SignalBus.bobber_land_position.emit(bobber_land_pos)
-	#print("Landed")
+	
 
 func set_cast_power(power) -> void:
 	velo = power

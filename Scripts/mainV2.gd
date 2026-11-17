@@ -67,12 +67,12 @@ var used_rect
 
 
 @onready var bobber: RigidBody2D = $Player/Pole/FishLine/Bobber
-var bobber_gravity : int 
 var timer : float = 0.0
 
 func _ready() -> void:
 	Global.mapw = mapw
 	Global.maph = maph
+	camera.position_smoothing_enabled = false
 	map_array = TestSaveload.map.map_array
 	shop_button.hide()
 	translated = 0
@@ -168,9 +168,10 @@ func generate_biomes(w, h):
 						tiles_placed += 1
 						s_water.append(Vector2(x, y))
 						all_water.append(Vector2(x, y))
-			if tiles_placed % 25000 == 0:
+			if tiles_placed % 10000 == 0:
 				await get_tree().process_frame
-	await build_wang_layers(w, h) 
+	await build_wang_layers(w, h)
+	#camera.position_smoothing_enabled = true
 	SignalBus.sand_tiles.emit(sand)
 
 func get_spawn() -> void:
@@ -283,5 +284,5 @@ func build_wang_layers(w: int, h: int) -> void:
 				grass_layer.set_cell(Vector2i(x, y), Wang_source_id, Vector2i(grass_idx & 3, grass_idx >> 2))
 				
 			placed += 1
-			if placed % 25000 == 0:
+			if placed % 10000 == 0:
 				await get_tree().process_frame
