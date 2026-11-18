@@ -49,3 +49,5 @@ signal shops_spawned()
 signal m_key_pressed()
 
 signal inv_key_pressed()
+
+signal ready_to_free_cardgame()

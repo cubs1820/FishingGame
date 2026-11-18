@@ -4,6 +4,7 @@
 [ext_resource type="FontFile" uid="uid://d21fw8hserh5h" path="res://Assets/Font/GamePocket-Regular.ttf" id="2_k6kot"]
 [ext_resource type="PackedScene" uid="uid://dufux311qowwa" path="res://Scenes/Minigames/PlayingCards/PlayingCardBackTemplate.tscn" id="2_swjl8"]
 [ext_resource type="Texture2D" uid="uid://b67t46ucxq6cq" path="res://Assets/Sprites/Cards/FinSmackAnim.png" id="4_wx65v"]
+[ext_resource type="Texture2D" uid="uid://c2m17t1y2axcj" path="res://Assets/Sprites/Cards/PegLegAnim.png" id="5_b6m6h"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_u04rm"]
 
@@ -62,7 +63,7 @@ animations = [{
 "duration": 2.0,
 "texture": SubResource("AtlasTexture_kpd72")
 }, {
-"duration": 1.0,
+"duration": 4.0,
 "texture": SubResource("AtlasTexture_ypb2g")
 }],
 "loop": 0,
@@ -70,7 +71,54 @@ animations = [{
 "speed": 20.0
 }]
 
-[node name="Control" type="Control" unique_id=2083447110]
+[sub_resource type="AtlasTexture" id="AtlasTexture_46odn"]
+atlas = ExtResource("5_b6m6h")
+region = Rect2(0, 0, 368, 316)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xu2bh"]
+atlas = ExtResource("5_b6m6h")
+region = Rect2(368, 0, 368, 316)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_71qq1"]
+atlas = ExtResource("5_b6m6h")
+region = Rect2(736, 0, 368, 316)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vaia2"]
+atlas = ExtResource("5_b6m6h")
+region = Rect2(1104, 0, 368, 316)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8vx1w"]
+atlas = ExtResource("5_b6m6h")
+region = Rect2(1472, 0, 368, 316)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_h4vtx"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_46odn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xu2bh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_71qq1")
+}, {
+"duration": 2.0,
+"texture": SubResource("AtlasTexture_vaia2")
+}, {
+"duration": 4.0,
+"texture": SubResource("AtlasTexture_8vx1w")
+}],
+"loop": 0,
+"name": &"pegleg",
+"speed": 20.0
+}]
+
+[node name="CanvasLayer" type="CanvasLayer" unique_id=1627098985]
+follow_viewport_enabled = true
+
+[node name="Top of Deck2" type="Control" parent="." unique_id=729566455]
+z_index = 2
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -79,7 +127,8 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_swjl8")
 
-[node name="PanelContainer" type="PanelContainer" parent="." unique_id=86030913]
+[node name="PanelContainer" type="PanelContainer" parent="Top of Deck2" unique_id=86030913]
+custom_minimum_size = Vector2(1160, 640)
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -92,25 +141,25 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxEmpty_u04rm")
 
-[node name="Panel" type="Panel" parent="PanelContainer" unique_id=2025260477]
+[node name="Panel" type="Panel" parent="Top of Deck2/PanelContainer" unique_id=2025260477]
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_43msf")
 
-[node name="MarginContainer" type="MarginContainer" parent="PanelContainer" unique_id=609738980]
+[node name="MarginContainer" type="MarginContainer" parent="Top of Deck2/PanelContainer" unique_id=609738980]
 layout_mode = 2
 theme_override_constants/margin_left = 40
 theme_override_constants/margin_top = 40
 theme_override_constants/margin_right = 40
 theme_override_constants/margin_bottom = 40
 
-[node name="Panel" type="Panel" parent="PanelContainer/MarginContainer" unique_id=2020352978]
+[node name="Panel" type="Panel" parent="Top of Deck2/PanelContainer/MarginContainer" unique_id=2020352978]
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_h4vtx")
 
-[node name="Control" type="Control" parent="PanelContainer/MarginContainer" unique_id=362257743]
+[node name="Control" type="Control" parent="Top of Deck2/PanelContainer/MarginContainer" unique_id=362257743]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="PanelContainer/MarginContainer/Control" unique_id=546568488]
+[node name="Label" type="Label" parent="Top of Deck2/PanelContainer/MarginContainer/Control" unique_id=546568488]
 layout_mode = 0
 offset_left = 510.0
 offset_top = 264.0
@@ -120,10 +169,10 @@ text = "0 - 0"
 label_settings = SubResource("LabelSettings_43msf")
 vertical_alignment = 1
 
-[node name="Card slots" type="Control" parent="PanelContainer/MarginContainer" unique_id=702612842]
+[node name="Card slots" type="Control" parent="Top of Deck2/PanelContainer/MarginContainer" unique_id=702612842]
 layout_mode = 2
 
-[node name="Fish Card slot" type="PanelContainer" parent="PanelContainer/MarginContainer/Card slots" unique_id=2099233368]
+[node name="Fish Card slot" type="PanelContainer" parent="Top of Deck2/PanelContainer/MarginContainer/Card slots" unique_id=2099233368]
 custom_maximum_size = Vector2(150, 200)
 layout_mode = 1
 anchors_preset = 5
@@ -135,7 +184,7 @@ offset_right = 75.0
 offset_bottom = 227.0
 grow_horizontal = 2
 
-[node name="Fish draw pile" type="PanelContainer" parent="PanelContainer/MarginContainer/Card slots" unique_id=433516337]
+[node name="Fish draw pile" type="PanelContainer" parent="Top of Deck2/PanelContainer/MarginContainer/Card slots" unique_id=433516337]
 visible = false
 custom_maximum_size = Vector2(150, 200)
 layout_mode = 1
@@ -148,10 +197,10 @@ offset_right = 515.5
 offset_bottom = 227.0
 grow_horizontal = 2
 
-[node name="PlayingCard" parent="PanelContainer/MarginContainer/Card slots/Fish draw pile" unique_id=543443127 instance=ExtResource("2_swjl8")]
+[node name="PlayingCard" parent="Top of Deck2/PanelContainer/MarginContainer/Card slots/Fish draw pile" unique_id=543443127 instance=ExtResource("2_swjl8")]
 layout_mode = 2
 
-[node name="Player card slot" type="PanelContainer" parent="PanelContainer/MarginContainer/Card slots" unique_id=1620436689]
+[node name="Player card slot" type="PanelContainer" parent="Top of Deck2/PanelContainer/MarginContainer/Card slots" unique_id=1620436689]
 custom_maximum_size = Vector2(150, 200)
 layout_mode = 1
 anchors_preset = 5
@@ -163,25 +212,26 @@ offset_right = 75.0
 offset_bottom = 542.0
 grow_horizontal = 2
 
-[node name="Player draw pile" type="PanelContainer" parent="PanelContainer/MarginContainer/Card slots" unique_id=1713399085]
+[node name="Player draw pile" type="PanelContainer" parent="Top of Deck2/PanelContainer/MarginContainer/Card slots" unique_id=1713399085]
+visible = false
 custom_maximum_size = Vector2(150, 200)
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -487.5
+offset_left = -330.5
 offset_top = 342.0
-offset_right = -337.5
+offset_right = -180.5
 offset_bottom = 542.0
 grow_horizontal = 2
 
-[node name="PlayingCard" parent="PanelContainer/MarginContainer/Card slots/Player draw pile" unique_id=431884669 instance=ExtResource("2_swjl8")]
+[node name="PlayingCard" parent="Top of Deck2/PanelContainer/MarginContainer/Card slots/Player draw pile" unique_id=431884669 instance=ExtResource("2_swjl8")]
 layout_mode = 2
 
-[node name="Draw card button" type="Control" parent="PanelContainer/MarginContainer" unique_id=561813544]
+[node name="Draw card button" type="Control" parent="Top of Deck2/PanelContainer/MarginContainer" unique_id=561813544]
 layout_mode = 2
 
-[node name="Draw Card" type="Button" parent="PanelContainer/MarginContainer/Draw card button" unique_id=594146892]
+[node name="Draw Card" type="Button" parent="Top of Deck2/PanelContainer/MarginContainer/Draw card button" unique_id=594146892]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.735
@@ -194,14 +244,21 @@ offset_right = 91.64496
 offset_bottom = 25.40799
 text = "Draw Card"
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1698837878]
+[node name="Fin smack" type="AnimatedSprite2D" parent="Top of Deck2" unique_id=1698837878]
 visible = false
 position = Vector2(632, 151.75)
 scale = Vector2(1, 1.2654321)
 sprite_frames = SubResource("SpriteFrames_43msf")
 animation = &"smack"
+
+[node name="Pegleg smack" type="AnimatedSprite2D" parent="Top of Deck2" unique_id=1199756399]
+visible = false
+position = Vector2(622, 561)
+sprite_frames = SubResource("SpriteFrames_h4vtx")
+animation = &"pegleg"
 frame = 4
 frame_progress = 1.0
 
-[connection signal="pressed" from="PanelContainer/MarginContainer/Draw card button/Draw Card" to="." method="_on_draw_card_pressed"]
-[connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]
+[connection signal="pressed" from="Top of Deck2/PanelContainer/MarginContainer/Draw card button/Draw Card" to="Top of Deck2" method="_on_draw_card_pressed"]
+[connection signal="animation_finished" from="Top of Deck2/Fin smack" to="Top of Deck2" method="_on_animated_sprite_2d_animation_finished"]
+[connection signal="animation_finished" from="Top of Deck2/Pegleg smack" to="Top of Deck2" method="_on_pegleg_smack_animation_finished"]

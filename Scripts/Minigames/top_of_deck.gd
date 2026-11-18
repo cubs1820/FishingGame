@@ -68,5 +68,4 @@ func flip_cards() -> void:
 	elif player_card_value == opp_card_value:
 		winner_output.text = "Tie"
 		caught = false
-		FishSignals.game_tied.emit("Tie")
 	

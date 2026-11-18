@@ -9,10 +9,12 @@ var bobber : RigidBody2D
 var move_speed : int
 
 func enter() -> void:
-	#print("hesitate")
-	
 	exclamation_timer = 0.0
 	exclamation.show()
+	
+	if Global.fish_already_interested == true:
+		fish_state_machine.change_state("FishIdle")
+		print("Other fish already following, changing to idle")
 
 func _physics_update(_delta : float):
 	if fish:

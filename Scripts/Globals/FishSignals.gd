@@ -7,10 +7,7 @@ signal minigame_ready(value)
 signal fish_caught(value)
 
 # Sent when player loses minigame and fish escapes
-signal fish_lost(value)
+signal fish_lost()
 
 # Send fish resource data
 signal fish_info(fish_info)
-
-# Emitted when minigame is tied
-signal game_tied(value)
