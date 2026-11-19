@@ -48,28 +48,28 @@ alignment = 1
 layout_mode = 2
 size_flags_vertical = 3
 theme = ExtResource("3_o14dv")
-theme_override_font_sizes/font_size = 25
+theme_override_font_sizes/font_size = 19
 text = "PLAY"
 
 [node name="Generate World" type="Button" parent="VBoxContainer" unique_id=549894795]
 layout_mode = 2
 size_flags_horizontal = 5
 size_flags_vertical = 3
-theme_override_font_sizes/font_size = 25
+theme_override_font_sizes/font_size = 19
 text = "GENERATE WORLD"
 
 [node name="Settings" type="Button" parent="VBoxContainer" unique_id=177512281]
 layout_mode = 2
 size_flags_horizontal = 5
 size_flags_vertical = 3
-theme_override_font_sizes/font_size = 25
+theme_override_font_sizes/font_size = 19
 text = "SETTINGS"
 
 [node name="Quit" type="Button" parent="VBoxContainer" unique_id=1592461272]
 layout_mode = 2
 size_flags_horizontal = 5
 size_flags_vertical = 3
-theme_override_font_sizes/font_size = 25
+theme_override_font_sizes/font_size = 19
 text = "QUIT"
 
 [connection signal="pressed" from="VBoxContainer/Play" to="." method="_on_play_pressed"]

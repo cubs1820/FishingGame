@@ -19,6 +19,7 @@ func _ready() -> void:
 		button = slot.get_child(0)
 		button.text = TestSaveload.map_files_in_directory[i]
 	v_box.add_spacer(true) # Adds empty control to the top of the vbox so none of the important nodes get cut off
+	v_box.add_spacer(false)
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
