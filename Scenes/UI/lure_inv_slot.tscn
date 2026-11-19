@@ -10,25 +10,25 @@ corner_radius_bottom_right = 20
 corner_radius_bottom_left = 20
 
 [node name="Panel" type="Panel" unique_id=55529450]
-custom_minimum_size = Vector2(90, 155)
+custom_minimum_size = Vector2(50, 75)
 offset_right = 40.0
 offset_bottom = 40.0
 script = ExtResource("1_f0d6n")
 
 [node name="Glow" type="Panel" parent="." unique_id=198563925]
 layout_mode = 0
-offset_left = 27.0
-offset_top = 58.0
-offset_right = 67.0
-offset_bottom = 98.0
+offset_left = 21.0
+offset_top = 51.0
+offset_right = 40.33713
+offset_bottom = 70.337135
 scale = Vector2(1.5099899, 3.29548)
 pivot_offset = Vector2(19.998184, 19.93304)
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_f0d6n")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=954180899]
-position = Vector2(30.999996, 78)
-scale = Vector2(3.815508, 3.815508)
+position = Vector2(18, 38.999992)
+scale = Vector2(2, 2)
 
 [connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]

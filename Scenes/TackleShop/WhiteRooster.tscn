@@ -5,42 +5,46 @@
 [ext_resource type="Texture2D" uid="uid://bnj7tjusnsp4r" path="res://Assets/Sprites/Environment/TackleShop/FishCoin.png" id="3_ivt5g"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_l8ngy"]
-font_size = 12
+font_size = 8
 
 [node name="Lure2" type="Control" unique_id=1434827703 node_paths=PackedStringArray("lure")]
-custom_minimum_size = Vector2(30, 0)
 layout_mode = 3
 anchors_preset = 0
-offset_right = 219.0
-offset_bottom = 410.0
 script = ExtResource("1_v65vi")
 lure = NodePath("TextureRect")
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=756878899]
-propagate_maximum_size = true
-layout_mode = 0
-offset_right = 18.0
-offset_bottom = 31.0
+layout_mode = 1
+offset_right = 17.0
+offset_bottom = 30.0
 scale = Vector2(11.807853, 13.274513)
-pivot_offset = Vector2(13.841951, 20.63076)
+pivot_offset = Vector2(12.08368, 16.406841)
 texture = ExtResource("2_v65vi")
 
 [node name="Label" type="Label" parent="TextureRect" unique_id=1671149350]
+visible = false
 layout_mode = 0
-offset_left = 1.8631668
-offset_top = 27.646963
-offset_right = 41.863167
-offset_bottom = 50.646965
+offset_left = 1.470736
+offset_top = 20.567333
+offset_right = 24.813644
+offset_bottom = 33.989506
 scale = Vector2(0.7149533, 0.7352413)
+text = "25"
 label_settings = SubResource("LabelSettings_l8ngy")
 horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="TextureRect" type="TextureRect" parent="TextureRect/Label" unique_id=581107055]
-layout_mode = 0
-offset_left = -8.240941
-offset_top = 0.44513965
-offset_right = 23.75906
-offset_bottom = 34.271103
+visible = false
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -6.2780848
+offset_top = -8.145517
+offset_right = 14.17533
+offset_bottom = 13.474997
+grow_vertical = 2
 scale = Vector2(0.71777076, 0.71777076)
 texture = ExtResource("3_ivt5g")
+expand_mode = 1

@@ -9,7 +9,6 @@
 [ext_resource type="Texture2D" uid="uid://bsqwqnhsxgopl" path="res://Assets/Sprites/Player Assets/BoatSprites/RowBoat.png" id="4_v2nl5"]
 [ext_resource type="Script" uid="uid://bbquvfjub3uin" path="res://Scripts/pole.gd" id="5_dmskm"]
 [ext_resource type="Texture2D" uid="uid://dl5rikynyqaec" path="res://Assets/Sprites/Player Assets/Fishing Poles/Fishing Pole1.png" id="6_xdkp6"]
-[ext_resource type="PackedScene" uid="uid://dt5vwwp07r86h" path="res://Scenes/cast_bar.tscn" id="7_6bp64"]
 [ext_resource type="Script" uid="uid://dt24renkv2qdo" path="res://Scripts/Rope/fish_line.gd" id="7_54nrm"]
 [ext_resource type="PackedScene" uid="uid://c1s0nav840pbu" path="res://Scenes/bobber.tscn" id="8_55jeb"]
 [ext_resource type="Script" uid="uid://dhmnxl66x61f8" path="res://Scripts/stop_reel_zone.gd" id="9_gsvbx"]
@@ -21,17 +20,15 @@
 [ext_resource type="Script" uid="uid://b62bd51744wtw" path="res://Scripts/States and related/Player/Reel_state.gd" id="15_6ml46"]
 [ext_resource type="Script" uid="uid://h6wadihpje5j" path="res://Scripts/States and related/Player/Line_in_Air.gd" id="16_qax2n"]
 [ext_resource type="Script" uid="uid://c70y2x4mulwx1" path="res://Scripts/Fish Stuff/fish_spawn_box.gd" id="17_y86h7"]
+[ext_resource type="Texture2D" uid="uid://ddrlgc7tx4h2d" path="res://Assets/Sprites/Player Assets/BoatSprites/Running_Anim.png" id="18_7k868"]
 [ext_resource type="Texture2D" uid="uid://vjdkxhp8yvw" path="res://Assets/Sprites/Environment/Water/New_Water_Tiles.png" id="20_hpc6h"]
 [ext_resource type="Texture2D" uid="uid://b0abkl8fmgn7o" path="res://Assets/Sprites/Environment/Land/wang_sand.png" id="23_e08e2"]
 [ext_resource type="Texture2D" uid="uid://cnjcv3rpchilo" path="res://Assets/Sprites/Environment/Land/wang_land.png" id="24_neg2b"]
 [ext_resource type="PackedScene" uid="uid://ddllm45axuc3y" path="res://Scenes/Fish Scenes/fish_spawner.tscn" id="25_v2nl5"]
 [ext_resource type="PackedScene" uid="uid://8bsidxhjex5y" path="res://Scenes/TackleShop/shop_button.tscn" id="27_54nrm"]
+[ext_resource type="PackedScene" uid="uid://cdusj755mcwe4" path="res://Scenes/UI/HUD.tscn" id="29_6vcvc"]
 [ext_resource type="Script" uid="uid://cs2csxw170htc" path="res://Scripts/player_spawn_area.gd" id="45_kqrg6"]
-[ext_resource type="Script" uid="uid://oo8lkt8shx1l" path="res://Scripts/UI/HUD/hud_container.gd" id="46_dmskm"]
 [ext_resource type="PackedScene" uid="uid://7qgtc1rv5qe0" path="res://Scenes/UI/in_game_menu.tscn" id="47_s8vy0"]
-[ext_resource type="Texture2D" uid="uid://c8ap41pkyu2ca" path="res://Assets/UI/scrollmap.png" id="47_xdkp6"]
-[ext_resource type="Texture2D" uid="uid://crfmhxycwc46" path="res://Assets/UI/tackleboxicon.png" id="48_54nrm"]
-[ext_resource type="Texture2D" uid="uid://bd667yjrs0xka" path="res://Assets/UI/questlog.png" id="49_55jeb"]
 [ext_resource type="PackedScene" uid="uid://tlibwop6fm6n" path="res://Scenes/TackleShop/shop_spawner.tscn" id="52_54nrm"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0gysh"]
@@ -46,6 +43,79 @@ radius = 22.135944
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_83xs0"]
 size = Vector2(1788.375, 1308.75)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hpc6h"]
+atlas = ExtResource("18_7k868")
+region = Rect2(84, 0, 42, 28)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kltya"]
+atlas = ExtResource("18_7k868")
+region = Rect2(126, 0, 42, 28)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e08e2"]
+atlas = ExtResource("18_7k868")
+region = Rect2(168, 0, 42, 28)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_neg2b"]
+atlas = ExtResource("18_7k868")
+region = Rect2(210, 0, 42, 28)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r33sp"]
+atlas = ExtResource("18_7k868")
+region = Rect2(0, 0, 42, 28)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hdf80"]
+atlas = ExtResource("18_7k868")
+region = Rect2(42, 0, 42, 28)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_43msf"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hpc6h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kltya")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e08e2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_neg2b")
+}],
+"loop": 1,
+"name": &"Keep Running",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r33sp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hdf80")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r33sp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hdf80")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r33sp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hdf80")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r33sp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hdf80")
+}],
+"loop": 0,
+"name": &"Start Running",
+"speed": 8.0
+}]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_kltya"]
 texture = ExtResource("20_hpc6h")
@@ -164,8 +234,6 @@ sources/2 = SubResource("TileSetAtlasSource_hdf80")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_nwwfm"]
 
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_e1fkg"]
-
 [node name="main" type="Node2D" unique_id=1449984821 node_paths=PackedStringArray("shop_button") groups=["Main"]]
 script = ExtResource("1_kqrg6")
 shop_button = NodePath("Camera2D/ShopButton")
@@ -181,6 +249,7 @@ stat_sheet = ExtResource("3_jut3y")
 texture = ExtResource("4_v2nl5")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=1786458077]
+visible = false
 position = Vector2(0, 2)
 shape = SubResource("RectangleShape2D_0gysh")
 
@@ -284,6 +353,7 @@ collision_layer = 8
 mass = 0.1
 
 [node name="StopReelZone" type="Area2D" parent="Player" unique_id=1641751043]
+visible = false
 position = Vector2(1.9073486e-06, 0)
 scale = Vector2(1.2205684, 1.1600051)
 collision_layer = 0
@@ -304,6 +374,7 @@ metadata/_custom_type_script = "uid://defh5v31crehn"
 
 [node name="MoveState" type="Node" parent="Player/StateMachine" unique_id=1450206972]
 script = ExtResource("12_2daye")
+max_speed = 120.0
 metadata/_custom_type_script = "uid://corg45eo7fw3"
 
 [node name="CastState" type="Node" parent="Player/StateMachine" unique_id=2128336812]
@@ -329,8 +400,13 @@ script = ExtResource("17_y86h7")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Player/Fish Spawn Box" unique_id=1933828877]
 shape = SubResource("RectangleShape2D_83xs0")
 
+[node name="AnimationPlayer" type="AnimatedSprite2D" parent="Player" unique_id=2011574797]
+visible = false
+position = Vector2(0, 6)
+sprite_frames = SubResource("SpriteFrames_43msf")
+animation = &"Start Running"
+
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1593159247 groups=["Camera"]]
-zoom = Vector2(1.5, 1.5)
 limit_enabled = false
 limit_left = -18
 limit_top = 100
@@ -369,121 +445,13 @@ script = ExtResource("45_kqrg6")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Player Spawn Area" unique_id=1467192813]
 shape = SubResource("RectangleShape2D_nwwfm")
 
-[node name="HUD" type="CanvasLayer" parent="." unique_id=1487610423]
-
-[node name="HUD container" type="PanelContainer" parent="HUD" unique_id=1869714662]
-anchors_preset = -1
-anchor_left = 0.18400002
-anchor_top = 0.91600007
-anchor_right = 0.18400002
-anchor_bottom = 0.91600007
-offset_left = -215.52002
-offset_top = -97.52002
-offset_right = 216.47998
-offset_bottom = 48.47998
-theme_override_styles/panel = SubResource("StyleBoxEmpty_e1fkg")
-script = ExtResource("46_dmskm")
-
-[node name="HBoxContainer" type="HBoxContainer" parent="HUD/HUD container" unique_id=1932320857]
-layout_mode = 2
-size_flags_vertical = 4
-focus_mode = 3
-theme_override_constants/separation = 25
-alignment = 1
-
-[node name="Map Button" type="Button" parent="HUD/HUD container/HBoxContainer" unique_id=1457699232]
-custom_minimum_size = Vector2(110, 110)
-layout_mode = 2
-focus_mode = 3
-
-[node name="TextureRect" type="TextureRect" parent="HUD/HUD container/HBoxContainer/Map Button" unique_id=1542484759]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -40.0
-offset_top = -39.0
-offset_right = 40.0
-offset_bottom = 29.0
-grow_horizontal = 2
-grow_vertical = 2
-pivot_offset = Vector2(41, 35)
-texture = ExtResource("47_xdkp6")
-
-[node name="Inventory" type="Button" parent="HUD/HUD container/HBoxContainer" unique_id=975353073]
-custom_minimum_size = Vector2(110, 110)
-custom_maximum_size = Vector2(-1, 130)
-layout_mode = 2
-focus_mode = 3
-
-[node name="TextureRect2" type="TextureRect" parent="HUD/HUD container/HBoxContainer/Inventory" unique_id=2031837439]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -47.0
-offset_top = -38.0
-offset_right = 47.0
-offset_bottom = 38.0
-grow_horizontal = 2
-grow_vertical = 2
-pivot_offset = Vector2(47, 38)
-texture = ExtResource("48_54nrm")
-
-[node name="Quest Log" type="Button" parent="HUD/HUD container/HBoxContainer" unique_id=233454467]
-custom_minimum_size = Vector2(110, 120)
-layout_mode = 2
-focus_mode = 3
-
-[node name="TextureRect3" type="TextureRect" parent="HUD/HUD container/HBoxContainer/Quest Log" unique_id=772716906]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -30.0
-offset_top = -39.0
-offset_right = 30.0
-offset_bottom = 30.0
-grow_horizontal = 2
-grow_vertical = 2
-scale = Vector2(1.1877269, 1.1877269)
-pivot_offset = Vector2(30, 31)
-texture = ExtResource("49_55jeb")
-flip_v = true
-
-[node name="CastBar" parent="HUD" unique_id=515958731 instance=ExtResource("7_6bp64")]
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -94.0
-offset_top = 61.0
-offset_right = -62.0
-offset_bottom = 93.0
-grow_horizontal = 2
-grow_vertical = 2
-scale = Vector2(6.745268, 6.3052707)
-size_flags_horizontal = 3
-size_flags_vertical = 3
-
 [node name="In Game Menu" parent="." unique_id=1035145385 instance=ExtResource("47_s8vy0")]
 layer = 2
 
+[node name="HUD" parent="." unique_id=1487610423 instance=ExtResource("29_6vcvc")]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1033582069]
+
 [connection signal="body_entered" from="Player/StopReelZone" to="Player/StateMachine/ReelState" method="_on_stop_reel_zone_body_entered"]
 [connection signal="body_exited" from="Player/Fish Spawn Box" to="Player/Fish Spawn Box" method="_on_body_exited"]
-[connection signal="button_down" from="HUD/HUD container/HBoxContainer/Map Button" to="HUD/HUD container" method="_on_map_button_button_down"]
-[connection signal="button_up" from="HUD/HUD container/HBoxContainer/Map Button" to="HUD/HUD container" method="_on_map_button_button_up"]
-[connection signal="pressed" from="HUD/HUD container/HBoxContainer/Map Button" to="HUD/HUD container" method="_on_map_button_pressed"]
-[connection signal="button_down" from="HUD/HUD container/HBoxContainer/Inventory" to="HUD/HUD container" method="_on_inventory_button_down"]
-[connection signal="button_up" from="HUD/HUD container/HBoxContainer/Inventory" to="HUD/HUD container" method="_on_inventory_button_up"]
-[connection signal="pressed" from="HUD/HUD container/HBoxContainer/Inventory" to="HUD/HUD container" method="_on_inventory_pressed"]
-[connection signal="button_down" from="HUD/HUD container/HBoxContainer/Quest Log" to="HUD/HUD container" method="_on_quest_log_button_down"]
-[connection signal="button_up" from="HUD/HUD container/HBoxContainer/Quest Log" to="HUD/HUD container" method="_on_quest_log_button_up"]
-[connection signal="pressed" from="HUD/HUD container/HBoxContainer/Quest Log" to="HUD/HUD container" method="_on_quest_log_pressed"]
+[connection signal="animation_finished" from="Player/AnimationPlayer" to="Player/StateMachine/MoveState" method="_on_animation_player_animation_finished"]

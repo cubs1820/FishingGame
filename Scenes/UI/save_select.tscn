@@ -8,18 +8,26 @@
 bg_color = Color(0.07583334, 0, 0.35, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_e1fkg"]
-font_size = 65
+font_size = 50
 font_color = Color(0.92941177, 0.92941177, 0.92941177, 1)
 outline_size = 15
 outline_color = Color(0.38039216, 0.36862746, 0.32156864, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_41l25"]
 bg_color = Color(0, 0, 0, 0.3137255)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_4oyqq"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wfivm"]
 bg_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3ei8s"]
 bg_color = Color(0.23921569, 0.23921569, 0.23921569, 1)
@@ -42,9 +50,9 @@ bg_color = Color(0.011764706, 0.09803922, 0.25882354, 1)
 bg_color = Color(0.007843138, 0.06666667, 0.16862746, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_2e846"]
-font_size = 36
-outline_size = 20
-outline_color = Color(0.38, 0.3705, 0.323, 1)
+font_size = 19
+outline_size = 7
+outline_color = Color(0.25882354, 0.25490198, 0.21960784, 1)
 
 [node name="Save Select" type="Control" unique_id=207773418]
 layout_mode = 3
@@ -72,9 +80,9 @@ anchor_left = 0.259
 anchor_top = 0.067
 anchor_right = 0.716
 anchor_bottom = 0.194
-offset_left = 0.47998047
+offset_left = 9.23999
 offset_top = -0.24000168
-offset_right = -0.4800415
+offset_right = 8.279968
 offset_bottom = 0.31999207
 text = "Select Map"
 label_settings = SubResource("LabelSettings_e1fkg")
@@ -84,13 +92,14 @@ vertical_alignment = 1
 [node name="ScrollContainer" type="ScrollContainer" parent="." unique_id=1226676116]
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.21300001
-anchor_top = 0.275
-anchor_right = 0.485
-anchor_bottom = 0.794
-offset_left = 0.35998535
-offset_right = 0.19995117
-offset_bottom = 0.32000732
+anchor_left = 0.202
+anchor_top = 0.53900003
+anchor_right = 0.202
+anchor_bottom = 0.53900003
+offset_left = -92.28
+offset_top = -99.04001
+offset_right = 91.86185
+offset_bottom = 99.119995
 grow_horizontal = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_41l25")
 scroll_vertical_custom_step = 55.0
@@ -101,13 +110,19 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 theme_override_constants/separation = 55
+alignment = 1
 
 [node name="Map Preview Outline" type="PanelContainer" parent="." unique_id=2023992982]
-layout_mode = 0
-offset_left = 722.00006
-offset_top = 195.00003
-offset_right = 1089.0
-offset_bottom = 562.0
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.693
+anchor_top = 0.60700005
+anchor_right = 0.693
+anchor_bottom = 0.60700005
+offset_left = -127.52002
+offset_top = -127.52002
+offset_right = 78.06482
+offset_bottom = 78.06488
 scale = Vector2(1.2403637, 1.2403637)
 theme_override_styles/panel = SubResource("StyleBoxEmpty_4oyqq")
 
@@ -130,18 +145,17 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_3ei8s")
 [node name="TextureRect" type="TextureRect" parent="Map Preview Outline/MarginContainer" unique_id=1832436317]
 custom_maximum_size = Vector2(347, 347)
 layout_mode = 2
+expand_mode = 1
 
 [node name="Exit" type="Button" parent="." unique_id=1197435532]
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.97300005
-anchor_top = 0.054
-anchor_right = 0.97300005
-anchor_bottom = 0.054
-offset_left = -20.440063
-offset_top = -19.880001
-offset_right = -12.440063
-offset_bottom = -11.880001
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -21.0
+offset_top = -0.44000053
+offset_right = -16.822998
+offset_bottom = 3.7369785
 grow_horizontal = 0
 scale = Vector2(4.960533, 4.960533)
 theme_override_styles/normal = SubResource("StyleBoxTexture_po8lv")
@@ -150,11 +164,17 @@ theme_override_styles/hover_pressed = SubResource("StyleBoxTexture_41l25")
 script = ExtResource("2_3ei8s")
 
 [node name="Play" type="Button" parent="." unique_id=1441639285]
-layout_mode = 0
-offset_left = 273.0
-offset_top = 598.0
-offset_right = 623.0
-offset_bottom = 648.0
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.411
+anchor_top = 0.90800005
+anchor_right = 0.411
+anchor_bottom = 0.90800005
+offset_left = -227.04001
+offset_top = -14.880005
+offset_right = -39.04001
+offset_bottom = 15.119995
+theme_override_font_sizes/font_size = 26
 disabled = true
 text = "Play"
 
@@ -166,11 +186,15 @@ offset_right = 40.0
 offset_bottom = 40.0
 
 [node name="PanelContainer" type="PanelContainer" parent="Start New Game" unique_id=994879969]
-layout_mode = 0
-offset_left = 345.47565
-offset_top = 239.0
-offset_right = 913.0
-offset_bottom = 432.0
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 7.5750003
+anchor_top = 3.075
+anchor_right = 7.5750003
+anchor_bottom = 3.075
+offset_left = -152.0
+offset_right = 152.0
+offset_bottom = 98.0
 
 [node name="Outline" type="Panel" parent="Start New Game/PanelContainer" unique_id=215210088]
 layout_mode = 2
@@ -178,10 +202,10 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_2e846")
 
 [node name="MarginContainer" type="MarginContainer" parent="Start New Game/PanelContainer" unique_id=1772689404]
 layout_mode = 2
-theme_override_constants/margin_left = 20
-theme_override_constants/margin_top = 20
-theme_override_constants/margin_right = 20
-theme_override_constants/margin_bottom = 20
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
 
 [node name="Panel" type="Panel" parent="Start New Game/PanelContainer/MarginContainer" unique_id=281854903]
 layout_mode = 2
@@ -198,18 +222,19 @@ vertical_alignment = 1
 
 [node name="Yes" type="Button" parent="Start New Game" unique_id=614738131]
 layout_mode = 0
-offset_left = 503.0
-offset_top = 341.0
-offset_right = 625.14404
-offset_bottom = 385.0
+offset_left = 213.0
+offset_top = 170.0
+offset_right = 296.28003
+offset_bottom = 200.0
+theme_override_font_sizes/font_size = 25
 text = "Yes"
 
 [node name="No" type="Button" parent="Start New Game" unique_id=39237249]
 layout_mode = 0
-offset_left = 646.0
-offset_top = 340.0
-offset_right = 768.14404
-offset_bottom = 384.0
+offset_left = 305.0
+offset_top = 170.0
+offset_right = 388.28003
+offset_bottom = 200.0
 text = "No"
 
 [node name="Continue Game" type="Control" parent="." unique_id=1073186113]
@@ -221,10 +246,10 @@ offset_bottom = 40.0
 
 [node name="PanelContainer" type="PanelContainer" parent="Continue Game" unique_id=600890765]
 layout_mode = 0
-offset_left = 345.47565
-offset_top = 239.0
-offset_right = 913.0
-offset_bottom = 432.0
+offset_left = 151.0
+offset_top = 124.0
+offset_right = 456.8162
+offset_bottom = 228.0
 
 [node name="Outline" type="Panel" parent="Continue Game/PanelContainer" unique_id=2143555645]
 layout_mode = 2
@@ -232,10 +257,10 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_2e846")
 
 [node name="MarginContainer" type="MarginContainer" parent="Continue Game/PanelContainer" unique_id=1219732919]
 layout_mode = 2
-theme_override_constants/margin_left = 20
-theme_override_constants/margin_top = 20
-theme_override_constants/margin_right = 20
-theme_override_constants/margin_bottom = 20
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
 
 [node name="Panel" type="Panel" parent="Continue Game/PanelContainer/MarginContainer" unique_id=1340831413]
 layout_mode = 2
@@ -252,18 +277,18 @@ vertical_alignment = 1
 
 [node name="Yes Continue" type="Button" parent="Continue Game" unique_id=791465197]
 layout_mode = 0
-offset_left = 503.0
-offset_top = 341.0
-offset_right = 625.14404
-offset_bottom = 385.0
+offset_left = 216.0
+offset_top = 174.0
+offset_right = 296.50403
+offset_bottom = 203.0
 text = "Yes"
 
 [node name="No Continue" type="Button" parent="Continue Game" unique_id=643433924]
 layout_mode = 0
-offset_left = 646.0
-offset_top = 340.0
-offset_right = 768.14404
-offset_bottom = 384.0
+offset_left = 310.0
+offset_top = 174.0
+offset_right = 390.50403
+offset_bottom = 203.0
 text = "No"
 
 [connection signal="pressed" from="Exit" to="Exit" method="_on_pressed"]

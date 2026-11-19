@@ -79,7 +79,6 @@ func _ready() -> void:
 
 func start_generation() -> void:
 	process_mode = Node.PROCESS_MODE_DISABLED
-	#print("Scene started background initialization")
 	
 	await generate_biomes(Global.mapw, Global.maph)
 	coord_search()
@@ -88,7 +87,6 @@ func start_generation() -> void:
 	else:
 		player.position = TestSaveload.map.last_position
 	
-	#print("generation complete")
 	used_rect = tile_map.get_used_rect()
 	SignalBus.main_ready.emit(player_spawn)
 	SignalBus.player_entered_shop_zone.connect(show_shop_text)
@@ -108,7 +106,9 @@ func _shortcut_input(_event: InputEvent) -> void:
 		Global.shopping = false
 	
 	if Input.is_action_just_pressed("Open Inventory") && Global.inventory_open == false:
-		add_child(Global.inventory_scene.instantiate())
+		var inv = Global.inventory_scene.instantiate()
+		add_child(inv)
+		inv.add_to_group("Inventory")
 		Global.inventory_open = true
 		if Global.map_open == true:
 			SignalBus.m_key_pressed.emit()
@@ -168,7 +168,7 @@ func generate_biomes(w, h):
 						tiles_placed += 1
 						s_water.append(Vector2(x, y))
 						all_water.append(Vector2(x, y))
-			if tiles_placed % 10000 == 0:
+			if tiles_placed % 25000 == 0:
 				await get_tree().process_frame
 	await build_wang_layers(w, h)
 	#camera.position_smoothing_enabled = true

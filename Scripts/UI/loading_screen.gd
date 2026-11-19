@@ -7,7 +7,7 @@ func _ready() -> void:
 	var rand : int
 	rand = randi_range(0, 10)
 	print(rand)
-	if rand > 9:
+	if rand > 10:
 		$Panel/TextureRect.show()
 		$Panel/Fish.show()
 		$Panel/Fish2.hide()

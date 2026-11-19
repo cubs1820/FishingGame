@@ -33,9 +33,11 @@ gdscript/warnings/unassigned_variable=0
 
 [display]
 
-window/size/viewport_width=1280
-window/size/viewport_height=720
-window/stretch/mode="viewport"
+window/size/viewport_width=640
+window/size/viewport_height=360
+window/size/mode=3
+window/size/borderless=true
+window/stretch/mode="canvas_items"
 window/stretch/scale_mode="integer"
 
 [global_group]
@@ -43,12 +45,23 @@ window/stretch/scale_mode="integer"
 Map=""
 "Menu Overlay"=""
 PhysicsRope=""
+Inventory=""
 
 [gui]
 
+theme/default_font_antialiasing=0
 theme/default_font_multichannel_signed_distance_field=true
+theme/default_font_generate_mipmaps=true
 theme/custom="uid://crhfmgs5llbog"
 theme/custom_font="uid://d21fw8hserh5h"
+
+[importer_defaults]
+
+font_data_dynamic={
+&"antialiasing": 0,
+&"generate_mipmaps": true,
+&"multichannel_signed_distance_field": true
+}
 
 [input]
 

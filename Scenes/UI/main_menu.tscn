@@ -25,21 +25,20 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="Panel" type="Panel" parent="PanelContainer" unique_id=1999792612]
-custom_minimum_size = Vector2(640, 360)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxTexture_8hmf1")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1531310035]
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.61700004
-anchor_top = 0.32000002
-anchor_right = 0.915
-anchor_bottom = 0.60400003
-offset_left = -0.6401367
-offset_top = -3.0517578e-05
-offset_right = -0.8000488
-offset_bottom = -0.30004883
+anchor_left = 1.0
+anchor_top = 0.611
+anchor_right = 1.0
+anchor_bottom = 0.611
+offset_left = -292.0
+offset_top = -18.960007
+offset_right = -14.0
+offset_bottom = 125.03999
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/separation = 8
@@ -49,24 +48,28 @@ alignment = 1
 layout_mode = 2
 size_flags_vertical = 3
 theme = ExtResource("3_o14dv")
+theme_override_font_sizes/font_size = 25
 text = "PLAY"
 
 [node name="Generate World" type="Button" parent="VBoxContainer" unique_id=549894795]
 layout_mode = 2
 size_flags_horizontal = 5
 size_flags_vertical = 3
+theme_override_font_sizes/font_size = 25
 text = "GENERATE WORLD"
 
 [node name="Settings" type="Button" parent="VBoxContainer" unique_id=177512281]
 layout_mode = 2
 size_flags_horizontal = 5
 size_flags_vertical = 3
+theme_override_font_sizes/font_size = 25
 text = "SETTINGS"
 
 [node name="Quit" type="Button" parent="VBoxContainer" unique_id=1592461272]
 layout_mode = 2
 size_flags_horizontal = 5
 size_flags_vertical = 3
+theme_override_font_sizes/font_size = 25
 text = "QUIT"
 
 [connection signal="pressed" from="VBoxContainer/Play" to="." method="_on_play_pressed"]

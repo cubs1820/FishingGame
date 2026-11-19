@@ -68,18 +68,6 @@ tracks/0/keys = {
 "update": 0,
 "values": [Color(1, 1, 1, 1)]
 }
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("Map Saved popup:position")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector2(366, 60.5)]
-}
 
 [sub_resource type="Animation" id="Animation_wy47b"]
 resource_name = "Slide up"
@@ -104,20 +92,8 @@ tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
 "handle_modes": PackedInt32Array(2, 0),
-"points": PackedFloat32Array(625, 0, -10, 0, 10, 550, 0, 0, 0, 0),
+"points": PackedFloat32Array(363, 0, -10, 0, 10, 280, 0, 0, 0, 0),
 "times": PackedFloat32Array(0, 0.7)
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = false
-tracks/2/path = NodePath("Map Saved popup:position")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0.23333333, 0.73333335),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Vector2(366, 720), Vector2(366, 550)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_0jpsa"]
@@ -159,63 +135,82 @@ anchor_left = 0.508
 anchor_top = 0.104
 anchor_right = 0.508
 anchor_bottom = 0.104
-offset_left = -571.24
-offset_top = -19.880005
-offset_right = 571.76
-offset_bottom = 20.119995
-theme_override_constants/separation = 30
+offset_left = -310.12
+offset_top = -9.440002
+offset_right = 272.88
+offset_bottom = 20.559998
+theme_override_constants/separation = 6
 alignment = 1
 script = ExtResource("1_ig8uw")
 
 [node name="Perlin" type="Button" parent="Noise container" unique_id=1718760195]
-custom_minimum_size = Vector2(150, 0)
+custom_minimum_size = Vector2(75, -1)
+custom_maximum_size = Vector2(-1, 24)
 layout_mode = 2
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 16
 toggle_mode = true
 button_pressed = true
 text = "Perlin"
 
 [node name="Simplex" type="Button" parent="Noise container" unique_id=597851430]
-custom_minimum_size = Vector2(150, 0)
+custom_minimum_size = Vector2(75, -1)
+custom_maximum_size = Vector2(-1, 24)
 layout_mode = 2
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 16
 toggle_mode = true
 text = "Simplex"
 
 [node name="Simplex Smooth" type="Button" parent="Noise container" unique_id=136743298]
-custom_minimum_size = Vector2(150, 0)
+custom_minimum_size = Vector2(75, -1)
+custom_maximum_size = Vector2(-1, 24)
 layout_mode = 2
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 16
 toggle_mode = true
 text = "Simplex Smooth"
 
 [node name="Cellular" type="Button" parent="Noise container" unique_id=1946433542]
-custom_minimum_size = Vector2(150, 0)
+custom_minimum_size = Vector2(75, -1)
+custom_maximum_size = Vector2(-1, 24)
 layout_mode = 2
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 16
 toggle_mode = true
 text = "Cellular"
 
 [node name="Value" type="Button" parent="Noise container" unique_id=520162991]
-custom_minimum_size = Vector2(150, 0)
+custom_minimum_size = Vector2(75, -1)
+custom_maximum_size = Vector2(-1, 24)
 layout_mode = 2
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 16
 toggle_mode = true
 text = "Value"
 
 [node name="Value Cubic" type="Button" parent="Noise container" unique_id=841548966]
-custom_minimum_size = Vector2(150, 0)
+custom_minimum_size = Vector2(75, -1)
+custom_maximum_size = Vector2(-1, 24)
 layout_mode = 2
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 16
 toggle_mode = true
 text = "Value Cubic"
 
 [node name="Noise Type Label" type="Label" parent="." unique_id=988087041]
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.5
-anchor_top = 0.047000002
-anchor_right = 0.5
-anchor_bottom = 0.047000002
-offset_left = -70.0
-offset_top = -19.84
-offset_right = 77.82605
-offset_bottom = 20.16
-theme_override_font_sizes/font_size = 25
+anchor_left = 0.49500003
+anchor_top = 0.046000004
+anchor_right = 0.49500003
+anchor_bottom = 0.046000004
+offset_left = -47.80002
+offset_top = -6.5600014
+offset_right = 52.19998
+offset_bottom = 6.4399986
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 16
 text = "Noise Type"
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -223,39 +218,51 @@ vertical_alignment = 1
 [node name="Fractal Container" type="HBoxContainer" parent="." unique_id=345659583]
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.509
-anchor_top = 0.24200001
-anchor_right = 0.509
-anchor_bottom = 0.24200001
-offset_left = -542.52
-offset_top = -20.240005
-offset_right = 542.48
-offset_bottom = 19.759995
-theme_override_constants/separation = 30
+anchor_left = 0.46600002
+anchor_top = 0.23900001
+anchor_right = 0.46600002
+anchor_bottom = 0.23900001
+offset_left = -196.24002
+offset_top = -12.040001
+offset_right = 230.75998
+offset_bottom = 11.959999
+theme_override_constants/separation = 7
 alignment = 1
 script = ExtResource("5_w7jna")
 
 [node name="None" type="Button" parent="Fractal Container" unique_id=80231267]
-custom_minimum_size = Vector2(150, 0)
+custom_minimum_size = Vector2(75, -1)
+custom_maximum_size = Vector2(-1, 24)
 layout_mode = 2
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 15
 toggle_mode = true
 text = "None"
 
 [node name="FBM" type="Button" parent="Fractal Container" unique_id=1149408708]
-custom_minimum_size = Vector2(150, 0)
+custom_minimum_size = Vector2(75, -1)
+custom_maximum_size = Vector2(-1, 24)
 layout_mode = 2
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 15
 toggle_mode = true
 text = "FBM"
 
 [node name="Ridged" type="Button" parent="Fractal Container" unique_id=1498452556]
-custom_minimum_size = Vector2(150, 0)
+custom_minimum_size = Vector2(75, -1)
+custom_maximum_size = Vector2(-1, 24)
 layout_mode = 2
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 15
 toggle_mode = true
 text = "Ridged"
 
 [node name="Ping-Pong" type="Button" parent="Fractal Container" unique_id=615480835]
-custom_minimum_size = Vector2(150, 0)
+custom_minimum_size = Vector2(75, -1)
+custom_maximum_size = Vector2(-1, 24)
 layout_mode = 2
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 15
 toggle_mode = true
 button_pressed = true
 text = "Ping-Pong"
@@ -264,14 +271,16 @@ text = "Ping-Pong"
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.5
-anchor_top = 0.185
+anchor_top = 0.18300001
 anchor_right = 0.5
-anchor_bottom = 0.185
-offset_left = -74.0
-offset_top = -20.199997
-offset_right = 73.82605
-offset_bottom = 19.800003
-theme_override_font_sizes/font_size = 25
+anchor_bottom = 0.18300001
+offset_left = -43.0
+offset_top = -8.880005
+offset_right = 32.0
+offset_bottom = 4.119995
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 15
 text = "Fractal Type"
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -279,51 +288,61 @@ vertical_alignment = 1
 [node name="Archipelago function" type="HBoxContainer" parent="." unique_id=909097269]
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.508
-anchor_top = 0.38300002
-anchor_right = 0.508
-anchor_bottom = 0.38300002
-offset_left = -542.24
-offset_top = -19.76001
-offset_right = 542.76
-offset_bottom = 20.23999
-theme_override_constants/separation = 30
+anchor_left = 0.499
+anchor_top = 0.365
+anchor_right = 0.499
+anchor_bottom = 0.365
+offset_left = -314.36002
+offset_top = -13.280014
+offset_right = 300.63998
+offset_bottom = 13.599991
+theme_override_constants/separation = 5
 alignment = 1
 script = ExtResource("6_nie2e")
 
 [node name="Square Bump" type="Button" parent="Archipelago function" unique_id=1671253000]
-custom_minimum_size = Vector2(150, 0)
+custom_minimum_size = Vector2(107, 0)
+custom_maximum_size = Vector2(-1, 24)
 layout_mode = 2
-theme_override_font_sizes/font_size = 24
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 13
 toggle_mode = true
 text = "Square Bump"
 
 [node name="Euclidian Squared" type="Button" parent="Archipelago function" unique_id=46151477]
-custom_minimum_size = Vector2(150, 0)
+custom_minimum_size = Vector2(107, 0)
+custom_maximum_size = Vector2(-1, 24)
 layout_mode = 2
-theme_override_font_sizes/font_size = 24
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 13
 toggle_mode = true
 button_pressed = true
 text = "Euclidian Squared"
 
 [node name="Super Ellipse Falloff" type="Button" parent="Archipelago function" unique_id=104478814]
-custom_minimum_size = Vector2(150, 0)
+custom_minimum_size = Vector2(107, 0)
+custom_maximum_size = Vector2(-1, 24)
 layout_mode = 2
-theme_override_font_sizes/font_size = 24
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 13
 toggle_mode = true
 text = "Super Ellipse Falloff"
 
 [node name="Hyperbolic Falloff" type="Button" parent="Archipelago function" unique_id=897412799]
-custom_minimum_size = Vector2(150, 0)
+custom_minimum_size = Vector2(107, 0)
+custom_maximum_size = Vector2(-1, 24)
 layout_mode = 2
-theme_override_font_sizes/font_size = 24
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 13
 toggle_mode = true
 text = "Hyperbolic Falloff"
 
 [node name="Circle Mask" type="Button" parent="Archipelago function" unique_id=542259540]
-custom_minimum_size = Vector2(150, 0)
+custom_minimum_size = Vector2(107, 0)
+custom_maximum_size = Vector2(-1, 24)
 layout_mode = 2
-theme_override_font_sizes/font_size = 24
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 13
 toggle_mode = true
 text = "Circle Mask"
 
@@ -331,24 +350,29 @@ text = "Circle Mask"
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.5
-anchor_top = 0.326
+anchor_top = 0.29900002
 anchor_right = 0.5
-anchor_bottom = 0.326
-offset_left = -101.0
-offset_top = -19.720001
-offset_right = 105.0
-offset_bottom = 20.279999
-theme_override_font_sizes/font_size = 25
+anchor_bottom = 0.29900002
+offset_left = -131.0
+offset_top = -6.640007
+offset_right = 149.0
+offset_bottom = 7.359993
+theme_override_font_sizes/font_size = 14
 text = "Archipelago Function"
 horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="Map Preview Outline" type="PanelContainer" parent="." unique_id=1819996859]
-layout_mode = 0
-offset_left = 864.0
-offset_top = 309.0
-offset_right = 1231.0
-offset_bottom = 676.0
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.823
+anchor_top = 0.683
+anchor_right = 0.823
+anchor_bottom = 0.683
+offset_left = -86.72003
+offset_top = -86.880005
+offset_right = 87.27997
+offset_bottom = 87.119995
 theme_override_styles/panel = SubResource("StyleBoxEmpty_g1det")
 
 [node name="Panel" type="Panel" parent="Map Preview Outline" unique_id=841678223]
@@ -358,10 +382,10 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_e1fkg")
 [node name="MarginContainer" type="MarginContainer" parent="Map Preview Outline" unique_id=440888163]
 custom_maximum_size = Vector2(367, 367)
 layout_mode = 2
-theme_override_constants/margin_left = 10
-theme_override_constants/margin_top = 10
-theme_override_constants/margin_right = 10
-theme_override_constants/margin_bottom = 10
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
 
 [node name="Panel" type="Panel" parent="Map Preview Outline/MarginContainer" unique_id=1397226966]
 layout_mode = 2
@@ -370,19 +394,20 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_2e846")
 [node name="TextureRect" type="TextureRect" parent="Map Preview Outline/MarginContainer" unique_id=1503605071]
 custom_maximum_size = Vector2(347, 347)
 layout_mode = 2
+expand_mode = 1
 
 [node name="Generate" type="Button" parent="." unique_id=1514882199]
-custom_minimum_size = Vector2(150, 0)
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.15100001
 anchor_top = 0.851
 anchor_right = 0.518
 anchor_bottom = 0.9110001
-offset_left = -0.28001404
-offset_top = 0.27996826
-offset_right = 0.3947754
-offset_bottom = 0.079956055
+offset_left = 23.359993
+offset_top = -5.360016
+offset_right = -13.880005
+offset_bottom = -3.960022
+theme_override_font_sizes/font_size = 16
 theme_override_styles/normal = SubResource("StyleBoxTexture_qqwv5")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_bkmpw")
 theme_override_styles/hover = SubResource("StyleBoxTexture_q3b1s")
@@ -392,14 +417,15 @@ text = "Generate Map"
 custom_minimum_size = Vector2(120, 0)
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.15100001
-anchor_top = 0.919
-anchor_right = 0.518
+anchor_left = 0.24800001
+anchor_top = 0.91400003
+anchor_right = 0.43600002
 anchor_bottom = 0.97900003
-offset_left = 73.719986
-offset_top = 10.320007
-offset_right = -61.04004
-offset_bottom = -2.2593994
+offset_left = 0.27999878
+offset_top = -0.040008545
+offset_right = -0.040008545
+offset_bottom = -0.44000244
+theme_override_font_sizes/font_size = 16
 theme_override_styles/normal = SubResource("StyleBoxTexture_qqwv5")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_bkmpw")
 theme_override_styles/hover = SubResource("StyleBoxTexture_q3b1s")
@@ -407,12 +433,17 @@ theme_override_styles/disabled = SubResource("StyleBoxTexture_242yn")
 text = "Save Map"
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1872468014]
-layout_mode = 0
-offset_left = 44.0
-offset_top = 355.0
-offset_right = 294.0
-offset_bottom = 578.0
-theme_override_constants/separation = 50
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.18
+anchor_top = 0.637
+anchor_right = 0.18
+anchor_bottom = 0.637
+offset_left = -65.200005
+offset_top = -69.32001
+offset_right = 102.799995
+offset_bottom = 69.67999
+theme_override_constants/separation = 20
 
 [node name="Deep Water" type="HSlider" parent="VBoxContainer" unique_id=1100609450]
 layout_mode = 2
@@ -423,56 +454,74 @@ script = ExtResource("4_cm1rl")
 
 [node name="Deep Water" type="Label" parent="VBoxContainer/Deep Water" unique_id=1379650585]
 layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.044000003
-anchor_top = -2.187
-anchor_right = 0.63600004
-anchor_bottom = -1.4900001
-offset_left = 29.0
-offset_top = 10.992001
-offset_right = 28.999985
-offset_bottom = 22.173338
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -51.0
+offset_top = -11.0
+offset_right = 51.0
+offset_bottom = 2.0
+grow_horizontal = 2
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 15
 text = "Deep Water Level"
 horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="Value Label" type="Label" parent="VBoxContainer/Deep Water" unique_id=1368457983]
-layout_mode = 0
-offset_left = 103.0
-offset_top = 15.0
-offset_right = 143.0
-offset_bottom = 38.0
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -4.5
+offset_bottom = 4.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 10
 text = "0.0"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="Medium Water" type="HSlider" parent="VBoxContainer" unique_id=475129874]
 layout_mode = 2
 max_value = 1.0
 step = 0.01
-value = 0.8
+value = 0.88
 script = ExtResource("9_sxf2t")
 
 [node name="Medium Water" type="Label" parent="VBoxContainer/Medium Water" unique_id=970282618]
 layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.044000003
-anchor_top = -2.187
-anchor_right = 0.63600004
-anchor_bottom = -1.4900001
-offset_left = 27.0
-offset_top = 11.992001
-offset_right = 38.999985
-offset_bottom = 23.173338
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -58.0
+offset_top = -11.0
+offset_right = 58.0
+offset_bottom = 2.0
+grow_horizontal = 2
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 15
 text = "Medium Water Level"
 horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="Value Label" type="Label" parent="VBoxContainer/Medium Water" unique_id=678075585]
-layout_mode = 0
-offset_left = 103.0
-offset_top = 15.0
-offset_right = 143.0
-offset_bottom = 38.0
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -4.5
+offset_bottom = 4.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 10
 text = "0.0"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="Sand" type="HSlider" parent="VBoxContainer" unique_id=1799696608]
 layout_mode = 2
@@ -483,26 +532,35 @@ script = ExtResource("10_ytaa8")
 
 [node name="Sand" type="Label" parent="VBoxContainer/Sand" unique_id=1874843875]
 layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.044000003
-anchor_top = -2.187
-anchor_right = 0.63600004
-anchor_bottom = -1.4900001
-offset_left = 29.0
-offset_top = 11.992001
-offset_right = 28.999985
-offset_bottom = 23.173338
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -31.5
+offset_top = -11.0
+offset_right = 31.5
+offset_bottom = 2.0
+grow_horizontal = 2
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 15
 text = "Sand Level"
 horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="Value Label" type="Label" parent="VBoxContainer/Sand" unique_id=1150282526]
-layout_mode = 0
-offset_left = 103.0
-offset_top = 15.0
-offset_right = 143.0
-offset_bottom = 38.0
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -4.5
+offset_bottom = 4.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 10
 text = "0.0"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="Land" type="HSlider" parent="VBoxContainer" unique_id=212389240]
 layout_mode = 2
@@ -513,34 +571,48 @@ script = ExtResource("11_uyshx")
 
 [node name="Land" type="Label" parent="VBoxContainer/Land" unique_id=1784897437]
 layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.044000003
-anchor_top = -2.187
-anchor_right = 0.63600004
-anchor_bottom = -1.4900001
-offset_left = 34.0
-offset_top = 11.992001
-offset_right = 33.999985
-offset_bottom = 23.173338
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -30.5
+offset_top = -11.0
+offset_right = 30.5
+offset_bottom = 2.0
+grow_horizontal = 2
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 15
 text = "Land Level"
 horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="Value Label" type="Label" parent="VBoxContainer/Land" unique_id=56136052]
-layout_mode = 0
-offset_left = 103.0
-offset_top = 15.0
-offset_right = 143.0
-offset_bottom = 38.0
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -4.5
+offset_bottom = 4.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 10
 text = "0.0"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="VBoxContainer2" type="VBoxContainer" parent="." unique_id=77854030]
-layout_mode = 0
-offset_left = 543.0
-offset_top = 355.0
-offset_right = 793.0
-offset_bottom = 599.0
-theme_override_constants/separation = 50
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.53000003
+anchor_top = 0.63100004
+anchor_right = 0.53000003
+anchor_bottom = 0.63100004
+offset_left = -84.20001
+offset_top = -67.16002
+offset_right = 84.79999
+offset_bottom = 66.83998
+theme_override_constants/separation = 20
 
 [node name="Center Gradient" type="HSlider" parent="VBoxContainer2" unique_id=1541286540]
 layout_mode = 2
@@ -551,26 +623,35 @@ script = ExtResource("12_wf6du")
 
 [node name="Center Gradient" type="Label" parent="VBoxContainer2/Center Gradient" unique_id=1378964664]
 layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.044000003
-anchor_top = -2.187
-anchor_right = 0.63600004
-anchor_bottom = -1.4900001
-offset_left = 37.0
-offset_top = 11.992001
-offset_right = 36.999985
-offset_bottom = 23.173338
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -18.0
+offset_bottom = -6.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 15
 text = "Center Gradient"
 horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="Value Label" type="Label" parent="VBoxContainer2/Center Gradient" unique_id=1560686711]
-layout_mode = 0
-offset_left = 106.0
-offset_top = 15.0
-offset_right = 146.0
-offset_bottom = 38.0
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -4.5833335
+offset_bottom = 4.5833335
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 10
 text = "0.0"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="Gradient Extent" type="HSlider" parent="VBoxContainer2" unique_id=150239217]
 layout_mode = 2
@@ -581,26 +662,35 @@ script = ExtResource("13_qc3j5")
 
 [node name="Gradient Extent" type="Label" parent="VBoxContainer2/Gradient Extent" unique_id=484817949]
 layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.044000003
-anchor_top = -2.187
-anchor_right = 0.63600004
-anchor_bottom = -1.4900001
-offset_left = 37.0
-offset_top = 11.992001
-offset_right = 36.999985
-offset_bottom = 23.173338
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -18.0
+offset_bottom = -6.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 15
 text = "Gradient Extent"
 horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="Value Label" type="Label" parent="VBoxContainer2/Gradient Extent" unique_id=1707859826]
-layout_mode = 0
-offset_left = 106.0
-offset_top = 15.0
-offset_right = 146.0
-offset_bottom = 38.0
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -4.5833335
+offset_bottom = 4.5833335
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 10
 text = "0.0"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="Archipelago Radius" type="HSlider" parent="VBoxContainer2" unique_id=1521582975]
 layout_mode = 2
@@ -611,26 +701,35 @@ script = ExtResource("14_2quqm")
 
 [node name="Radius" type="Label" parent="VBoxContainer2/Archipelago Radius" unique_id=647705141]
 layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.044000003
-anchor_top = -2.187
-anchor_right = 0.63600004
-anchor_bottom = -1.4900001
-offset_left = 31.0
-offset_top = 11.992001
-offset_right = 30.999985
-offset_bottom = 23.173338
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -18.0
+offset_bottom = -6.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 15
 text = "Archipelago Radius"
 horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="Value Label" type="Label" parent="VBoxContainer2/Archipelago Radius" unique_id=1681129178]
-layout_mode = 0
-offset_left = 106.0
-offset_top = 15.0
-offset_right = 146.0
-offset_bottom = 38.0
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -4.5833335
+offset_bottom = 4.5833335
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 10
 text = "0.0"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="Land Border Variation" type="HSlider" parent="VBoxContainer2" unique_id=902142168]
 layout_mode = 2
@@ -641,33 +740,42 @@ script = ExtResource("15_45f6k")
 
 [node name="Land" type="Label" parent="VBoxContainer2/Land Border Variation" unique_id=2010951864]
 layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.044000003
-anchor_top = -2.187
-anchor_right = 0.63600004
-anchor_bottom = -1.4900001
-offset_left = 23.0
-offset_top = 11.992001
-offset_right = 45.999985
-offset_bottom = 23.173338
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -18.0
+offset_bottom = -6.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 15
 text = "Land Border Variation"
 horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="Value Label" type="Label" parent="VBoxContainer2/Land Border Variation" unique_id=1770314192]
-layout_mode = 0
-offset_left = 106.0
-offset_top = 15.0
-offset_right = 146.0
-offset_bottom = 38.0
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -4.5833335
+offset_bottom = 4.5833335
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 10
 text = "0.0"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="Exit" type="Button" parent="." unique_id=1801240526]
 layout_mode = 0
-offset_left = 1225.0
-offset_top = 19.0
-offset_right = 1233.0
-offset_bottom = 27.0
+offset_left = 606.0
+offset_top = 10.000003
+offset_right = 610.8382
+offset_bottom = 14.838183
 scale = Vector2(4.960533, 4.960533)
 theme_override_styles/normal = SubResource("StyleBoxTexture_wf6du")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_wqcou")
@@ -678,21 +786,28 @@ script = ExtResource("17_45f6k")
 libraries/ = SubResource("AnimationLibrary_0jpsa")
 
 [node name="Map Saved popup" type="Panel" parent="." unique_id=1670652066]
-visible = false
 layout_mode = 0
-offset_left = 366.0
-offset_top = 60.5
-offset_right = 508.59998
-offset_bottom = 106.5
+offset_left = 170.0
+offset_top = 280.0
+offset_right = 252.15
+offset_bottom = 306.5
 pivot_offset = Vector2(0, -200)
 theme_override_styles/panel = SubResource("StyleBoxTexture_e1fkg")
 
 [node name="Label" type="Label" parent="Map Saved popup" unique_id=994405456]
-layout_mode = 0
-offset_left = 27.0
-offset_top = 12.0
-offset_right = 116.0
-offset_bottom = 35.0
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -32.075012
+offset_top = -5.75
+offset_right = 56.924988
+offset_bottom = 17.25
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 12
 text = "Map Saved!"
 
 [connection signal="pressed" from="Noise container/Perlin" to="Noise container" method="_on_perlin_pressed"]

@@ -21,12 +21,18 @@ func is_hovered() -> void:
 		else:
 			arr[i].get_child(0).scale = Vector2(1, 1)
 
-func _on_inventory_pressed() -> void:
-	if Global.inventory_open == false:
-		add_child(Global.inventory_scene.instantiate())
-
-
 # Inventory
+func _on_inventory_pressed() -> void:
+	if Global.inventory_open == true:
+		#var inv = get_tree().get_first_node_in_group("Inventory")
+		SignalBus.inv_key_pressed.emit()
+		Global.inventory_open = false
+	elif Global.inventory_open == false:
+		var inv = Global.inventory_scene.instantiate()
+		add_child(inv)
+		inv.add_to_group("Inventory")
+		Global.inventory_open = true
+
 func _on_inventory_button_down() -> void:
 	inventory.get_child(0).position.y += 5
 

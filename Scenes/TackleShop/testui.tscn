@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://2yabj3cg3jjk"]
 
 [ext_resource type="Script" uid="uid://duf81hvagktu2" path="res://Scripts/TackleShop/tackle_shop_interior.gd" id="1_rugda"]
-[ext_resource type="Theme" uid="uid://ddb2sunsxx6wp" path="res://Assets/Themes/new_theme.tres" id="3_hknlx"]
 [ext_resource type="Texture2D" uid="uid://te6d8jiwif3y" path="res://Assets/Sprites/Environment/TackleShop/test_shop.png" id="4_xelk7"]
 [ext_resource type="Texture2D" uid="uid://5jken66nj46s" path="res://Assets/Sprites/Buttons/ExitButton.png" id="5_u7m80"]
 [ext_resource type="Script" uid="uid://bev3j0uqjep4g" path="res://Scripts/TackleShop/ShopExitButton.gd" id="6_qsiub"]
@@ -59,17 +58,20 @@ _data = {
 &"TransOut": SubResource("Animation_xelk7")
 }
 
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_vrs3o"]
-
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8hmf1"]
 bg_color = Color(0.28627452, 0.1764706, 0.023529412, 1)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_e1fkg"]
 texture = ExtResource("4_xelk7")
 
+[sub_resource type="LabelSettings" id="LabelSettings_vt2jy"]
+font_size = 18
+outline_size = 4
+outline_color = Color(0, 0, 0, 1)
+
 [sub_resource type="LabelSettings" id="LabelSettings_e1fkg"]
-font_size = 22
-outline_size = 5
+font_size = 18
+outline_size = 4
 outline_color = Color(0, 0, 0, 1)
 
 [node name="Shop_UI" type="CanvasLayer" unique_id=1498304050]
@@ -91,35 +93,17 @@ script = ExtResource("1_rugda")
 lure_container = NodePath("Control/HBoxContainer")
 bait_container = NodePath("Control2/HBoxContainer")
 
-[node name="PanelContainer" type="PanelContainer" parent="Control" unique_id=1223099016]
+[node name="MarginContainer2" type="MarginContainer" parent="Control" unique_id=628510023]
 layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -498.0
-offset_top = -291.0
-offset_right = 507.81226
-offset_bottom = 288.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_styles/panel = SubResource("StyleBoxEmpty_vrs3o")
-
-[node name="BoxOutline" type="Panel" parent="Control/PanelContainer" unique_id=770371900]
-layout_mode = 2
-theme = ExtResource("3_hknlx")
-
-[node name="MarginContainer2" type="MarginContainer" parent="Control" unique_id=628510023]
-layout_mode = 0
-offset_left = 236.98022
-offset_top = 128.0
-offset_right = 1043.0198
-offset_bottom = 592.0
-theme_override_constants/margin_left = 15
-theme_override_constants/margin_top = 15
-theme_override_constants/margin_right = 15
-theme_override_constants/margin_bottom = 15
+theme_override_constants/margin_left = 80
+theme_override_constants/margin_top = 50
+theme_override_constants/margin_right = 80
+theme_override_constants/margin_bottom = 50
 
 [node name="Dark Brown Outline" type="PanelContainer" parent="Control/MarginContainer2" unique_id=1590647963]
 layout_mode = 2
@@ -152,28 +136,33 @@ grow_vertical = 2
 
 [node name="Label" type="Label" parent="Control/Control" unique_id=1235131577]
 layout_mode = 1
-offset_left = -217.0
-offset_top = -77.0
-offset_right = -158.0
-offset_bottom = -46.291656
+anchors_preset = -1
+anchor_left = -2.637
+anchor_top = -0.67300004
+anchor_right = -2.637
+anchor_bottom = -0.67300004
+offset_left = -29.519997
+offset_top = -10.079998
+offset_right = 29.480003
+offset_bottom = 10.086668
 text = "Lures"
-label_settings = SubResource("LabelSettings_e1fkg")
+label_settings = SubResource("LabelSettings_vt2jy")
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="HBoxContainer" type="HBoxContainer" parent="Control/Control" unique_id=38876754]
 layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -403.0
-offset_top = -64.0
-offset_right = -191.0
-offset_bottom = -12.0
+anchors_preset = -1
+anchor_left = -2.6710002
+anchor_right = -2.6710002
+offset_left = -67.15999
+offset_top = -20.000004
+offset_right = 5.8389435
+offset_bottom = 1.5652161
 grow_horizontal = 2
 grow_vertical = 2
 scale = Vector2(1.84, 1.84)
-alignment = 1
+theme_override_constants/separation = 26
 
 [node name="Control2" type="Control" parent="Control" unique_id=926249685]
 layout_mode = 1
@@ -191,28 +180,35 @@ grow_vertical = 2
 
 [node name="Label" type="Label" parent="Control/Control2" unique_id=1843156017]
 layout_mode = 1
-offset_left = -210.0
-offset_top = 56.0
-offset_right = -151.0
-offset_bottom = 86.70834
+anchors_preset = -1
+anchor_left = -2.6620002
+anchor_top = 1.2090001
+anchor_right = -2.6620002
+anchor_bottom = 1.2090001
+offset_left = -29.519989
+offset_top = -15.360004
+offset_right = 29.480011
+offset_bottom = 15.348339
 text = "Bait"
 label_settings = SubResource("LabelSettings_e1fkg")
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="HBoxContainer" type="HBoxContainer" parent="Control/Control2" unique_id=1406031158]
 layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -403.0
-offset_top = 63.0
-offset_right = -191.0
-offset_bottom = 115.0
+anchors_preset = -1
+anchor_left = -2.696
+anchor_top = 1.9940001
+anchor_right = -2.696
+anchor_bottom = 1.9940001
+offset_left = -67.159996
+offset_top = -23.760002
+offset_right = 5.840004
+offset_bottom = -2.2600021
 grow_horizontal = 2
 grow_vertical = 2
 scale = Vector2(1.84, 1.84)
-alignment = 1
+theme_override_constants/separation = 30
 
 [node name="Control3" type="Control" parent="Control" unique_id=1786666080]
 anchors_preset = 0
@@ -221,18 +217,21 @@ offset_bottom = 40.0
 
 [node name="Label" type="Label" parent="Control/Control3" unique_id=1128223191]
 layout_mode = 0
-offset_left = 857.0
-offset_top = 519.0
-offset_right = 934.0
-offset_bottom = 542.0
+offset_left = 437.0
+offset_top = 271.0
+offset_right = 514.0
+offset_bottom = 294.0
 
 [node name="Button" type="Button" parent="Control" unique_id=945605023]
-layout_mode = 0
-offset_left = 1049.0
-offset_top = 94.0
-offset_right = 1072.0
-offset_bottom = 115.0
-scale = Vector2(2.5621123, 3.1221206)
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -95.0
+offset_top = 50.0
+offset_right = -80.0
+offset_bottom = 63.0
+grow_horizontal = 0
 icon = ExtResource("5_u7m80")
 icon_alignment = 1
 script = ExtResource("6_qsiub")

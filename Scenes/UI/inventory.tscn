@@ -76,7 +76,7 @@ corner_radius_top_right = 15
 corner_radius_bottom_right = 15
 corner_radius_bottom_left = 15
 
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_qeuat"]
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_t62he"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2e846"]
 bg_color = Color(0.68399996, 0.7334, 0.76, 0.8039216)
@@ -86,6 +86,7 @@ corner_radius_bottom_right = 15
 corner_radius_bottom_left = 15
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ic2qw"]
+bg_color = Color(0.6, 0.6, 0.6, 0.59607846)
 corner_radius_top_left = 10
 corner_radius_top_right = 10
 corner_radius_bottom_right = 10
@@ -94,6 +95,7 @@ expand_margin_left = 4.0
 expand_margin_right = 4.0
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yyv02"]
+bg_color = Color(0.6, 0.6, 0.6, 0.5647059)
 corner_radius_top_left = 10
 corner_radius_top_right = 10
 corner_radius_bottom_right = 10
@@ -108,61 +110,60 @@ libraries/ = SubResource("AnimationLibrary_2lqwa")
 
 [node name="Control" type="Control" parent="." unique_id=407086378]
 layout_mode = 3
-anchor_left = 0.47500002
-anchor_top = 0.5
-anchor_right = 0.47500002
-anchor_bottom = 0.5
-offset_left = -473.0
-offset_top = -275.0
-offset_right = 167.0
-offset_bottom = 85.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 59.0
+offset_top = 62.0
+offset_right = -219.89368
+offset_bottom = -94.877686
 scale = Vector2(1.4769428, 1.4769428)
 script = ExtResource("1_osrsm")
 
 [node name="PanelContainer" type="PanelContainer" parent="Control" unique_id=799772374]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxEmpty_11mti")
 
 [node name="Green" type="Panel" parent="Control/PanelContainer" unique_id=279589555]
-custom_minimum_size = Vector2(640, 360)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_e1fkg")
 
-[node name="MarginContainer" type="MarginContainer" parent="Control" unique_id=663767723]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
-scale = Vector2(0.95307916, 0.92121214)
+[node name="MarginContainer" type="MarginContainer" parent="Control/PanelContainer" unique_id=663767723]
+layout_mode = 2
 theme_override_constants/margin_left = 15
 theme_override_constants/margin_top = 15
 theme_override_constants/margin_right = 15
 theme_override_constants/margin_bottom = 15
 
-[node name="White" type="Panel" parent="Control/MarginContainer" unique_id=2042833959]
-custom_minimum_size = Vector2(640, 360)
+[node name="White" type="Panel" parent="Control/PanelContainer/MarginContainer" unique_id=2042833959]
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_8hmf1")
 
 [node name="TabContainer" type="TabContainer" parent="Control" unique_id=2035846426]
 layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 59.582535
-offset_top = 18.281006
-offset_right = 59.58252
-offset_bottom = 18.281006
+anchors_preset = -1
+anchor_left = 0.91800004
+anchor_top = 0.22000001
+anchor_right = 0.91800004
+anchor_bottom = 0.22000001
+offset_left = -177.79974
+offset_top = 4.0624313
+offset_right = -83.431335
+offset_bottom = 27.17588
 grow_horizontal = 2
 grow_vertical = 2
 scale = Vector2(0.9183741, 0.90809906)
 theme = ExtResource("2_osrsm")
 theme_override_colors/font_selected_color = Color(0.24649334, 0.38, 0.121599995, 1)
-theme_override_constants/side_margin = 17
+theme_override_constants/side_margin = 12
 theme_override_constants/tab_separation = 18
-theme_override_constants/outline_size = 3
-theme_override_styles/panel = SubResource("StyleBoxEmpty_qeuat")
+theme_override_constants/outline_size = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_t62he")
 current_tab = 0
 
 [node name="Bait" type="GridContainer" parent="Control/TabContainer" unique_id=895863440]
@@ -179,49 +180,64 @@ script = ExtResource("3_osrsm")
 metadata/_tab_index = 1
 
 [node name="Panel" type="Panel" parent="Control" unique_id=1523000112]
-layout_mode = 0
-offset_left = 28.437115
-offset_top = 193.64325
-offset_right = 607.33563
-offset_bottom = 335.82886
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 4.0624456
+offset_top = -25.05175
+offset_right = 4.0624456
+offset_bottom = -25.05175
+grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_2e846")
 script = ExtResource("5_yyv02")
 
 [node name="Item Name" type="Label" parent="Control/Panel" unique_id=1411595909]
 layout_mode = 0
-offset_left = 40.624466
-offset_top = 25.051746
-offset_right = 166.56027
-offset_bottom = 53.48885
+offset_left = 25.05175
+offset_top = 33.17664
+offset_right = 136.09193
+offset_bottom = 52.811802
 theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 10
 theme_override_styles/normal = SubResource("StyleBoxFlat_ic2qw")
 horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="Description" type="Label" parent="Control/Panel" unique_id=35277046]
 layout_mode = 0
-offset_left = 20.31223
-offset_top = 56.874252
-offset_right = 287.75656
-offset_bottom = 124.58168
+offset_left = 17.603931
+offset_top = 55.520096
+offset_right = 318.22495
+offset_bottom = 103.59238
 theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 12
 theme_override_styles/normal = SubResource("StyleBoxFlat_yyv02")
-horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="Control" type="Control" parent="Control" unique_id=34428537]
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -22.042511
+offset_top = 2.0312228
+offset_right = -7.447815
+offset_bottom = 16.62592
+grow_horizontal = 0
 
 [node name="Button" type="Button" parent="Control/Control" unique_id=1719938836]
-layout_mode = 0
-offset_left = 580.9298
-offset_top = 17.603935
-offset_right = 601.77057
-offset_bottom = 43.603935
-scale = Vector2(1.5512953, 1.3427476)
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -15.271778
+offset_top = 1.3541486
+offset_right = -2.271778
+offset_bottom = 14.354149
+grow_horizontal = 0
 theme_override_font_sizes/font_size = 14
-text = " X"
+text = " "
 script = ExtResource("7_14o23")
 
 [connection signal="animation_finished" from="AnimationPlayer" to="Control/Control/Button" method="_on_animation_player_animation_finished"]

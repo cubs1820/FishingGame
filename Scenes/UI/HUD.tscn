@@ -11,27 +11,28 @@
 [node name="HUD" type="CanvasLayer" unique_id=1487610423]
 
 [node name="HUD container" type="PanelContainer" parent="." unique_id=1869714662]
-anchors_preset = -1
-anchor_left = 0.18400002
-anchor_top = 0.91600007
-anchor_right = 0.18400002
-anchor_bottom = 0.91600007
-offset_left = -215.52002
-offset_top = -97.52002
-offset_right = 216.47998
-offset_bottom = 48.47998
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -81.0
+offset_top = -65.0
+offset_right = 89.0
+offset_bottom = -15.0
+grow_horizontal = 2
+grow_vertical = 0
 theme_override_styles/panel = SubResource("StyleBoxEmpty_e1fkg")
 script = ExtResource("1_ykvyr")
 
 [node name="HBoxContainer" type="HBoxContainer" parent="HUD container" unique_id=1932320857]
 layout_mode = 2
-size_flags_vertical = 4
 focus_mode = 3
-theme_override_constants/separation = 25
+theme_override_constants/separation = 10
 alignment = 1
 
 [node name="Map Button" type="Button" parent="HUD container/HBoxContainer" unique_id=1457699232]
-custom_minimum_size = Vector2(110, 110)
+custom_minimum_size = Vector2(50, 50)
 layout_mode = 2
 focus_mode = 3
 
@@ -42,18 +43,18 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -40.0
-offset_top = -39.0
-offset_right = 40.0
-offset_bottom = 29.0
+offset_left = -16.0
+offset_top = -18.0
+offset_right = 16.0
+offset_bottom = 14.0
 grow_horizontal = 2
 grow_vertical = 2
-pivot_offset = Vector2(41, 35)
+rotation = 1.5707964
+pivot_offset = Vector2(16, 16)
 texture = ExtResource("1_4bm6u")
 
 [node name="Inventory" type="Button" parent="HUD container/HBoxContainer" unique_id=975353073]
-custom_minimum_size = Vector2(110, 110)
-custom_maximum_size = Vector2(-1, 130)
+custom_minimum_size = Vector2(50, 50)
 layout_mode = 2
 focus_mode = 3
 
@@ -64,17 +65,17 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -47.0
-offset_top = -38.0
-offset_right = 47.0
-offset_bottom = 38.0
+offset_left = -16.0
+offset_top = -16.0
+offset_right = 16.0
+offset_bottom = 16.0
 grow_horizontal = 2
 grow_vertical = 2
-pivot_offset = Vector2(47, 38)
+pivot_offset = Vector2(16, 16)
 texture = ExtResource("3_lelo4")
 
 [node name="Quest Log" type="Button" parent="HUD container/HBoxContainer" unique_id=233454467]
-custom_minimum_size = Vector2(110, 120)
+custom_minimum_size = Vector2(50, 50)
 layout_mode = 2
 focus_mode = 3
 
@@ -85,14 +86,13 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -30.0
-offset_top = -39.0
-offset_right = 30.0
-offset_bottom = 30.0
+offset_left = -12.0
+offset_top = -14.0
+offset_right = 12.0
+offset_bottom = 14.0
 grow_horizontal = 2
 grow_vertical = 2
-scale = Vector2(1.1877269, 1.1877269)
-pivot_offset = Vector2(30, 31)
+pivot_offset = Vector2(12, 14)
 texture = ExtResource("4_1ree7")
 flip_v = true
 
@@ -103,13 +103,13 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -88.0
-offset_top = 80.0
-offset_right = -56.0
-offset_bottom = 112.0
+offset_left = -61.0
+offset_top = -16.0
+offset_right = -29.0
+offset_bottom = 16.0
 grow_horizontal = 2
 grow_vertical = 2
-scale = Vector2(6.3052707, 6.3052707)
+scale = Vector2(4, 4)
 size_flags_horizontal = 3
 size_flags_vertical = 3
 

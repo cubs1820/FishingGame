@@ -28,7 +28,7 @@ func enter():
 	main = get_tree().get_first_node_in_group("Main")
 	bobber = get_tree().get_first_node_in_group("Bobber")
 	main.add_child(topdeck)
-	topdeck.get_child(0).global_position = player.global_position - Vector2(640, 360)
+	topdeck.get_child(0).global_position = player.global_position - Vector2(320, 180)
 	
 	fish.velocity = Vector2.ZERO
 

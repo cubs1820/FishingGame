@@ -11,9 +11,9 @@ bg_color = Color(0.011764706, 0.09803922, 0.25882354, 1)
 bg_color = Color(0.007843138, 0.06666667, 0.16862746, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_1q72q"]
-font_size = 36
-outline_size = 20
-outline_color = Color(0.38, 0.3705, 0.323, 1)
+font_size = 25
+outline_size = 5
+outline_color = Color(0.1882353, 0.1882353, 0.1882353, 1)
 
 [sub_resource type="Animation" id="Animation_40rj4"]
 length = 0.001
@@ -145,43 +145,57 @@ visible = false
 script = ExtResource("1_383cv")
 
 [node name="PanelContainer" type="PanelContainer" parent="." unique_id=646227722]
-offset_left = 1030.0
-offset_top = 33.0
-offset_right = 1249.0
-offset_bottom = 409.0
+anchors_preset = -1
+anchor_left = 0.873
+anchor_top = 0.047000002
+anchor_right = 0.873
+anchor_bottom = 0.047000002
+offset_left = -68.72003
+offset_top = 0.07999992
+offset_right = 68.27997
+offset_bottom = 162.08
 theme_override_styles/panel = SubResource("StyleBoxEmpty_e1fkg")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer" unique_id=1742101598]
+custom_maximum_size = Vector2(140, -1)
 layout_mode = 2
 
 [node name="Settings" type="Button" parent="PanelContainer/VBoxContainer" unique_id=1737093183]
-custom_minimum_size = Vector2(225, 45)
+custom_minimum_size = Vector2(0, 30)
 layout_mode = 2
+theme_override_font_sizes/font_size = 18
 text = "Settings"
 
 [node name="Save" type="Button" parent="PanelContainer/VBoxContainer" unique_id=1982992804]
-custom_minimum_size = Vector2(225, 45)
+custom_minimum_size = Vector2(0, 30)
 layout_mode = 2
+theme_override_font_sizes/font_size = 18
 text = "Save"
 
 [node name="Quit" type="Button" parent="PanelContainer/VBoxContainer" unique_id=330695125]
-custom_minimum_size = Vector2(225, 45)
+custom_minimum_size = Vector2(0, 30)
 layout_mode = 2
+theme_override_font_sizes/font_size = 18
 text = "Quit"
 
 [node name="Quit Window" type="Control" parent="." unique_id=1156201090]
 visible = false
 layout_mode = 3
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
+anchor_left = 0.5
+anchor_top = 0.47200003
+anchor_right = 0.5
+anchor_bottom = 0.47200003
+offset_left = -320.0
+offset_top = -169.92001
+offset_right = -280.0
+offset_bottom = -129.92001
 
 [node name="PanelContainer" type="PanelContainer" parent="Quit Window" unique_id=1500208751]
 layout_mode = 0
-offset_left = 345.47565
-offset_top = 239.0
-offset_right = 913.0
-offset_bottom = 432.0
+offset_left = 107.0
+offset_top = 111.0
+offset_right = 545.0
+offset_bottom = 242.0
 
 [node name="Outline" type="Panel" parent="Quit Window/PanelContainer" unique_id=428053077]
 layout_mode = 2
@@ -189,21 +203,17 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_383cv")
 
 [node name="MarginContainer" type="MarginContainer" parent="Quit Window/PanelContainer" unique_id=1132962521]
 layout_mode = 2
-theme_override_constants/margin_left = 20
-theme_override_constants/margin_top = 20
-theme_override_constants/margin_right = 20
-theme_override_constants/margin_bottom = 20
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
 
 [node name="Panel" type="Panel" parent="Quit Window/PanelContainer/MarginContainer" unique_id=2118427454]
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_40rj4")
 
-[node name="Label" type="Label" parent="Quit Window" unique_id=1002364886]
-layout_mode = 0
-offset_left = 429.47565
-offset_top = 282.0
-offset_right = 827.47565
-offset_bottom = 316.0
+[node name="Label" type="Label" parent="Quit Window/PanelContainer/MarginContainer" unique_id=1002364886]
+layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 0
 text = "Quit to Menu or Desktop?"
@@ -213,29 +223,26 @@ vertical_alignment = 1
 
 [node name="Menu" type="Button" parent="Quit Window" unique_id=1166226984]
 layout_mode = 0
-offset_left = 427.0
-offset_top = 341.0
-offset_right = 549.14404
-offset_bottom = 385.0
-theme_override_font_sizes/font_size = 24
+offset_left = 157.0
+offset_top = 173.0
+offset_right = 256.93604
+offset_bottom = 209.0
 text = "Menu"
 
 [node name="Desktop" type="Button" parent="Quit Window" unique_id=466262654]
 layout_mode = 0
-offset_left = 559.0
-offset_top = 340.0
-offset_right = 681.14404
-offset_bottom = 384.0
-theme_override_font_sizes/font_size = 24
+offset_left = 266.0
+offset_top = 172.0
+offset_right = 368.71204
+offset_bottom = 209.0
 text = "Desktop"
 
 [node name="Return" type="Button" parent="Quit Window" unique_id=1200870560]
 layout_mode = 0
-offset_left = 691.0
-offset_top = 340.0
-offset_right = 813.14404
-offset_bottom = 384.0
-theme_override_font_sizes/font_size = 24
+offset_left = 380.0
+offset_top = 172.0
+offset_right = 482.71204
+offset_bottom = 209.0
 text = "Return"
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1561959186]

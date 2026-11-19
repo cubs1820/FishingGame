@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://bnc0wc0bguvc0" path="res://Scripts/UI/inv_slot.gd" id="1_cqlbc"]
 
 [node name="Panel" type="Panel" unique_id=55529450]
-custom_minimum_size = Vector2(90, 155)
+custom_minimum_size = Vector2(50, 75)
 offset_right = 40.0
 offset_bottom = 40.0
 script = ExtResource("1_cqlbc")

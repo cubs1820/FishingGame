@@ -19,7 +19,7 @@ func fill_inventory():
 		get_child(i).item_cost = 0
 		get_child(i).item_count = 0
 		get_child(i).has_item = false
-	if TestSaveload.map.dict_inventory["Bait"].is_empty():#Global.Data.dict_inventory["Bait"].is_empty():
+	if TestSaveload.map.dict_inventory["Bait"].is_empty():
 		for i in num_slots:
 			get_child(i).item_name = ""
 			get_child(i).item_description = ""
