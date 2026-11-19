@@ -249,6 +249,7 @@ scale = Vector2(0.5101625, 0.64557606)
 sprite_frames = SubResource("SpriteFrames_43msf")
 animation = &"smack"
 frame = 4
+frame_progress = 1.0
 
 [node name="Pegleg smack" type="AnimatedSprite2D" parent="Top of Deck2" unique_id=1199756399]
 visible = false

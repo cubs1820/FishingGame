@@ -31,7 +31,7 @@ func reel_on_fish_caught(value) -> void:
 	is_fish_caught = value
 
 func reel_on_fish_lost() -> void:
-	state_machine.change_state("reelstate")
+	Input.action_press("Reel")
 
 func update(_delta : float):
 	if is_fish_caught == true:
