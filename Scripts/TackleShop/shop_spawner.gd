@@ -9,9 +9,11 @@ var spawned_shops : int = 0
 var num_of_shops_to_spawn : int = 15
 var spawned_shop_locations : Array = []
 
+# Change shop spawn func to avoid each shops no spawn zone instead of the garbage func that is used now
 
 func _ready() -> void:
 	SignalBus.sand_tiles.connect(get_sand_data)
+	
 
 func _process(_delta: float) -> void:
 	fish_shop_spawn()
@@ -19,7 +21,7 @@ func _process(_delta: float) -> void:
 func get_sand_data(sand_array : Array):
 	sand = sand_array
 
-func pick_sand():
+func pick_sand() -> Vector2:
 	var possible_spawn = sand.pick_random()
 	possible_spawn.x *= Global.tilesize
 	possible_spawn.y *= Global.tilesize
@@ -51,7 +53,7 @@ func spawn_shop() -> void:
 	var possible_spawn = pick_sand()
 	if pos_in_area(possible_spawn):
 		spawned_shop_locations.append(possible_spawn)
-		if num_of_shops_to_spawn == 0:
+		if spawned_shops == 0:
 			shop = Global.tackle_shop.instantiate()
 			shop.global_position = possible_spawn
 			TestSaveload.map.shops.append(shop.position)
@@ -65,7 +67,6 @@ func spawn_shop() -> void:
 				TestSaveload.map.shops.append(shop.position)
 				spawned_shops_node.add_child(shop)
 				spawned_shops += 1
-
 
 func fish_shop_spawn_from_save() -> void:
 	for i in TestSaveload.map.shops.size():

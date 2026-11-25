@@ -26,6 +26,7 @@
 [ext_resource type="Texture2D" uid="uid://cnjcv3rpchilo" path="res://Assets/Sprites/Environment/Land/wang_land.png" id="24_neg2b"]
 [ext_resource type="PackedScene" uid="uid://ddllm45axuc3y" path="res://Scenes/Fish Scenes/fish_spawner.tscn" id="25_v2nl5"]
 [ext_resource type="PackedScene" uid="uid://8bsidxhjex5y" path="res://Scenes/TackleShop/shop_button.tscn" id="27_54nrm"]
+[ext_resource type="PackedScene" uid="uid://yngk2m7vbhfo" path="res://Scenes/SushiShop/sushi_shop_spawner.tscn" id="28_hpc6h"]
 [ext_resource type="PackedScene" uid="uid://cdusj755mcwe4" path="res://Scenes/UI/HUD.tscn" id="29_6vcvc"]
 [ext_resource type="Script" uid="uid://cs2csxw170htc" path="res://Scripts/player_spawn_area.gd" id="45_kqrg6"]
 [ext_resource type="PackedScene" uid="uid://7qgtc1rv5qe0" path="res://Scenes/UI/in_game_menu.tscn" id="47_s8vy0"]
@@ -374,7 +375,7 @@ metadata/_custom_type_script = "uid://defh5v31crehn"
 
 [node name="MoveState" type="Node" parent="Player/StateMachine" unique_id=1450206972]
 script = ExtResource("12_2daye")
-max_speed = 120.0
+max_speed = 400.0
 metadata/_custom_type_script = "uid://corg45eo7fw3"
 
 [node name="CastState" type="Node" parent="Player/StateMachine" unique_id=2128336812]
@@ -436,6 +437,8 @@ tile_set = SubResource("TileSet_neg2b")
 [node name="FishSpawner" parent="." unique_id=235517949 instance=ExtResource("25_v2nl5")]
 
 [node name="ShopSpawner" parent="." unique_id=563906231 groups=["TackleShops"] instance=ExtResource("52_54nrm")]
+
+[node name="SushiShopSpawner" parent="." unique_id=1101671207 instance=ExtResource("28_hpc6h")]
 
 [node name="Player Spawn Area" type="Area2D" parent="." unique_id=1956767762]
 collision_layer = 0

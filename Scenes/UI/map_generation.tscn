@@ -786,6 +786,7 @@ script = ExtResource("17_45f6k")
 libraries/ = SubResource("AnimationLibrary_0jpsa")
 
 [node name="Map Saved popup" type="Panel" parent="." unique_id=1670652066]
+visible = false
 layout_mode = 0
 offset_left = 170.0
 offset_top = 280.0

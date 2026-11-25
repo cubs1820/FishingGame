@@ -55,3 +55,5 @@ var map_open : bool = false
 var moving : bool = false
 
 var in_game_menu_scene = preload("res://Scenes/UI/in_game_menu.tscn")
+
+var sushi_shop_scene = preload("res://Scenes/SushiShop/sushi_shop.tscn")

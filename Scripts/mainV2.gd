@@ -29,7 +29,8 @@ var land : Array = []
 var sand : Array = []
 
 var shop
-var translated : int = 0
+var tackle_translated : int = 0
+var sushi_translated : int = 0
 
 var mouse_pos : Vector2 = DisplayServer.mouse_get_position()
 var cast_state : bool
@@ -75,7 +76,7 @@ func _ready() -> void:
 	camera.position_smoothing_enabled = false
 	map_array = TestSaveload.map.map_array
 	shop_button.hide()
-	translated = 0
+	tackle_translated = 0
 
 func start_generation() -> void:
 	process_mode = Node.PROCESS_MODE_DISABLED
@@ -92,6 +93,7 @@ func start_generation() -> void:
 	SignalBus.player_entered_shop_zone.connect(show_shop_text)
 	SignalBus.pass_shop_identity.connect(get_shop_id)
 	SignalBus.shops_spawned.connect(translate_shop_position)
+	SignalBus.sushi_shop_spawned.connect(translate_sushi_shop_position)
 	process_mode = Node.PROCESS_MODE_INHERIT
 
 func _shortcut_input(_event: InputEvent) -> void:
@@ -131,8 +133,10 @@ func _shortcut_input(_event: InputEvent) -> void:
 			SignalBus.inv_key_pressed.emit()
 
 func _process(_delta):
-	if translated == 1 && SignalBus.shops_spawned.is_connected(translate_shop_position):
+	if tackle_translated == 1 && SignalBus.shops_spawned.is_connected(translate_shop_position):
 		SignalBus.shops_spawned.disconnect(translate_shop_position)
+	if sushi_translated == 1 && SignalBus.sushi_shop_spawned.is_connected(translate_sushi_shop_position):
+		SignalBus.sushi_shop_spawned.disconnect(translate_sushi_shop_position)
 
 func generate_biomes(w, h):
 	terrain.resize(w * h)
@@ -173,6 +177,7 @@ func generate_biomes(w, h):
 	await build_wang_layers(w, h)
 	#camera.position_smoothing_enabled = true
 	SignalBus.sand_tiles.emit(sand)
+	SignalBus.land_tiles.emit(land)
 
 func get_spawn() -> void:
 	var attempts : int = 0
@@ -243,15 +248,23 @@ func water_depth(e: float) -> String:
 	else:
 		return "Error in water depth func"
 
+# Tackle Shop
 func translate_shop_position() -> void:
-	if translated == 0 && TestSaveload.map.translated_shop_pos.size() == 0:
-		#if get_tree().get_first_node_in_group("Map"):
+	if tackle_translated == 0 && TestSaveload.map.translated_shop_pos.size() == 0:
 		for i in TestSaveload.map.shops:
 			var shop_tile_pos = tile_map.local_to_map(i)
 			var tile_pos_normalized = Vector2(shop_tile_pos - used_rect.position) / Vector2(Global.mapw, Global.maph)
 			TestSaveload.map.translated_shop_pos.append(tile_pos_normalized)
-	#print("translated position of shops: ", TestSaveload.map.translated_shop_pos)
-	translated = 1
+	tackle_translated = 1
+
+# Sushi Shop
+func translate_sushi_shop_position() -> void:
+	if sushi_translated == 0 && TestSaveload.map.translated_sushi_shops.size() == 0:
+		for i in TestSaveload.map.sushi_shops:
+			var shop_tile_pos = tile_map.local_to_map(i)
+			var tile_pos_normalized = Vector2(shop_tile_pos - used_rect.position) / Vector2(Global.mapw, Global.maph)
+			TestSaveload.map.translated_sushi_shops.append(tile_pos_normalized)
+	sushi_translated = 1
 
 func terrain_at(x: int, y: int, w: int, h: int) -> int:
 	if x < 0 or y < 0 or x >= w or y >= h:

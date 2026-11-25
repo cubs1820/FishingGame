@@ -58,6 +58,7 @@ layout_mode = 2
 expand_mode = 1
 
 [node name="Player Icon" type="TextureRect" parent="PanelContainer/MarginContainer/MapRect" unique_id=1257038840]
+z_index = 1
 custom_minimum_size = Vector2(16, 16)
 custom_maximum_size = Vector2(32, 32)
 layout_mode = 1

@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://ch8nqd48pyfsl"]
+
+[ext_resource type="Texture2D" uid="uid://cdw8rrherjdfs" path="res://Assets/Sprites/Environment/SushiShop/SushiShop2.png" id="1_mke0i"]
+[ext_resource type="Script" uid="uid://c0iny4rf3kaat" path="res://Scripts/SushiShop/SSS_Player_recognition_area.gd" id="2_ssvwm"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_43msf"]
+radius = 121.037186
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7gkm7"]
+size = Vector2(2000, 2000)
+
+[node name="SushiShop" type="Node2D" unique_id=622683527]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1038070111]
+texture = ExtResource("1_mke0i")
+
+[node name="Access Area" type="Area2D" parent="." unique_id=1849891915]
+visible = false
+script = ExtResource("2_ssvwm")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Access Area" unique_id=1241112622]
+shape = SubResource("CircleShape2D_43msf")
+
+[node name="No spawn zone" type="Area2D" parent="." unique_id=2112961270]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="No spawn zone" unique_id=258166779]
+shape = SubResource("RectangleShape2D_7gkm7")
+
+[connection signal="body_entered" from="Access Area" to="Access Area" method="_on_body_entered"]
+[connection signal="body_exited" from="Access Area" to="Access Area" method="_on_body_exited"]

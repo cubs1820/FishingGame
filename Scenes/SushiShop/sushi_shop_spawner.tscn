@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://yngk2m7vbhfo"]
+
+[ext_resource type="Script" uid="uid://bwyc4byw63fs7" path="res://Scripts/SushiShop/sushi_shop_spawner.gd" id="1_cqh21"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_43msf"]
+size = Vector2(2000, 2000)
+
+[node name="SushiShopSpawner" type="Node2D" unique_id=1101671207]
+script = ExtResource("1_cqh21")
+
+[node name="Spawned Shops" type="Node2D" parent="." unique_id=1688690182]
+
+[node name="Area2D" type="Area2D" parent="." unique_id=219562795]
+visible = false
+
+[node name="No spawn area" type="CollisionShape2D" parent="Area2D" unique_id=2057202009]
+shape = SubResource("RectangleShape2D_43msf")

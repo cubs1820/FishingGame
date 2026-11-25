@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://d3x4bk0stnhha"]
+
+[ext_resource type="Texture2D" uid="uid://cdw8rrherjdfs" path="res://Assets/Sprites/Environment/SushiShop/SushiShop2.png" id="1_5bmpg"]
+
+[node name="Sushi Shop Map Icon" type="TextureRect" unique_id=1790366736]
+custom_minimum_size = Vector2(16, 16)
+texture = ExtResource("1_5bmpg")
+expand_mode = 1
+stretch_mode = 5

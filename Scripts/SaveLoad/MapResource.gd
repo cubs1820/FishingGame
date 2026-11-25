@@ -13,8 +13,13 @@ class_name MapResource
 @export var cash_money : int = 50
 @export var last_position : Vector2
 
+# Tackle shops
 @export var shops : Array = []
 @export var translated_shop_pos : Array = []
+
+# Sushi Shops
+@export var sushi_shops : Array = []
+@export var translated_sushi_shops : Array = []
 
 @export var dict_inventory = {
 	"Lure": {

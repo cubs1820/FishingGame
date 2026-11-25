@@ -36,8 +36,26 @@ signal can_follow_bobber(followable)
 signal to_mouse_to_reelstate(to_mouse)
 
 # Send sand tile data to shop spawner
-signal sand_tiles(array)
+signal sand_tiles(array : Array)
 
+signal land_tiles(array : Array)
+
+signal m_key_pressed()
+
+signal inv_key_pressed()
+
+signal ready_to_free_cardgame()
+
+
+# Sushi Shop
+signal player_near_sushi(val : bool)
+
+signal bobber_near_sushi(val : bool)
+
+signal sushi_shop_spawned()
+
+
+# Tackleshop
 # Player entered shop area
 signal player_entered_shop_zone(value)
 
@@ -45,9 +63,3 @@ signal player_entered_shop_zone(value)
 signal pass_shop_identity(value)
 
 signal shops_spawned()
-
-signal m_key_pressed()
-
-signal inv_key_pressed()
-
-signal ready_to_free_cardgame()
