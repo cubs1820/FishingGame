@@ -177,7 +177,7 @@ func generate_biomes(w, h):
 	await build_wang_layers(w, h)
 	#camera.position_smoothing_enabled = true
 	SignalBus.sand_tiles.emit(sand)
-	SignalBus.land_tiles.emit(land)
+	SignalBus.deep_water.emit(d_water)
 
 func get_spawn() -> void:
 	var attempts : int = 0

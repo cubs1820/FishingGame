@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://ch8nqd48pyfsl"]
 
-[ext_resource type="Texture2D" uid="uid://cdw8rrherjdfs" path="res://Assets/Sprites/Environment/SushiShop/SushiShop2.png" id="1_mke0i"]
+[ext_resource type="Texture2D" uid="uid://tnk4ybis4qv" path="res://Assets/Sprites/Environment/SushiShop/Sushi_Whale.png" id="1_ssvwm"]
 [ext_resource type="Script" uid="uid://c0iny4rf3kaat" path="res://Scripts/SushiShop/SSS_Player_recognition_area.gd" id="2_ssvwm"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_43msf"]
@@ -12,7 +12,7 @@ size = Vector2(2000, 2000)
 [node name="SushiShop" type="Node2D" unique_id=622683527]
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1038070111]
-texture = ExtResource("1_mke0i")
+texture = ExtResource("1_ssvwm")
 
 [node name="Access Area" type="Area2D" parent="." unique_id=1849891915]
 visible = false

@@ -38,7 +38,7 @@ signal to_mouse_to_reelstate(to_mouse)
 # Send sand tile data to shop spawner
 signal sand_tiles(array : Array)
 
-signal land_tiles(array : Array)
+signal deep_water(array : Array)
 
 signal m_key_pressed()
 
