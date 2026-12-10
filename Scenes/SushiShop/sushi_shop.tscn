@@ -2,6 +2,11 @@
 
 [ext_resource type="Texture2D" uid="uid://tnk4ybis4qv" path="res://Assets/Sprites/Environment/SushiShop/Sushi_Whale.png" id="1_ssvwm"]
 [ext_resource type="Script" uid="uid://c0iny4rf3kaat" path="res://Scripts/SushiShop/SSS_Player_recognition_area.gd" id="2_ssvwm"]
+[ext_resource type="Script" uid="uid://b65gfntd3u1hp" path="res://Scripts/States and related/Sushi Shop/SushiStateMachine.gd" id="3_uxug6"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_lbtxn"]
+radius = 28.0
+height = 214.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_43msf"]
 radius = 121.037186
@@ -11,8 +16,15 @@ size = Vector2(2000, 2000)
 
 [node name="SushiShop" type="Node2D" unique_id=622683527]
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1038070111]
+[node name="Character" type="CharacterBody2D" parent="." unique_id=1786682380]
+
+[node name="Sprite2D" type="Sprite2D" parent="Character" unique_id=1786139591]
 texture = ExtResource("1_ssvwm")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Character" unique_id=460595229]
+position = Vector2(3, -4)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_lbtxn")
 
 [node name="Access Area" type="Area2D" parent="." unique_id=1849891915]
 visible = false
@@ -22,9 +34,14 @@ script = ExtResource("2_ssvwm")
 shape = SubResource("CircleShape2D_43msf")
 
 [node name="No spawn zone" type="Area2D" parent="." unique_id=2112961270]
+visible = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="No spawn zone" unique_id=258166779]
 shape = SubResource("RectangleShape2D_7gkm7")
+
+[node name="SushiStateMachine" type="Node" parent="." unique_id=1610305036]
+script = ExtResource("3_uxug6")
+metadata/_custom_type_script = "uid://b65gfntd3u1hp"
 
 [connection signal="body_entered" from="Access Area" to="Access Area" method="_on_body_entered"]
 [connection signal="body_exited" from="Access Area" to="Access Area" method="_on_body_exited"]
